@@ -4,7 +4,7 @@
 
 ## How to use it
 
-1. Click the green **Code** button, then **Download ZIP**, and unzip it into a short folder such as `C:\\Masterpiece`.
+1. Click the green **Code** button, then **Download ZIP**, and unzip it into a short folder such as `C:\Masterpiece`.
 2. In [Obsidian](https://obsidian.md), choose **Open folder as vault** and pick the folder that has `00 HOME.md` in it.
 3. Start at `00 HOME.md`. The first opening takes a few minutes, because there are a lot of pages.
 

@@ -1,0 +1,162 @@
+---
+type: guide
+from: "MicrosoftDocs/minecraft-creator"
+source: "https://github.com/MicrosoftDocs/minecraft-creator/blob/HEAD/creator/ScriptAPI/minecraft/server-graphics/minecraft-server-graphics.md"
+licence: "CC BY 4.0"
+trust: project docs
+made: build.py
+---
+# `@minecraft/server-graphics` Module
+
+The `@minecraft/server-graphics` module contains APIs to change graphics and rendering settings.
+
+## [Changelog](changelog.md)
+
+## Manifest Details
+```json
+{
+    "module_name": "@minecraft/server-graphics",
+    "version": "1.0.0"
+}
+```
+This is version 1.x.x of this module, which is the latest as of version 1.27.0-beta.22 of Minecraft.
+
+## Available Versions
+- `1.1.0-beta.1.27.0-preview.22`
+- `1.0.0`
+
+## Classes
+- [BiomeAtmospherics](BiomeAtmospherics.md)
+- [BiomeColorGrading](BiomeColorGrading.md)
+- [BiomeLighting](BiomeLighting.md)
+- [BiomeWater](BiomeWater.md)
+
+## Functions
+
+### **getBiomeAtmospherics**
+`
+getBiomeAtmospherics(biome: minecraftserver.BiomeType): BiomeAtmospherics
+`
+
+Retrieves the BiomeAtmospherics component to control atmoshperic scattering for Vibrant Visuals.
+
+#### **Parameters**
+- **biome**: [*@minecraft/server.BiomeType*](../../../scriptapi/minecraft/server/BiomeType.md)
+
+**Returns** [*BiomeAtmospherics*](BiomeAtmospherics.md)
+  
+Notes:
+- This function can't be called in restricted-execution mode.
+
+### **getBiomeColorGrading**
+`
+getBiomeColorGrading(biome: minecraftserver.BiomeType): BiomeColorGrading
+`
+
+Retrieves the BiomeColorGrading component to control color grading for Vibrant Visuals.
+
+#### **Parameters**
+- **biome**: [*@minecraft/server.BiomeType*](../../../scriptapi/minecraft/server/BiomeType.md)
+
+**Returns** [*BiomeColorGrading*](BiomeColorGrading.md)
+  
+Notes:
+- This function can't be called in restricted-execution mode.
+
+### **getBiomeLighting**
+`
+getBiomeLighting(biome: minecraftserver.BiomeType): BiomeLighting
+`
+
+Retrieves the BiomeLighting component to control lighting for Vibrant Visuals.
+
+#### **Parameters**
+- **biome**: [*@minecraft/server.BiomeType*](../../../scriptapi/minecraft/server/BiomeType.md)
+
+**Returns** [*BiomeLighting*](BiomeLighting.md)
+  
+Notes:
+- This function can't be called in restricted-execution mode.
+
+### **getBiomeWater**
+`
+getBiomeWater(biome: minecraftserver.BiomeType): BiomeWater
+`
+
+Retrieves the BiomeWater component to control water for Vibrant Visuals
+
+#### **Parameters**
+- **biome**: [*@minecraft/server.BiomeType*](../../../scriptapi/minecraft/server/BiomeType.md)
+
+**Returns** [*BiomeWater*](BiomeWater.md)
+  
+Notes:
+- This function can't be called in restricted-execution mode.
+
+### **getPlayerAtmospherics**
+`
+getPlayerAtmospherics(biome: minecraftserver.BiomeType, player: minecraftserver.Player): BiomeAtmospherics
+`
+
+Retrieves the PlayerAtmospherics component to control atmospheric scattering for a particular player in Vibrant Visuals. This offers the same controls as BiomeAtmospherics, but PlayerAtmospherics controls will always take precedence over BiomeAtmospherics.
+
+#### **Parameters**
+- **biome**: [*@minecraft/server.BiomeType*](../../../scriptapi/minecraft/server/BiomeType.md)
+- **player**: [*@minecraft/server.Player*](../../../scriptapi/minecraft/server/Player.md)
+
+**Returns** [*BiomeAtmospherics*](BiomeAtmospherics.md)
+  
+Notes:
+- This function can't be called in restricted-execution mode.
+
+### **getPlayerColorGrading**
+`
+getPlayerColorGrading(biome: minecraftserver.BiomeType, player: minecraftserver.Player): BiomeColorGrading
+`
+
+Retrieves the PlayerColorGrading component to control color grading for a particular player in Vibrant Visuals. This offers the same controls as BiomeColorGrading, but PlayerColorGrading controls will always take precedence over BiomeColorGrading.
+
+#### **Parameters**
+- **biome**: [*@minecraft/server.BiomeType*](../../../scriptapi/minecraft/server/BiomeType.md)
+- **player**: [*@minecraft/server.Player*](../../../scriptapi/minecraft/server/Player.md)
+
+**Returns** [*BiomeColorGrading*](BiomeColorGrading.md)
+  
+Notes:
+- This function can't be called in restricted-execution mode.
+
+### **getPlayerLighting**
+`
+getPlayerLighting(biome: minecraftserver.BiomeType, player: minecraftserver.Player): BiomeLighting
+`
+
+Retrieves the PlayerLighting component to control lighting for a particular player in Vibrant Visuals. This offers the same controls as BiomeLighting, but PlayerLighting controls will always take precedence over BiomeLighting.
+
+#### **Parameters**
+- **biome**: [*@minecraft/server.BiomeType*](../../../scriptapi/minecraft/server/BiomeType.md)
+- **player**: [*@minecraft/server.Player*](../../../scriptapi/minecraft/server/Player.md)
+
+**Returns** [*BiomeLighting*](BiomeLighting.md)
+  
+Notes:
+- This function can't be called in restricted-execution mode.
+
+### **getPlayerWater**
+`
+getPlayerWater(biome: minecraftserver.BiomeType, player: minecraftserver.Player): BiomeWater
+`
+
+Retrieves the PlayerWater component to control water for a particular player in Vibrant Visuals. This offers the same controls as BiomeWater, but PlayerWater controls will always take precedence over BiomeWater.
+
+#### **Parameters**
+- **biome**: [*@minecraft/server.BiomeType*](../../../scriptapi/minecraft/server/BiomeType.md)
+- **player**: [*@minecraft/server.Player*](../../../scriptapi/minecraft/server/Player.md)
+
+**Returns** [*BiomeWater*](BiomeWater.md)
+  
+Notes:
+- This function can't be called in restricted-execution mode.
+
+## Peer Dependencies
+- [`@minecraft/common`](../../../scriptapi/minecraft/common/minecraft-common.md)
+- [`@minecraft/server`](../../../scriptapi/minecraft/server/minecraft-server.md)

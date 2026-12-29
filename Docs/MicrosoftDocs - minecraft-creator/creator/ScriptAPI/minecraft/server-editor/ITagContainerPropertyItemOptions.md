@@ -1,0 +1,58 @@
+---
+type: guide
+from: "MicrosoftDocs/minecraft-creator"
+source: "https://github.com/MicrosoftDocs/minecraft-creator/blob/HEAD/creator/ScriptAPI/minecraft/server-editor/ITagContainerPropertyItemOptions.md"
+licence: "CC BY 4.0"
+trust: project docs
+made: build.py
+---
+# ITagContainerPropertyItemOptions Interface
+
+## Extends
+- *IPropertyItemOptionsBase*
+
+Optional properties for Tag Container property item
+
+## Properties
+
+### **onTagAdded**
+`onTagAdded?: (arg0: string) => void;`
+
+This callback is called when a tag is added.
+
+Type: (arg0: *string*) => *void*
+
+### **onTagRemoved**
+`onTagRemoved?: (arg0: string) => void;`
+
+This callback is called when a tag is removed.
+
+Type: (arg0: *string*) => *void*
+
+### **tags**
+`tags?: string[];`
+
+Initial tags for the container.
+
+Type: *string*[]
+
+### **tagsPool**
+`tagsPool?: string[];`
+
+Available tags pool to select from.
+
+Type: *string*[]
+
+### **title**
+`title?: LocalizedString;`
+
+Localized title of the property item.
+
+Type: *LocalizedString*
+
+### **variant**
+`variant?: TagContainerVariant;`
+
+Visual variant of the tag container. If undefined, it will default to Inverted.
+
+Type: *TagContainerVariant*

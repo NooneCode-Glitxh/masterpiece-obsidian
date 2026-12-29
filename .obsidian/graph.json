@@ -1,0 +1,87 @@
+{
+    "search":  "path:\"Roblox Now\" OR path:Genres OR path:Engines OR path:Compare",
+    "showTags":  false,
+    "showAttachments":  false,
+    "hideUnresolved":  true,
+    "showOrphans":  false,
+    "colorGroups":  [
+                        {
+                            "query":  "path:\"Games/\"",
+                            "color":  {
+                                          "a":  1,
+                                          "rgb":  5219299
+                                      }
+                        },
+                        {
+                            "query":  "path:\"Series/\"",
+                            "color":  {
+                                          "a":  1,
+                                          "rgb":  15906891
+                                      }
+                        },
+                        {
+                            "query":  "path:\"Ideas/\"",
+                            "color":  {
+                                          "a":  1,
+                                          "rgb":  7065739
+                                      }
+                        },
+                        {
+                            "query":  "path:\"Genres/\"",
+                            "color":  {
+                                          "a":  1,
+                                          "rgb":  12051307
+                                      }
+                        },
+                        {
+                            "query":  "path:\"Engines/\"",
+                            "color":  {
+                                          "a":  1,
+                                          "rgb":  15231050
+                                      }
+                        },
+                        {
+                            "query":  "path:\"Studios/\"",
+                            "color":  {
+                                          "a":  1,
+                                          "rgb":  10128624
+                                      }
+                        },
+                        {
+                            "query":  "path:\"Characters/\"",
+                            "color":  {
+                                          "a":  1,
+                                          "rgb":  5821392
+                                      }
+                        },
+                        {
+                            "query":  "path:\"Compare/\"",
+                            "color":  {
+                                          "a":  1,
+                                          "rgb":  16777215
+                                      }
+                        },
+                        {
+                            "query":  "path:\"Make Games/\"",
+                            "color":  {
+                                          "a":  1,
+                                          "rgb":  14722136
+                                      }
+                        },
+                        {
+                            "query":  "path:\"Docs/\"",
+                            "color":  {
+                                          "a":  1,
+                                          "rgb":  8226708
+                                      }
+                        }
+                    ],
+    "showArrow":  false,
+    "textFadeMultiplier":  -0.6,
+    "nodeSizeMultiplier":  1.1,
+    "lineSizeMultiplier":  0.5,
+    "centerStrength":  0.45,
+    "repelStrength":  12,
+    "linkStrength":  0.8,
+    "linkDistance":  160
+}

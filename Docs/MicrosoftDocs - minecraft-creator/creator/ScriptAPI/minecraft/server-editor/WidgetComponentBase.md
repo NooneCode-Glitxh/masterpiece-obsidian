@@ -1,0 +1,99 @@
+---
+type: guide
+from: "MicrosoftDocs/minecraft-creator"
+source: "https://github.com/MicrosoftDocs/minecraft-creator/blob/HEAD/creator/ScriptAPI/minecraft/server-editor/WidgetComponentBase.md"
+licence: "CC BY 4.0"
+trust: project docs
+made: build.py
+---
+# WidgetComponentBase Class
+
+## Classes that extend WidgetComponentBase
+- [*WidgetComponentBoundingBox*](WidgetComponentBoundingBox.md)
+- [*WidgetComponentClipboard*](WidgetComponentClipboard.md)
+- [*WidgetComponentEntity*](WidgetComponentEntity.md)
+- [*WidgetComponentGizmo*](WidgetComponentGizmo.md)
+- [*WidgetComponentGrid*](WidgetComponentGrid.md)
+- [*WidgetComponentGuide*](WidgetComponentGuide.md)
+- [*WidgetComponentRenderPlane*](WidgetComponentRenderPlane.md)
+- [*WidgetComponentRenderPrimitive*](WidgetComponentRenderPrimitive.md)
+- [*WidgetComponentSpline*](WidgetComponentSpline.md)
+- [*WidgetComponentText*](WidgetComponentText.md)
+- [*WidgetComponentVolumeOutline*](WidgetComponentVolumeOutline.md)
+
+## Properties
+
+### **componentType**
+`read-only componentType: WidgetComponentType;`
+
+Type: [*WidgetComponentType*](WidgetComponentType.md)
+
+Notes:
+  - This property can throw errors when used.
+    - Throws [*InvalidWidgetComponentError*](InvalidWidgetComponentError.md)
+
+### **location**
+`read-only location: minecraftserver.Vector3;`
+
+Type: [*@minecraft/server.Vector3*](../../../scriptapi/minecraft/server/Vector3.md)
+
+Notes:
+  - This property can throw errors when used.
+    - Throws [*InvalidWidgetComponentError*](InvalidWidgetComponentError.md)
+
+### **lockToSurface**
+`lockToSurface: boolean;`
+
+Type: *boolean*
+
+Notes:
+  - This property can't be edited in restricted-execution mode.
+
+### **name**
+`read-only name: string;`
+
+Type: *string*
+
+Notes:
+  - This property can throw errors when used.
+    - Throws [*InvalidWidgetComponentError*](InvalidWidgetComponentError.md)
+
+### **offset**
+`offset: minecraftserver.Vector3;`
+
+Type: [*@minecraft/server.Vector3*](../../../scriptapi/minecraft/server/Vector3.md)
+
+Notes:
+  - This property can't be edited in restricted-execution mode.
+
+### **valid**
+`read-only valid: boolean;`
+
+Type: *boolean*
+
+### **visible**
+`visible: boolean;`
+
+Type: *boolean*
+
+### **widget**
+`read-only widget: Widget;`
+
+Type: [*Widget*](Widget.md)
+
+Notes:
+  - This property can throw errors when used.
+    - Throws [*InvalidWidgetComponentError*](InvalidWidgetComponentError.md)
+
+## Methods
+- [delete](#delete)
+
+### **delete**
+`
+delete(): void
+`
+  
+Notes:
+- This function can't be called in restricted-execution mode.
+- This function can throw errors.
+  - Throws [*InvalidWidgetComponentError*](InvalidWidgetComponentError.md)

@@ -1,0 +1,21 @@
+---
+type: guide
+from: "BabylonJS/Documentation"
+source: "https://github.com/BabylonJS/Documentation/blob/HEAD/content/features/introductionToFeatures/chap4.md"
+licence: "Apache 2.0"
+trust: project docs
+made: build.py
+---
+---
+title: Getting Started - Chapter 4 - Avoiding Collisions
+image:
+description: Continue your Babylon.js learning with understanding collisions in Chapter 4.
+keywords: getting started, start, chapter 4, intro, collisions
+further-reading:
+video-overview:
+video-content:
+---
+
+## A Bump in the Road
+
+Or rather, a way of avoiding one. Just a quick step this time. Our character is moving around the village, and we want him to avoid being hit by a passing car. We set up a danger zone that stops the character in his tracks when the car enters it. Unless, of course, he is already in the danger zone, in which case he had better keep moving.

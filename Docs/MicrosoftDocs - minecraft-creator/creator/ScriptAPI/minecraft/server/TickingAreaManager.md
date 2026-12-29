@@ -1,0 +1,142 @@
+---
+type: guide
+from: "MicrosoftDocs/minecraft-creator"
+source: "https://github.com/MicrosoftDocs/minecraft-creator/blob/HEAD/creator/ScriptAPI/minecraft/server/TickingAreaManager.md"
+licence: "CC BY 4.0"
+trust: project docs
+made: build.py
+---
+# TickingAreaManager Class
+
+This manager is used to add, remove or query temporary ticking areas to a dimension. These ticking areas are limited by a fixed amount of ticking chunks per pack independent of the command limits. Cannot modify or query ticking areas added by other packs or commands.
+
+## Properties
+
+### **chunkCount**
+`read-only chunkCount: number;`
+
+The number of currently ticking chunks in this manager.
+
+Type: *number*
+
+### **maxChunkCount**
+`read-only maxChunkCount: number;`
+
+The maximum number of allowed ticking chunks. Overlapping ticking area chunks do count towards total.
+
+Type: *number*
+
+## Methods
+- [createTickingArea](#createtickingarea)
+- [getAllTickingAreas](#getalltickingareas)
+- [getTickingArea](#gettickingarea)
+- [hasCapacity](#hascapacity)
+- [hasTickingArea](#hastickingarea)
+- [removeAllTickingAreas](#removealltickingareas)
+- [removeTickingArea](#removetickingarea)
+
+### **createTickingArea**
+`
+createTickingArea(identifier: string, options: TickingAreaOptions): Promise<void>
+`
+
+Creates a ticking area. Promise will return when all the chunks in the area are loaded and ticking.
+
+#### **Parameters**
+- **identifier**: *string*
+- **options**: [*TickingAreaOptions*](TickingAreaOptions.md)
+
+**Returns** Promise&lt;*void*&gt;
+  
+Notes:
+- This function can't be called in restricted-execution mode.
+- This function can throw errors.
+  - Throws [*@minecraft/common.EngineError*](../../../scriptapi/minecraft/common/EngineError.md), [*TickingAreaError*](TickingAreaError.md)
+
+### **getAllTickingAreas**
+`
+getAllTickingAreas(): TickingArea[]
+`
+
+Gets all ticking areas added by this manager.
+
+**Returns** [*TickingArea*](TickingArea.md)[]
+  
+Notes:
+- This function can't be called in restricted-execution mode.
+- This function can throw errors.
+  - Throws [*@minecraft/common.EngineError*](../../../scriptapi/minecraft/common/EngineError.md)
+
+### **getTickingArea**
+`
+getTickingArea(identifier: string | TickingArea): TickingArea | undefined
+`
+
+Tries to get specific ticking area by identifier.
+
+#### **Parameters**
+- **identifier**: *string* | [*TickingArea*](TickingArea.md)
+
+**Returns** [*TickingArea*](TickingArea.md) | *undefined*
+  
+Notes:
+- This function can't be called in restricted-execution mode.
+- This function can throw errors.
+  - Throws [*@minecraft/common.EngineError*](../../../scriptapi/minecraft/common/EngineError.md)
+
+### **hasCapacity**
+`
+hasCapacity(options: TickingAreaOptions): boolean
+`
+
+Returns true if the manager has enough chunk capacity for the ticking area and false otherwise. Will also return false if the length or width exceeds the 255 chunk limit.
+
+#### **Parameters**
+- **options**: [*TickingAreaOptions*](TickingAreaOptions.md)
+
+**Returns** *boolean*
+  
+Notes:
+- This function can't be called in restricted-execution mode.
+
+### **hasTickingArea**
+`
+hasTickingArea(identifier: string): boolean
+`
+
+Returns true if the identifier is already in the manager and false otherwise.
+
+#### **Parameters**
+- **identifier**: *string*
+
+**Returns** *boolean*
+  
+Notes:
+- This function can't be called in restricted-execution mode.
+
+### **removeAllTickingAreas**
+`
+removeAllTickingAreas(): void
+`
+
+Removes all ticking areas added by this manager.
+  
+Notes:
+- This function can't be called in restricted-execution mode.
+- This function can throw errors.
+  - Throws [*@minecraft/common.EngineError*](../../../scriptapi/minecraft/common/EngineError.md)
+
+### **removeTickingArea**
+`
+removeTickingArea(identifier: string | TickingArea): void
+`
+
+Removes specific ticking area by unique identifier.
+
+#### **Parameters**
+- **identifier**: *string* | [*TickingArea*](TickingArea.md)
+  
+Notes:
+- This function can't be called in restricted-execution mode.
+- This function can throw errors.
+  - Throws [*@minecraft/common.EngineError*](../../../scriptapi/minecraft/common/EngineError.md), [*TickingAreaError*](TickingAreaError.md)

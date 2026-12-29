@@ -1,0 +1,105 @@
+---
+type: guide
+from: "MicrosoftDocs/minecraft-creator"
+source: "https://github.com/MicrosoftDocs/minecraft-creator/blob/HEAD/creator/Reference/Content/EntityReference/Examples/EntityComponents/minecraftComponent_ambient_sound_interval.md"
+licence: "CC BY 4.0"
+trust: project docs
+made: build.py
+---
+
+# Entity Documentation - minecraft:ambient_sound_interval
+
+Delay for an entity playing its sound.
+
+
+## Ambient Sound Interval Properties
+
+|Name       |Default Value |Type |Description |Example Values |
+|:----------|:-------------|:----|:-----------|:------------- |
+| event_name | ambient | String | Level sound event to be played as the ambient sound. | Breeze: `"ambient"` | 
+| event_names | *not set* | Array of [Event Names](#event-names) items | List of dynamic level sound events, with conditions for choosing between them. Evaluated in order, first one wins. If none evaluate to true, 'event_name' will take precedence. | Breeze: `[{"condition":"!query.is_on_ground","event_name":"ambient.in.air"}]`, Chicken: `[{"condition":"query.is_baby","event_name":"ambient.baby"}]` | 
+| range | 16 | Decimal number | Maximum time in seconds to randomly add to the ambient sound delay time. |  | 
+| value | 8 | Decimal number | Minimum time in seconds before the entity plays its ambient sound again. |  | 
+
+### Event Names
+List of dynamic level sound events, with conditions for choosing between them. Evaluated in order, first one wins. If none evaluate to true, 'event_name' will take precedence.
+
+
+#### Event Names Properties
+
+**JSON path:** `event_names`
+
+|Name       |Default Value |Type |Description |
+|:----------|:-------------|:----|:-----------|
+| condition | *not set* | String | The condition that must be satisfied to select the given ambient sound | 
+| event_name | *not set* | String | Level sound event to be played as the ambient sound | 
+
+## Samples
+
+#### [Breeze](https://github.com/Mojang/bedrock-samples/tree/preview/behavior_pack/entities/breeze.json)
+
+
+```json
+"minecraft:ambient_sound_interval": {
+  "event_name": "ambient",
+  "event_names": [
+    {
+      "condition": "!query.is_on_ground",
+      "event_name": "ambient.in.air"
+    }
+  ],
+  "range": 16,
+  "value": 8
+}
+```
+
+#### [Chicken](https://github.com/Mojang/bedrock-samples/tree/preview/behavior_pack/entities/chicken.json)
+
+
+```json
+"minecraft:ambient_sound_interval": {
+  "event_name": "ambient",
+  "event_names": [
+    {
+      "condition": "query.is_baby",
+      "event_name": "ambient.baby"
+    }
+  ],
+  "range": 16,
+  "value": 6
+}
+```
+
+#### [Dolphin](https://github.com/Mojang/bedrock-samples/tree/preview/behavior_pack/entities/dolphin.json)
+
+
+```json
+"minecraft:ambient_sound_interval": {
+  "event_name": "ambient",
+  "event_names": [
+    {
+      "condition": "query.head_is_in_water",
+      "event_name": "ambient.in.water"
+    }
+  ],
+  "range": 16,
+  "value": 6
+}
+```
+
+#### [Drowned](https://github.com/Mojang/bedrock-samples/tree/preview/behavior_pack/entities/drowned.json)
+
+
+```json
+"minecraft:ambient_sound_interval": {
+  "event_name": "ambient",
+  "event_names": [
+    {
+      "condition": "query.head_is_in_water",
+      "event_name": "ambient.in.water"
+    }
+  ],
+  "range": 16,
+  "value": 8
+}
+```

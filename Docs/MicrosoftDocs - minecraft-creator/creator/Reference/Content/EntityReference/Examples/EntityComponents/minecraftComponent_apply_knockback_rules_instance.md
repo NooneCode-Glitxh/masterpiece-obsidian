@@ -1,0 +1,65 @@
+---
+type: guide
+from: "MicrosoftDocs/minecraft-creator"
+source: "https://github.com/MicrosoftDocs/minecraft-creator/blob/HEAD/creator/Reference/Content/EntityReference/Examples/EntityComponents/minecraftComponent_apply_knockback_rules_instance.md"
+licence: "CC BY 4.0"
+trust: project docs
+made: build.py
+---
+
+# Entity Documentation - minecraft:apply_knockback_rules_instance
+
+Intance of rules definition.
+
+
+## Entity Apply Knockback Rules Instance Properties
+
+|Name       |Default Value |Type |Description |
+|:----------|:-------------|:----|:-----------|
+| check_if_target_is_immersed_in_water | false | Boolean true/false | Whether or not the target should be fully immersed in water for the knockback rules to apply. | 
+| extra_knockback_approach | reapply_default | [Extra Knockback Approach](#extra-knockback-approach-choices) choices | Defines the approach for combining extra knockback from enchantments or sprinting: - "reapply_default": Reapplies knockback again with default knockback parameters, i. | 
+| filter (Filter) | {"AND":null,"NOT":null,"OR":null,"all":null,"all_of":null,"any":null,"any_of":null,"none_of":null} | [Filter](#filter) item | Filter for the entity type that will be affected by these knockback rules. | 
+| filter (Alternate 1) | *not set* | Object |  | 
+| horizontal_power | 1 | Decimal number | Power with which a target should be knocked backwards. | 
+| knockback_mode | relative_horizontal | [Knockback Mode](#knockback-mode-choices) choices | Defines how knockback is applied to the target: - "relative_horizontal": Applies knockback along the horizontal direction from the attacker to the target. | 
+| scale_with_damage | false | Boolean true/false | Scaling factor to the magnitude of knockback based on the inverse square of the damage. | 
+| slowdown_scale | 0.5 | Decimal number | Scaling factor to apply to the target's velocity before applying knockback. Value must be <= 1. | 
+| vertical_power | 0.4000000059604645 | Decimal number | Power with which a target should be knocked upwards. | 
+| vertical_velocity_cap | 0.4000000059604645 | Decimal number | Maximum allowed Y velocity after target's knockback rules have been evaluated. | 
+
+### extra_knockback_approach
+
+Defines the approach for combining extra knockback from enchantments or sprinting: - "reapply_default": Reapplies knockback again with default knockback parameters, i.e. values not defined by this component. - "multiply_reduced": Multiplies the extra knockback with the base knockback and a reduction factor, and adds it to the base knockback.
+
+### knockback_mode
+
+Defines how knockback is applied to the target: - "relative_horizontal": Applies knockback along the horizontal direction from the attacker to the target. - "hit_direction": Applies knockback based on the hit direction and the point of impact (e.g. hits to the bottom of the entity or from below push it upward, hits on the left side of the entity push it to the right).
+
+
+### Extra Knockback Approach choices
+
+|Value       |Title |Description |
+|:-----------|:-----|:-----------|
+| multiply_reduced | Multiply reduced | |
+| reapply_default | Reapply default | |
+
+### Filter
+
+#### Filter Properties
+
+**JSON path:** `filter`
+
+|Name       |Default Value |Type |Description |
+|:----------|:-------------|:----|:-----------|
+| domain | *not set* | Object | The domain the test should be performed in. | 
+| operator | *not set* | Object | The comparison to apply with 'value'. | 
+| subject | *not set* | Object | The subject of this filter test. | 
+| test | *not set* | String | The name of the test to apply. | 
+| value | *not set* | Object | The value being compared with the test. | 
+
+### Knockback Mode choices
+
+|Value       |Title |Description |
+|:-----------|:-----|:-----------|
+| hit_direction | Hit direction | |
+| relative_horizontal | Relative horizontal | |

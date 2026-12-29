@@ -1,0 +1,145 @@
+---
+type: idea
+words: 1449
+sources: 1
+source: "https://en.wikipedia.org/w/index.php?oldid=1388520958"
+licence: CC BY-SA 4.0
+trust: community, cited
+checked: 2026-11-28
+made: build.py
+aliases:
+  - "Radiation stress"
+image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Tautuku_Beach_Almost_Tropical.jpg/500px-Tautuku_Beach_Almost_Tropical.jpg"
+---
+
+# Radiation stress
+
+![Radiation stress|360](https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Tautuku_Beach_Almost_Tropical.jpg/500px-Tautuku_Beach_Almost_Tropical.jpg)
+*Picture and its licence: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Tautuku_Beach_Almost_Tropical.jpg)*
+
+In [[Fluid dynamics|fluid dynamics]], the **radiation stress** is the depth-integrated – and thereafter phase-averaged – excess momentum flux caused by the presence of the surface gravity waves, which is exerted on the mean flow. The radiation stresses behave as a second-order tensor.
+
+The radiation stress tensor describes the additional forcing due to the presence of the waves, which changes the mean depth-integrated horizontal momentum in the fluid layer. As a result, varying radiation stresses induce changes in the mean surface elevation ([[Wave setup|wave setup]]) and the mean flow (wave-induced currents).
+
+For the mean energy density in the oscillatory part of the fluid motion, the radiation stress tensor is important for its dynamics, in case of an inhomogeneous mean-flow field.
+
+The radiation stress tensor, as well as several of its implications on the physics of surface gravity waves and mean flows, were formulated in a series of papers by Longuet-Higgins and Stewart in 1960–1964.
+
+Radiation stress derives its name from the analogous effect of radiation pressure for electromagnetic radiation.
+
+## Physical significance
+
+The radiation stress – mean excess momentum-flux due to the presence of the waves – plays an important role in the explanation and modeling of various coastal processes:
+- *Wave setup* and *setdown* – the radiation stress consists in part of a radiation pressure, exerted at the free surface elevation of the mean flow. If the radiation stress varies spatially, as it does in the [[Surf zone|surf zone]] where the [[Wave height|wave height]] reduces by wave breaking, this results in changes of the mean surface elevation called wave setup (in case of an increased level) and setdown (for a decreased water level);
+- *Wave-driven current*, especially a *longshore current* in the surf zone – for oblique incidence of waves on a beach, the reduction in wave height inside the surf zone (by breaking) introduces a variation of the shear-stress component *S**xy* of the radiation stress over the width of the surf zone. This provides the forcing of a wave-driven longshore current, which is of importance for sediment transport (longshore drift) and the resulting coastal morphology;
+- *Bound long waves* or *forced long waves*, part of the [[Infragravity wave|infragravity wave]]s – for wave groups the radiation stress varies along the group. As a result, a non-linear long wave propagates together with the group, at the group velocity of the modulated short waves within the group. While, according to the [[Dispersion (water waves)|dispersion relation]], a long wave of this length should propagate at its own – higher – phase velocity. The amplitude of this bound long wave varies with the square of the wave height, and is only significant in shallow water;
+- *[[Wave–current interaction]]* – in varying mean-flow fields, the energy exchanges between the waves and the mean flow, as well as the mean-flow forcing, can be modeled by means of the radiation stress.
+
+## Definitions and values derived from linear wave theory
+
+### One-dimensional wave propagation
+
+For uni-directional wave propagation – say in the *x*-coordinate direction – the component of the radiation stress tensor of dynamical importance is *S*xx. It is defined as:
+
+where *p*(*x*,*z*,*t*) is the fluid pressure, is the horizontal *x*-component of the oscillatory part of the [[Flow velocity|flow velocity]] vector, *z* is the vertical coordinate, *t* is time, *z* = −*h*(*x*) is the bed elevation of the fluid layer, and *z* = *η*(*x*,*t*) is the surface elevation. Further *ρ* is the fluid density and *g* is the acceleration by gravity, while an overbar denotes phase averaging. The last term on the right-hand side, *ρg*(*h*+)2, is the integral of the hydrostatic pressure over the still-water depth.
+
+To lowest (second) order, the radiation stress *S*xx for traveling periodic waves can be determined from the properties of surface gravity waves according to [[Airy wave theory]]:
+
+where *c*p is the phase speed and *c*g is the group speed of the waves. Further *E* is the mean depth-integrated wave energy density (the sum of the kinetic and potential energy) per unit of horizontal area. From the results of Airy wave theory, to second order, the mean energy density *E* equals:
+
+with *a* the wave amplitude and *H* = 2*a* the [[Wave height|wave height]]. Note this equation is for periodic waves: in random waves the root-mean-square wave height *H*rms should be used with *H*rms = *H*m0 / , where *H*m0 is the [[Significant wave height|significant wave height]]. Then *E* = 1/16*ρgH*m02.
+
+### Two-dimensional wave propagation
+
+For wave propagation in two horizontal dimensions the radiation stress is a second-order tensor with components:
+
+With, in a Cartesian coordinate system (*x*,*y*,*z*):
+
+where and are the horizontal *x*- and *y*-components of the oscillatory part of the flow velocity vector.
+
+To second order – in wave amplitude *a* – the components of the radiation stress tensor for progressive periodic waves are:
+
+where *k*x and *k*y are the *x*- and *y*-components of the wavenumber vector ***k***, with length *k* = |***k***| =  and the vector ***k*** perpendicular to the wave crests. The phase and group speeds, *c*p and *c*g respectively, are the lengths of the phase and group velocity vectors: *c*p = |***c***p| and *c*g = |***c***g|.
+
+## Dynamical significance
+
+The radiation stress tensor is an important quantity in the description of the phase-averaged dynamical interaction between waves and mean flows. Here, the depth-integrated dynamical conservation equations are given, but – in order to model three-dimensional mean flows forced by or interacting with surface waves – a three-dimensional description of the radiation stress over the fluid layer is needed.
+
+### Mass transport velocity
+
+Propagating waves induce a – relatively small – mean mass transport in the wave propagation direction, also called the wave (pseudo) momentum. To lowest order, the wave momentum **M**w is, per unit of horizontal area:
+
+which is exact for progressive waves of permanent form in irrotational flow. Above, *c*p is the phase speed relative to the mean flow:
+
+with *σ* the *intrinsic angular frequency*, as seen by an observer moving with the mean horizontal flow-velocity while *ω* is the *apparent angular frequency* of an observer at rest (with respect to 'Earth'). The difference ***k***⋅ is the Doppler shift.
+
+The mean horizontal momentum ***M***, also per unit of horizontal area, is the mean value of the integral of momentum over depth:
+
+with **v**(*x*,*y*,*z*,*t*) the total flow velocity at any point below the free surface *z* = *η*(*x*,*y*,*t*). The mean horizontal momentum ***M*** is also the mean of the depth-integrated horizontal mass flux, and consists of two contributions: one by the mean current and the other (***M***w) is due to the waves.
+
+Now the mass transport velocity is defined as:
+
+Observe that first the depth-integrated horizontal momentum is averaged, before the division by the mean water depth (*h*+) is made.
+
+### Mass and momentum conservation
+
+#### Vector notation
+
+The equation of mean mass conservation is, in vector notation:
+
+with including the contribution of the wave momentum ***M***w.
+
+The equation for the conservation of horizontal mean momentum is:
+
+where  ⊗  denotes the tensor product of with itself, and **τ**w is the mean wind shear stress at the free surface, while **τ**b is the bed shear stress. Further **I** is the identity tensor, with components given by the Kronecker delta δij. Note that the right hand side of the momentum equation provides the non-conservative contributions of the bed slope ∇*h*, as well the forcing by the wind and the bed friction.
+
+In terms of the horizontal momentum ***M*** the above equations become:
+
+#### Component form in Cartesian coordinates
+
+In a Cartesian coordinate system, the mass conservation equation becomes:
+
+with x and y respectively the *x* and *y* components of the mass transport velocity .
+
+The horizontal momentum equations are:
+
+### Energy conservation
+
+For an inviscid flow the mean mechanical energy of the total flow – that is the sum of the energy of the mean flow and the fluctuating motion – is conserved. However, the mean energy of the fluctuating motion itself is not conserved, nor is the energy of the mean flow. The mean energy *E* of the fluctuating motion (the sum of the kinetic and potential energies satisfies:
+
+where ":" denotes the double-dot product, and *ε* denotes the dissipation of mean mechanical energy (for instance by wave breaking). The term is the exchange of energy with the mean motion, due to [[Wave–current interaction|wave–current interaction]]. The mean horizontal wave-energy transport ( + **c**g) *E* consists of two contributions:
+- *E* : the transport of wave energy by the mean flow, and
+- ***c***g *E* : the mean energy transport by the waves themselves, with the group velocity ***c***g as the wave-energy transport velocity.
+
+In a Cartesian coordinate system, the above equation for the mean energy *E* of the flow fluctuations becomes:
+
+So the radiation stress changes the wave energy *E* only in case of a spatial-inhomogeneous current field (x,y).
+
+## Games linked to this
+
+```base
+filters:
+  and:
+    - note.type == "game"
+    - file.hasLink(this.file)
+views:
+  - type: table
+    name: Games
+    limit: 200
+    order:
+      - file.name
+      - note.year
+      - note.genre
+      - note.developer
+      - note.words
+    sort:
+      - property: note.words
+        direction: DESC
+```
+
+## Where the facts come from
+
+- Computation of set-up, longshore currents, run-up and overtopping due to wind-generated waves, Delft University of Technology: <http://repository.tudelft.nl/view/ir/uuid%3Ae126e043-a858-4e58-b4c7-8a7bc5be1a44/>
+
+---
+Text from Wikipedia, "Radiation stress", by its authors, [this version](https://en.wikipedia.org/w/index.php?oldid=1388520958), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Changed: made into a note, pictures, tables and reference marks left out.

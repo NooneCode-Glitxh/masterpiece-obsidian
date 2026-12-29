@@ -1,0 +1,85 @@
+---
+type: game
+year: 2000
+genre:
+  - "[[Puzzle video game|puzzle video game]]"
+developer:
+  - "Timeline Computer Entertainment"
+publisher:
+  - "[[Eidos Interactive]]"
+platform:
+  - "Microsoft Windows"
+designer:
+  - "Mike Backes"
+  - "Michael Crichton"
+  - "Readeanna Edwards"
+  - "David Alan Smith"
+composer:
+  - "Bill Brown"
+mode:
+  - "Single-player"
+director:
+  - "Michael Crichton"
+complete: 90
+words: 1459
+sources: 23
+source: "https://en.wikipedia.org/w/index.php?oldid=1348881849"
+licence: CC BY-SA 4.0
+trust: community, cited
+checked: 2026-04-14
+made: build.py
+aliases:
+  - "Timeline (video game)"
+---
+
+# Timeline (video game)
+
+***Timeline*** is a 2000 [[Adventure game|adventure]]/[[Puzzle video game|puzzle]] video game published by [[Eidos Interactive]] for Microsoft Windows. The game was developed by author Michael Crichton's Timeline Computer Entertainment (initially formed as Timeline Studios), and is based on Crichton's 1999 novel of the same name. Crichton was directly involved in the game's creation.
+
+## Gameplay
+
+*Timeline* is played from a [[First-person (video games)|first-person perspective]], with a focus on [[Adventure game|adventure]] and [[Puzzle video game|puzzle-solving]]. The plot of *Timeline* is largely similar to the novel, with some changes that include the absence of the novel's scientific aspect and character development, and the removal of characters such as Andre Marek.
+
+In the game, a group of scientists discover a method of time travel and ventures to 14th-century France to conduct research. When one of the scientists, Edward Johnston, does not return from the trip, a graduate student named Christopher Hughes travels to the time era to search for Johnston. The player controls Hughes, and is accompanied by Kate, who provides hints to the player throughout the game. The game is divided into various chapters, which include the player participating in a jousting tournament. Enemies cannot be killed in the game, as doing so could disrupt Hughes' future timeline. Killing an enemy results in the player being forced to restart from the last save point. The game includes a [[Open world|free-roaming]] tour mode, in which the player can observe the environment while Michael Crichton provides narration to explain the history of the area.
+
+## Development and release
+
+In April 1999, Crichton announced the formation of his own video game development company, Timeline Studios, which would develop games based on Crichton's previous projects. In May 1999, publishing company [[Eidos Interactive]] announced that it had invested a stake in Timeline Studios as part of a publishing deal. Development began that month on Timeline's first project, an unspecified video game planned for the first half of 2000. On June 21, 2000, Eidos announced that the company's first game with Timeline Computer Entertainment would be *Timeline*, based on Crichton's 1999 novel of the same name. Eidos had hoped that *Timeline* would break new ground with its emphasis on diverse environments, interactivity, and story.
+
+Crichton worked on the game as director and as a game designer. Crichton often held video conferences with the development team to approve and disapprove of gameplay elements. On the game's official website, Crichton described *Timeline* as "a game for people that don't usually play games." The development team hoped to create a game that would be easy enough for new players, but still challenging enough for more experienced players. Paul Wirth, a producer on the game, said, "One of the design objectives was making it so the average person could finish the whole experience." An orchestral score was composed for the game by Bill Brown. *Timeline* was released on November 13, 2000. Copies of the game included a free copy of the novel. *Timeline* was the only video game developed by Timeline Computer Entertainment.
+
+## Reception
+
+*Timeline* received "generally unfavorable reviews" according to the review aggregation website Metacritic. Several reviewers criticized the game's character, Kate, for providing hints to the player throughout the game.
+
+Michael Tresca of *AllGame* criticized the game's short length and the "mediocre" sound effects, but noted the "exceptional" music. Tresca wrote that the arcade sequences, "While a refreshing change of pace," can become repetitive, particularly because of the game's "imprecise" controls. Considering that the game is about knights, Tresca expected more sword combat: "What little there is, though, is really nothing more than a simple button-clicking exercise. Even then, you can't actually kill anyone. These elements make gameplay seem artificial within the story's context." Tresca concluded that *Timeline* ultimately "seems less like a time-travel experiment gone awry and more like a game design gone bad. The battles, the excitement, and the potential mix of science fiction with history, is all lost in a stilted game environment that was obviously crafted by Crichton's vision of what the game should be vs. the ultimate goal of creating a good game."
+
+Jonathan Houghton of *The Adrenaline Vault* wrote that overall, *Timeline* "just doesn't stand up as anything more than a slightly entertaining diversion. Though there are minor problems with the graphics system, control scheme and interface, the primary drawback is that an experienced player can fly through it in around three hours and thirty minutes." Houghton, who praised the novel, felt as if he "had been robbed of what promised to be a wondrous encounter. Why Mr. Crichton felt the need to remove more than half of the storyline, I suppose we'll never know. Timeline ends up being another one of the many botched translations from a truly great piece of literature." Houghton noted that the game's tour mode "is especially interesting" for history connoisseurs, but wrote that most longtime players would likely be "sorely disappointed by the un-involving plot and quirky control scheme."
+
+Ron Dulin of *[[GameSpot]]* praised the voice acting and "fairly good though somewhat bland" graphics, and wrote that "it's hard to understand what Timeline is supposed to be. It borrows good ideas from many different action games, but it isn't very fun. It's based on a lengthy page-turner; yet, it manages to include very little story of its own. And it is so short and easy that it seems like little more than a tutorial for a better game." Dulin wrote that the game's diverse chapters made it seem as if *Timeline* "is just a collection of scenes from different action games." Dulin felt that the game's most disappointing aspect was its "almost complete lack of story," stating that without reading the novel, "it's doubtful you'll have any idea why anything is happening, who any of these people are, or, most importantly, why you should care." Sal Accardo of *GameSpy* praised the game's graphics, its music, some of its levels, and its "nifty" tour mode, but wrote, "At its best moments, it barely achieves above-average status, and feels like a game that was rushed from the first day of development. This is truly a shame, because this game had some potential - I would gladly have overlooked the brevity had the story been fleshed out more and made more sense." Joe Bailey of *Computer Gaming World* wrote that the game "is over before it begins," with a playing time of less than five hours. Bailey wrote that the game lacks the "essential elements" that were common in Crichton's novels, stating that it was devoid of action, tension, and challenges; Bailey attributed these problems to the "dumbing-down of gameplay," which he felt would "test only the most inexperienced gamer."
+
+Scott Steinberg of *[[IGN]]*, who praised the music and voice-overs, wrote that the game was "way too patronizing for any adult to take seriously," and that the "slow-moving, semi-mature" story was not suitable for younger children. Steinberg wrote that scenes in the game only looked "wondrous when viewed from afar," and also opined that the game was "especially annoying" for providing answers to each of its challenges. Kristian Brogger of *Game Informer* noted some of the nice-looking outdoor environments, as well as some "good voice acting and effects," but wrote that Crichton's "recent foray into the video game world with *Timeline* is less than good. In fact, I would be willing to suggest that he had little or nothing to do with it, judging from the overall suckhood of the title." Jay Fitzloff offered a second opinion, writing that inexperienced players might be impressed with *Timeline* but otherwise, "this is a lame adventure game."
+
+Niko Sylvester of *The Electric Playground* criticized the game's linear gameplay and its controls, as well as the Kate character, "who tells you exactly what you need to do, even if she's chained to the wall in a dungeon three floors below you. Having Kate around is like having a narrated walkthrough you can't turn off." Sylvester wrote that some of the game's graphics "are quite nice" when viewed from a distance, but stated that a majority of them were "uninspiring at best." Sylvester called the game's music "actually quite good, if occasionally repetitive. [...] The other sound effects are occasionally very good, sometimes extremely irritating, but mostly average." Sylvester concluded that *Timeline* could make a decent family video game to play. Erik Wolpaw of *Computer Games Strategy Plus* criticized the game's short length of approximately 90 minutes, and wrote that in general, progressing through each level "is a slightly more challenging version of clicking the install program's 'Next' button." Samuel Bass of *NextGen* said, "Short, dull, and ugly, this wretched trip to the Renaissance Faire should have been left on the bookshelf where it belongs."
+
+### Sales
+
+According to Mark Asher of *GameSpy*, *Timeline* was a "sales flop". Its developer closed after its release.
+
+## Where the facts come from
+
+- Timeline - Overview, AllGame: <http://www.allgame.com/game.php?id=28701>
+- Michael Crichton Giving Computer Games 2d Try sic, The New York Times: <https://www.nytimes.com/1999/04/16/business/michael-crichton-giving-computer-games-2d-try.html>
+- Eidos Invests in Timeline, IGN: <https://www.ign.com/articles/1999/05/13/eidos-invests-in-timeline>
+- Michael Crichtons Timeline to Come to PC, IGN: <https://www.ign.com/articles/2000/06/22/michael-crichtons-timeline-to-come-to-pc>
+- Timeline - Credits, AllGame: <http://www.allgame.com/game.php?id=28701&tab=credits>
+- Timeline (Preview), IGN: <https://www.ign.com/articles/2000/09/28/timeline-2>
+- Timeline in Stores, GameSpot: <https://www.gamespot.com/articles/timeline-in-stores/1100-2653312/>
+- Timeline Computer Entertainment - Games Developed, AllGame: <http://www.allgame.com/company.php?id=4429&tab=developed>
+- Timeline (2000), Metacritic: <https://www.metacritic.com/game/timeline-2000/>
+- Timeline - Review, AllGame: <http://www.allgame.com/game.php?id=28701&tab=review>
+- Timeline, Gamecenter: <http://www.gamecenter.com/Reviews/Item/0%2C6%2C0-5114%2C00.html>
+- Timeline, Computer Games Magazine: <http://www.cdmag.com/articles/031/074/timeline-01-r.html>
+
+---
+Text from Wikipedia, "Timeline (video game)", by its authors, [this version](https://en.wikipedia.org/w/index.php?oldid=1348881849), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Changed: made into a note, pictures, tables and reference marks left out.

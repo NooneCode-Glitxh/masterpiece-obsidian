@@ -1,0 +1,116 @@
+---
+type: guide
+from: "MicrosoftDocs/minecraft-creator"
+source: "https://github.com/MicrosoftDocs/minecraft-creator/blob/HEAD/creator/ScriptAPI/minecraft/server/BlockCustomComponent.md"
+licence: "CC BY 4.0"
+trust: project docs
+made: build.py
+---
+# BlockCustomComponent Interface
+
+Contains a set of events that will be raised for a block. This object must be bound using the BlockRegistry.
+
+## Properties
+
+### **beforeOnPlayerPlace**
+`beforeOnPlayerPlace?: (arg0: BlockComponentPlayerPlaceBeforeEvent, arg1: CustomComponentParameters) => void;`
+
+This function will be called before a player places the block.
+
+Type: (arg0: [*BlockComponentPlayerPlaceBeforeEvent*](BlockComponentPlayerPlaceBeforeEvent.md), arg1: [*CustomComponentParameters*](CustomComponentParameters.md)) => *void*
+
+### **onBlockStateChange**
+`onBlockStateChange?: (arg0: BlockComponentBlockStateChangeEvent, arg1: CustomComponentParameters) => void;`
+
+Type: (arg0: [*BlockComponentBlockStateChangeEvent*](BlockComponentBlockStateChangeEvent.md), arg1: [*CustomComponentParameters*](CustomComponentParameters.md)) => *void*
+
+### **onBreak**
+`onBreak?: (arg0: BlockComponentBlockBreakEvent, arg1: CustomComponentParameters) => void;`
+
+This function will be called when a specific block is destroyed. 
+
+Changes in block permutations will not trigger this event. 
+
+Fill Command and SetBlock Command can trigger this event when changing a block permutation only when using destroy mode. 
+
+Custom blocks with the "minecraft:replaceable" component will not trigger the event when replaced.
+
+Type: (arg0: [*BlockComponentBlockBreakEvent*](BlockComponentBlockBreakEvent.md), arg1: [*CustomComponentParameters*](CustomComponentParameters.md)) => *void*
+
+### **onEntity**
+`onEntity?: (arg0: BlockComponentEntityEvent, arg1: CustomComponentParameters) => void;`
+
+This function will be called when an entity fires an event to this block in the world.
+
+Type: (arg0: [*BlockComponentEntityEvent*](BlockComponentEntityEvent.md), arg1: [*CustomComponentParameters*](CustomComponentParameters.md)) => *void*
+
+### **onEntityFallOn**
+`onEntityFallOn?: (arg0: BlockComponentEntityFallOnEvent, arg1: CustomComponentParameters) => void;`
+
+This function will be called when an entity falls onto the block that this custom component is bound to.
+
+Type: (arg0: [*BlockComponentEntityFallOnEvent*](BlockComponentEntityFallOnEvent.md), arg1: [*CustomComponentParameters*](CustomComponentParameters.md)) => *void*
+
+### **onNamedTick**
+`onNamedTick?: (arg0: BlockComponentNamedTickEvent, arg1: CustomComponentParameters) => void;`
+
+Type: (arg0: [*BlockComponentNamedTickEvent*](BlockComponentNamedTickEvent.md), arg1: [*CustomComponentParameters*](CustomComponentParameters.md)) => *void*
+
+### **onNeighborChanged**
+`onNeighborChanged?: (arg0: BlockComponentNeighborChangedAfterEvent, arg1: CustomComponentParameters) => void;`
+
+Type: (arg0: [*BlockComponentNeighborChangedAfterEvent*](BlockComponentNeighborChangedAfterEvent.md), arg1: [*CustomComponentParameters*](CustomComponentParameters.md)) => *void*
+
+### **onPlace**
+`onPlace?: (arg0: BlockComponentOnPlaceEvent, arg1: CustomComponentParameters) => void;`
+
+This function will be called when the block that this custom component is bound to is placed.
+
+Type: (arg0: [*BlockComponentOnPlaceEvent*](BlockComponentOnPlaceEvent.md), arg1: [*CustomComponentParameters*](CustomComponentParameters.md)) => *void*
+
+### **onPlayerBreak**
+`onPlayerBreak?: (arg0: BlockComponentPlayerBreakEvent, arg1: CustomComponentParameters) => void;`
+
+Type: (arg0: [*BlockComponentPlayerBreakEvent*](BlockComponentPlayerBreakEvent.md), arg1: [*CustomComponentParameters*](CustomComponentParameters.md)) => *void*
+
+### **onPlayerInteract**
+`onPlayerInteract?: (arg0: BlockComponentPlayerInteractEvent, arg1: CustomComponentParameters) => void;`
+
+This function will be called when a player sucessfully interacts with the block that this custom component is bound to.
+
+Type: (arg0: [*BlockComponentPlayerInteractEvent*](BlockComponentPlayerInteractEvent.md), arg1: [*CustomComponentParameters*](CustomComponentParameters.md)) => *void*
+
+### **onRandomTick**
+`onRandomTick?: (arg0: BlockComponentRandomTickEvent, arg1: CustomComponentParameters) => void;`
+
+This function will be called when a block randomly ticks.
+
+Type: (arg0: [*BlockComponentRandomTickEvent*](BlockComponentRandomTickEvent.md), arg1: [*CustomComponentParameters*](CustomComponentParameters.md)) => *void*
+
+### **onRedstoneUpdate**
+`onRedstoneUpdate?: (arg0: BlockComponentRedstoneUpdateEvent, arg1: CustomComponentParameters) => void;`
+
+This function will be called when an 'onRedstoneUpdate' engine event occurs if the block has a `minecraft:redstone_consumer` component and the redstone signal strength is >= to the components `min_power` field.
+
+Type: (arg0: [*BlockComponentRedstoneUpdateEvent*](BlockComponentRedstoneUpdateEvent.md), arg1: [*CustomComponentParameters*](CustomComponentParameters.md)) => *void*
+
+### **onStepOff**
+`onStepOff?: (arg0: BlockComponentStepOffEvent, arg1: CustomComponentParameters) => void;`
+
+This function will be called when an entity steps off the block that this custom component is bound to.
+
+Type: (arg0: [*BlockComponentStepOffEvent*](BlockComponentStepOffEvent.md), arg1: [*CustomComponentParameters*](CustomComponentParameters.md)) => *void*
+
+### **onStepOn**
+`onStepOn?: (arg0: BlockComponentStepOnEvent, arg1: CustomComponentParameters) => void;`
+
+This function will be called when an entity steps onto the block that this custom component is bound to.
+
+Type: (arg0: [*BlockComponentStepOnEvent*](BlockComponentStepOnEvent.md), arg1: [*CustomComponentParameters*](CustomComponentParameters.md)) => *void*
+
+### **onTick**
+`onTick?: (arg0: BlockComponentTickEvent, arg1: CustomComponentParameters) => void;`
+
+This function will be called when a block ticks.
+
+Type: (arg0: [*BlockComponentTickEvent*](BlockComponentTickEvent.md), arg1: [*CustomComponentParameters*](CustomComponentParameters.md)) => *void*

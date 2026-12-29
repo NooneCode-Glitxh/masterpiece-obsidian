@@ -1,0 +1,124 @@
+---
+type: guide
+from: "MicrosoftDocs/win32"
+source: "https://github.com/MicrosoftDocs/win32/blob/HEAD/desktop-src/direct3d10/d3d10-d3dxvec3transformnormalarray.md"
+licence: "CC BY 4.0"
+trust: project docs
+made: build.py
+---
+
+# D3DXVec3TransformNormalArray function (D3DX10Math.h)
+
+> [!Note]
+> The D3DX10 utility library is deprecated. We recommend that you use [DirectXMath](../dxmath/pg-xnamath-migration-d3dx.md) instead.
+
+Transforms an array (x, y, z, 0) by a given matrix.
+
+## Syntax
+
+
+```C++
+D3DXVECTOR3* D3DXVec3TransformNormalArray(
+  _Inout_       D3DXVECTOR3 *pOut,
+  _In_          UINT        OutStride,
+  _In_    const D3DXVECTOR3 *pV,
+  _In_          UINT        VStride,
+  _In_    const D3DXMATRIX  *pM,
+  _In_          UINT        n
+);
+```
+
+
+
+## Parameters
+
+<dl> <dt>
+
+*pOut* \[in, out\]
+</dt> <dd>
+
+Type: **[**D3DXVECTOR3**](../direct3d9/d3dxvector3.md)\***
+
+Pointer to the [**D3DXVECTOR3**](d3d10-d3dxvector3.md) array that is the result of the operation.
+
+</dd> <dt>
+
+*OutStride* \[in\]
+</dt> <dd>
+
+Type: **[**UINT**](../winprog/windows-data-types.md)**
+
+Stride between vectors in the output data stream.
+
+</dd> <dt>
+
+*pV* \[in\]
+</dt> <dd>
+
+Type: **const [**D3DXVECTOR3**](../direct3d9/d3dxvector3.md)\***
+
+Pointer to the source D3DXVECTOR3 array.
+
+</dd> <dt>
+
+*VStride* \[in\]
+</dt> <dd>
+
+Type: **[**UINT**](../winprog/windows-data-types.md)**
+
+Stride between vectors in the input data stream.
+
+</dd> <dt>
+
+*pM* \[in\]
+</dt> <dd>
+
+Type: **const [**D3DXMATRIX**](../direct3d9/d3dxmatrix.md)\***
+
+Pointer to the source [**D3DXMATRIX**](d3d10-d3dxmatrix.md) structure.
+
+</dd> <dt>
+
+*n* \[in\]
+</dt> <dd>
+
+Type: **[**UINT**](../winprog/windows-data-types.md)**
+
+Number of elements in the array.
+
+</dd> </dl>
+
+## Return value
+
+Type: **[**D3DXVECTOR3**](../direct3d9/d3dxvector3.md)\***
+
+Pointer to a D3DXVECTOR3 array that is the transformed array.
+
+## Remarks
+
+This function transforms the vector (pV->x, pV->y, pV->z, 0) by the matrix pointed to by pM.
+
+If you want to transform a normal, the matrix you pass to this function should be the transpose of the inverse of the matrix you would use to transform a point.
+
+The return value for this function is the same value returned in the pOut parameter. In this way, the **D3DXVec3TransformNormalArray** function can be used as a parameter for another function.
+
+## Requirements
+
+
+
+| Requirement | Value |
+|-------------------|-----------------------------------------------------------------------------------------|
+| Header<br/> | <dl> <dt>D3DX10Math.h</dt> </dl> |
+
+
+
+## See also
+
+<dl> <dt>
+
+[Math Functions](d3d10-graphics-reference-d3dx10-functions-math.md)
+</dt> </dl>
+
+ 
+
+ 

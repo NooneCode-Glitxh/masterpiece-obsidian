@@ -1,0 +1,169 @@
+---
+type: guide
+from: "colyseus/docs"
+source: "https://github.com/colyseus/docs/blob/HEAD/pages/learn.mdx"
+licence: "MIT"
+trust: project docs
+made: build.py
+---
+import { Cards } from "nextra/components";
+import { RocketIcon, FileCodeIcon, RepoIcon } from "@primer/octicons-react";
+import { ClientList, Client, DemoSource } from "../components/client-list";
+import { PremiumDemos, premiumDemos } from "../components/premium-demos";
+
+# Learn Multiplayer Game Development with Colyseus
+
+Tutorials that build a multiplayer game step by step, plus ready-to-run examples for your engine. Further down, open-source demos where one authoritative server drives clients across more than a dozen engines.
+
+<Cards>
+    <Cards.Card icon={<RocketIcon />} title="Getting Started" href="/getting-started" />
+    <Cards.Card icon={<FileCodeIcon />} title="Tutorials" href="/learn/tutorial" />
+    <Cards.Card icon={<RepoIcon />} title="Examples" href="/learn/examples" />
+</Cards>
+
+## Premium Demos
+
+{premiumDemos.length} complete prototypes you can play right now in your browser, each on an
+authoritative server. The action games run the whole netcode stack at once: client
+prediction, smoothed remotes and lag compensation. Fable of War puts 50 players in
+one room, and the server sends each of them only what they can see.
+
+We're actively expanding the set, and adding engine ports to it: Air Hockey
+already ships Godot and Unity clients alongside its Three.js build.
+
+<PremiumDemos />
+
+## Open-Source Demos
+
+Every one of these is MIT-licensed and free to clone. Each runs from a single authoritative server with multiple client implementations, one per game engine. Read the source to see exactly how each SDK connects, synchronizes state, and handles real-time gameplay with Colyseus.
+
+Unity, Godot, Defold, GameMaker and Haxe have a client in all three. Whichever
+you work in, there are three different projects to read in it.
+
+### Prediction Playground
+
+<DemoSource repo="colyseus/prediction-playground" />
+
+A tour rather than a game: twelve small labs, each isolating one
+[netcode](/netcode) technique. Reconciliation, the interpolation modes, dead
+reckoning, lag compensation, optimistic events, predicted spawns. Every lab has
+a live latency slider and shows the exact SDK-facing code it runs.
+
+{/* raw <img>: these are animated WebP, and Nextra's staticImage would hand them
+    to next/image, which can't compute a blur placeholder for an animation */}
+<img className="lab-shot" src="/demos/prediction/hero.webp" loading="lazy"
+    alt="The opening split screen: the same entity in the same room at 200 ms of injected latency, raw server echo above, client prediction below" />
+
+All twelve labs run on one shared server, so each client below is the same lab
+logic ported to a different SDK.
+
+<ClientList>
+    <Client engine="typescript" name="Web (TypeScript)" platforms="Web" platformsFull="Web"
+        play="https://prediction-colyseus.vercel.app/"
+        source="https://github.com/colyseus/prediction-playground/tree/main/src/client" />
+    <Client engine="unity" name="Unity" platforms="Desktop · Web · Mobile" platformsFull="Windows, macOS, Linux, WebGL, iOS, Android"
+        source="https://github.com/colyseus/prediction-playground/tree/main/clients/unity-app" />
+    <Client engine="godot" name="Godot (GDScript)" platforms="Desktop · Web" platformsFull="Windows, macOS, Linux, HTML5"
+        source="https://github.com/colyseus/prediction-playground/tree/main/clients/godot-gd-app" />
+    <Client engine="godot" name="Godot (C#)" platforms="Desktop" platformsFull="Windows, macOS, Linux"
+        source="https://github.com/colyseus/prediction-playground/tree/main/clients/godot-app" />
+    <Client engine="defold" name="Defold" platforms="Desktop · Web · Mobile" platformsFull="Windows, macOS, Linux, HTML5, iOS, Android"
+        source="https://github.com/colyseus/prediction-playground/tree/main/clients/defold-app" />
+    <Client engine="gamemaker" name="GameMaker" platforms="Desktop · Web" platformsFull="Windows, macOS, Linux, HTML5"
+        source="https://github.com/colyseus/prediction-playground/tree/main/clients/gamemaker-app" />
+    <Client engine="haxe" name="Haxe + Heaps" platforms="Desktop" platformsFull="Native (HL/C)"
+        source="https://github.com/colyseus/prediction-playground/tree/main/clients/haxe-app" />
+    <Client engine="c" name="C + raylib" platforms="Desktop · Web" platformsFull="Windows, macOS, Linux, Web (Emscripten)"
+        source="https://github.com/colyseus/prediction-playground/tree/main/clients/native-app" />
+    <Client engine="flutter" name="Flutter" platforms="macOS" platformsFull="macOS"
+        source="https://github.com/colyseus/prediction-playground/tree/main/clients/flutter-app" />
+    <Client engine="swift" name="Swift" platforms="macOS" platformsFull="macOS (SpriteKit)"
+        source="https://github.com/colyseus/prediction-playground/tree/main/clients/swift-app" />
+</ClientList>
+
+<div className="lab-shots">
+    <figure>
+        <img className="lab-shot" src="/demos/prediction/lab-06-lagcomp.webp" loading="lazy"
+            alt="Lab 06: lag compensation" />
+        <figcaption><strong>06 · Lag Compensation</strong>: the server rewinds to what you saw, so aiming at a moving target lands.</figcaption>
+    </figure>
+    <figure>
+        <img className="lab-shot" src="/demos/prediction/lab-10-hockey.webp" loading="lazy"
+            alt="Lab 10: composite world" />
+        <figcaption><strong>10 · Composite World</strong>: paddle and puck both predicted; the dashed ghost is the server trailing by one round trip.</figcaption>
+    </figure>
+</div>
+
+### Realtime Tanks Multiplayer
+
+<DemoSource repo="colyseus/realtime-tanks-demo" />
+
+A real-time arena shooter: drive, aim and fire against everyone else in the
+room, with health pickups and a live leaderboard. Nine clients, one server:
+every row below joins the *same* match.
+
+![Realtime Tanks running in the browser on PlayCanvas](/demos/tanks/web-playcanvas.webp)
+
+<ClientList>
+    <Client engine="javascript" name="PlayCanvas" platforms="Web" platformsFull="Web"
+        play="https://colyseus.io/realtime-tanks-demo/web-playcanvas/"
+        source="https://github.com/colyseus/realtime-tanks-demo/tree/master/web-playcanvas" />
+    <Client engine="gamemaker" name="GameMaker" platforms="Desktop · Web" platformsFull="Windows, macOS, Linux, HTML5"
+        play="https://colyseus.io/realtime-tanks-demo/gamemaker/"
+        source="https://github.com/colyseus/realtime-tanks-demo/tree/master/gamemaker" />
+    <Client engine="godot" name="Godot" platforms="Desktop · Web · Mobile" platformsFull="Windows, macOS, Linux, HTML5, iOS, Android"
+        play="https://colyseus.io/realtime-tanks-demo/godot/"
+        source="https://github.com/colyseus/realtime-tanks-demo/tree/master/godot" />
+    <Client engine="defold" name="Defold" platforms="Desktop · Web · Mobile" platformsFull="Windows, macOS, Linux, HTML5, iOS, Android"
+        play="https://colyseus.io/realtime-tanks-demo/defold/"
+        source="https://github.com/colyseus/realtime-tanks-demo/tree/master/defold" />
+    <Client engine="haxe" name="Haxe + Heaps" platforms="Desktop · Web" platformsFull="Web, Native (HL/C)"
+        play="https://colyseus.io/realtime-tanks-demo/haxe/"
+        source="https://github.com/colyseus/realtime-tanks-demo/tree/master/haxe" />
+    <Client engine="unity" name="Unity" platforms="Desktop · Web · Mobile" platformsFull="Windows, macOS, Linux, WebGL, iOS, Android"
+        play="https://colyseus.io/realtime-tanks-demo/unity/"
+        source="https://github.com/colyseus/realtime-tanks-demo/tree/master/unity" />
+    <Client engine="javascript" name="Three.js" platforms="Web" platformsFull="Web"
+        play="https://colyseus.io/realtime-tanks-demo/web-threejs/"
+        source="https://github.com/colyseus/realtime-tanks-demo/tree/master/web-threejs" />
+    <Client engine="construct3" name="Construct 3" platforms="Web" platformsFull="Web"
+        play="https://colyseus.io/realtime-tanks-demo/construct3/"
+        source="https://github.com/colyseus/realtime-tanks-demo/tree/master/construct3" />
+    <Client engine="monogame" name="MonoGame" platforms="Desktop" platformsFull="Windows, macOS, Linux"
+        source="https://github.com/colyseus/realtime-tanks-demo/tree/master/monogame" />
+</ClientList>
+
+### Turn-based "UNO" Card Game
+
+<DemoSource repo="colyseus/turnbased-cards-demo" />
+
+A four-player game of UNO: turn order, draw and discard piles, and bots to
+fill the empty seats. Six clients, one server: every row below sits at the
+*same* table.
+
+![Turn-based UNO running in the browser on React + React Three Fiber](/demos/uno/web-react.webp)
+
+<ClientList>
+    <Client engine="react" name="React + R3F" platforms="Web" platformsFull="Web"
+        source="https://github.com/colyseus/turnbased-cards-demo/tree/main/web-react" />
+    <Client engine="gamemaker" name="GameMaker" platforms="Desktop · Web" platformsFull="Windows, macOS, Linux, HTML5"
+        source="https://github.com/colyseus/turnbased-cards-demo/tree/main/gamemaker" />
+    <Client engine="godot" name="Godot" platforms="Desktop · Web · Mobile" platformsFull="Windows, macOS, Linux, HTML5, iOS, Android"
+        source="https://github.com/colyseus/turnbased-cards-demo/tree/main/godot" />
+    <Client engine="defold" name="Defold" platforms="Desktop · Web · Mobile" platformsFull="Windows, macOS, Linux, HTML5, iOS, Android"
+        source="https://github.com/colyseus/turnbased-cards-demo/tree/main/defold" />
+    <Client engine="haxe" name="Haxe + Heaps" platforms="Desktop · Web" platformsFull="Web, Native (HL/C)"
+        source="https://github.com/colyseus/turnbased-cards-demo/tree/main/haxe" />
+    <Client engine="unity" name="Unity" platforms="Desktop · Web · Mobile" platformsFull="Windows, macOS, Linux, WebGL, iOS, Android"
+        source="https://github.com/colyseus/turnbased-cards-demo/tree/main/unity" />
+</ClientList>
+
+## Framework Overview Talk
+
+Watch Endel Dreyer's talk at JS GameDev Summit 2022, organized by [GitNation](https://gitnation.org/). The talk covers how Colyseus handles authoritative game state, client synchronization, and room-based matchmaking.
+
+<iframe width="100%" height="400" src="https://www.youtube.com/embed/KnN6nRtfL44?start=260" title="Colyseus Framework Overview - JS GameDev Summit 2022" style={{ border: 0 }} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen></iframe>
+
+## Going Further
+
+Built your first room? The [Netcode section](/netcode) covers the prediction stack: authoritative input, client-side prediction, and lag compensation. These techniques are the built-in version of what the [tutorials](/learn/tutorial) build by hand.

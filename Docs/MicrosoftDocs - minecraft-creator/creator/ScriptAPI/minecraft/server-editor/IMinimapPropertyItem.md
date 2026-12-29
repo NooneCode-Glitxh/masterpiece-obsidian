@@ -1,0 +1,146 @@
+---
+type: guide
+from: "MicrosoftDocs/minecraft-creator"
+source: "https://github.com/MicrosoftDocs/minecraft-creator/blob/HEAD/creator/ScriptAPI/minecraft/server-editor/IMinimapPropertyItem.md"
+licence: "CC BY 4.0"
+trust: project docs
+made: build.py
+---
+# IMinimapPropertyItem Interface
+
+## Extends
+- *IPropertyItemBase*
+
+A property item which supports Minimap properties
+
+## Properties
+
+### **mapId**
+`read-only mapId: string;`
+
+Id of the map.
+
+Type: *string*
+
+### **mapImageHeight**
+`read-only mapImageHeight: number;`
+
+Height of the map image.
+
+Type: *number*
+
+### **mapImageWidth**
+`read-only mapImageWidth: number;`
+
+Width of the map image.
+
+Type: *number*
+
+## Methods
+- [isMarkerTypeVisible](#ismarkertypevisible)
+- [isMeMarkerShown](#ismemarkershown)
+- [registerCustomMarkerIcon](#registercustommarkericon)
+- [resizeMapImage](#resizemapimage)
+- [setMarkerTypeVisible](#setmarkertypevisible)
+- [setMeMarkerShown](#setmemarkershown)
+- [unregisterCustomMarkerIcon](#unregistercustommarkericon)
+
+### **isMarkerTypeVisible**
+`
+isMarkerTypeVisible(type: MinimapMarkerType): boolean
+`
+
+Get visibility for a specific marker type.
+
+#### **Parameters**
+- **type**: *MinimapMarkerType*
+  
+  The marker type to query.
+
+**Returns** *boolean*
+
+### **isMeMarkerShown**
+`
+isMeMarkerShown(): boolean
+`
+
+Get me marker visibility.
+
+**Returns** *boolean*
+
+### **registerCustomMarkerIcon**
+`
+registerCustomMarkerIcon(iconIdentifier: string, imagePath: string): void
+`
+
+Register a custom marker icon for UI rendering.
+
+#### **Parameters**
+- **iconIdentifier**: *string*
+  
+  The iconIdentifier string.
+- **imagePath**: *string*
+  
+  The image resource path.
+
+**Returns** *void*
+
+### **resizeMapImage**
+`
+resizeMapImage(width: number, height: number): void
+`
+
+Updates the size of the map image.
+
+#### **Parameters**
+- **width**: *number*
+  
+  New width of the image.
+- **height**: *number*
+  
+  New height of the image.
+
+**Returns** *void*
+
+### **setMarkerTypeVisible**
+`
+setMarkerTypeVisible(type: MinimapMarkerType, visible: boolean): void
+`
+
+Set visibility for a specific marker type.
+
+#### **Parameters**
+- **type**: *MinimapMarkerType*
+  
+  The marker type to toggle.
+- **visible**: *boolean*
+  
+  Whether the marker type should be visible.
+
+**Returns** *void*
+
+### **setMeMarkerShown**
+`
+setMeMarkerShown(shown: boolean): void
+`
+
+Set me marker visibility.
+
+#### **Parameters**
+- **shown**: *boolean*
+
+**Returns** *void*
+
+### **unregisterCustomMarkerIcon**
+`
+unregisterCustomMarkerIcon(iconIdentifier: string): void
+`
+
+Unregister a custom marker icon.
+
+#### **Parameters**
+- **iconIdentifier**: *string*
+  
+  The iconIdentifier string.
+
+**Returns** *void*

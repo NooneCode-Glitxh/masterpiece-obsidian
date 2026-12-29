@@ -1,0 +1,40 @@
+---
+type: guide
+from: "MicrosoftDocs/playfab-docs"
+source: "https://github.com/MicrosoftDocs/playfab-docs/blob/HEAD/playfab-docs/multiplayer/lobby/playfabmultiplayerreference-cpp/pfmatchmaking/structs/pfmatchmakingticketstatuschangedstatechange.md"
+licence: "CC BY 4.0"
+trust: project docs
+made: build.py
+---
+
+# PFMatchmakingTicketStatusChangedStateChange  
+
+Information specific to the *TicketStatusChanged* type of state change.  
+
+## Syntax  
+  
+```cpp
+struct PFMatchmakingTicketStatusChangedStateChange : PFMatchmakingStateChange {  
+    PFMatchmakingTicketHandle ticket;  
+}  
+```
+  
+### Members  
+  
+**`ticket`** &nbsp; PFMatchmakingTicketHandle  
+*must not be null*  
+  
+The matchmaking ticket whose status changed.
+  
+The new ticket status can be retrieved via [PFMatchmakingTicketGetStatus](../functions/pfmatchmakingticketgetstatus.md).
+  
+  
+## Requirements  
+  
+**Header:** PFMatchmaking.h
+  
+## See also  
+[PFMatchmaking members](../pfmatchmaking_members.md)  
+
+  
+  

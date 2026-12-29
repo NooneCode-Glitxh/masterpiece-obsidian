@@ -1,0 +1,152 @@
+---
+type: guide
+from: "MicrosoftDocs/minecraft-creator"
+source: "https://github.com/MicrosoftDocs/minecraft-creator/blob/HEAD/creator/ScriptAPI/minecraft/server-editor/ITagContainerPropertyItem.md"
+licence: "CC BY 4.0"
+trust: project docs
+made: build.py
+---
+# ITagContainerPropertyItem Interface
+
+## Extends
+- *IPropertyItemBase*
+
+A property item which supports Tag Container properties
+
+## Properties
+
+### **tags**
+`read-only tags: ReadonlyArray<string>;`
+
+Current tags value of the property item.
+
+Type: *ReadonlyArray<string>*
+
+### **tagsPool**
+`read-only tagsPool: ReadonlyArray<string>;`
+
+Current tags pool value of the property item.
+
+Type: *ReadonlyArray<string>*
+
+## Methods
+- [addTag](#addtag)
+- [addTagToPool](#addtagtopool)
+- [removeTag](#removetag)
+- [removeTagFromPool](#removetagfrompool)
+- [setTags](#settags)
+- [setTagsPool](#settagspool)
+- [setTitle](#settitle)
+- [setVariant](#setvariant)
+
+### **addTag**
+`
+addTag(tag: string): void
+`
+
+Adds a tag to the current tags.
+
+#### **Parameters**
+- **tag**: *string*
+  
+  Tag to add.
+
+**Returns** *void*
+
+### **addTagToPool**
+`
+addTagToPool(tag: string): void
+`
+
+Adds a tag to the tags pool.
+
+#### **Parameters**
+- **tag**: *string*
+  
+  Tag to add to the pool.
+
+**Returns** *void*
+
+### **removeTag**
+`
+removeTag(tag: string): void
+`
+
+Removes a tag from the current tags.
+
+#### **Parameters**
+- **tag**: *string*
+  
+  Tag to remove.
+
+**Returns** *void*
+
+### **removeTagFromPool**
+`
+removeTagFromPool(tag: string): void
+`
+
+Removes a tag from the tags pool.
+
+#### **Parameters**
+- **tag**: *string*
+  
+  Tag to remove from the pool.
+
+**Returns** *void*
+
+### **setTags**
+`
+setTags(tags: string[] | undefined): void
+`
+
+Updates all tags.
+
+#### **Parameters**
+- **tags**: *string*[] | *undefined*
+  
+  New tags array.
+
+**Returns** *void*
+
+### **setTagsPool**
+`
+setTagsPool(tagsPool: string[] | undefined): void
+`
+
+Updates the tags pool.
+
+#### **Parameters**
+- **tagsPool**: *string*[] | *undefined*
+  
+  New tags pool array.
+
+**Returns** *void*
+
+### **setTitle**
+`
+setTitle(title: LocalizedString): void
+`
+
+Set title of the property item.
+
+#### **Parameters**
+- **title**: *LocalizedString*
+  
+  New title.
+
+**Returns** *void*
+
+### **setVariant**
+`
+setVariant(variant: TagContainerVariant | undefined): void
+`
+
+Sets the visual variant of the tag container.
+
+#### **Parameters**
+- **variant**: *TagContainerVariant* | *undefined*
+  
+  New variant.
+
+**Returns** *void*

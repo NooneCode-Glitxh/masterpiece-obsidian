@@ -1,0 +1,343 @@
+---
+type: guide
+from: "Facepunch/sbox-docs"
+source: "https://github.com/Facepunch/sbox-docs/blob/HEAD/docs/assets/clothing/guidelines-quality-bar.md"
+licence: "CC BY 4.0"
+trust: project docs
+made: build.py
+---
+
+# Guidelines & Quality Bar
+
+Use the Human reference meshes and clothing when applying these guidelines. Some older illustrations show the retired Citizen model; their topology and layering examples are not a requirement to make a Citizen version.
+
+# Keeping to our Quality Bar
+
+
+These quality guidelines will help you through the process of creating clothing that stands a better chance of being accepted for sale on the **s&box store**. 
+
+
+
+:::info
+Many of these guidelines cover case-by-case situations. If you need a direct reference for triangle counts, texture sizes, and quality, look towards the existing clothing assets. 
+
+:::
+
+
+
+---
+
+## Triangle count  🔢
+
+
+![Checking clothing triangle count](./images/triangle_count.mp4)
+
+
+Checking over examples of existing clothing, you may be able to get a rough estimate of a clothing asset's triangle count. 'Common sense' should help guide you, but here are some examples of triangle counts across our own assets.
+
+
+![](./images/triangle-count.png)
+
+![](./images/triangle-count-1.png)
+
+
+:::info
+Triangle count should scale to the complexity of the design, and how much it covers the base body. 20-30k tris should generally be your hard limit. For example, a baseball cap will never need to be 20k tris. 
+
+:::
+
+
+
+---
+
+## Topology 🕸️
+
+
+![Good vs bad topology](./images/topology_explain.mp4)
+
+
+![](./images/topology-1.png)
+
+Example above shows the difference between **==bad==** and **==good==** topology on a clothing piece. 
+
+
+
+:::tip
+If you're unsure how dense your topology should be, use the Human reference body's wireframe as a guide.
+
+:::
+
+
+![](./images/topology.gif)
+
+Another example :
+
+![](./images/another-example.png)
+
+Well-made topology is very important to make sure the mesh will deform, bend, and stretch properly once your asset is skinned (rigged). Generally, we have denser amount of quads in areas like the knees, elbows, and any place where the body will crease and bend.
+
+
+
+---
+
+## Layering 🧅
+
+![](./images/layering.gif)
+
+We make clothing that can fit together (under or over), to create multiple outfit combinations. Shirts fit under jackets, jackets over shirts, trousers under shirts, shoes under trousers, etc.
+
+If you're making a shirt, you want to make sure it fits under the jackets, which you can test within your project scene. 
+
+Some amount of clipping is inevitable, given there are hundreds / thousands of outfit combinations, which is understandable. Though anything aggressively clipping over or under would be cause for concern, and most likely declined.
+
+
+:::info
+Full outfits, closed jackets, and clothing that covers both the upper and lower part of the body (like jumpsuits) are the exceptions to the rule. If a jacket is zipped up and doesn't show any of the lower layer (shirt) you wouldn't need it to work on top of the shirts, though it would still need to work on top of the trousers.
+
+:::
+
+
+**Please read our** [**Layering Clothing**](/assets/clothing/layering-clothing.md) **page for detailed information and guides.** 
+
+
+---
+
+## **Texture Sizes 🖼️**
+
+
+1k `(1024 x 1024)` and 2k `(2048 x 2048)` textures for clothing is heavily encouraged. Like tricounts, it's a case by case situation, considering the complexity and size of the asset. 
+
+As a rule of thumb, here's what you should generally be using :
+
+* **Hats**: 512px or 1024px  
+* **Glasses:** 512px
+* **Shirts:** 1024px or 2048px 
+* **Jackets:** 1024px or 2048px 
+* **Trousers:** 1024px or 2048px 
+* **Shoes:** 512px or 1024px 
+* **Gloves:** 512px or 1024px
+* **Full outfits:** one 4096px or multiple materials up to 2048px each
+
+Of course, if you can get away with less, you should go for it!
+
+
+:::info
+Please keep in mind that you're making clothing primarily used in third person view. In most situations, you won't ***need*** high texture sizes. It's okay if you can't see the fibre pattern on a single piece of stitching.
+
+:::
+
+
+
+---
+
+## Number of Materials 🧾
+
+
+
+:::warning
+In most cases, clothing should only need one material set. 
+
+:::
+
+Keeping the amount of materials down is one of the most important things for performance, as each additional material will impart an additional draw call, which is an expensive operation.
+
+Common sense should generally keep you on track. A shirt doesn't need 3 materials. 
+
+If you need extra texture density, and one material doesn't feel like it's enough, it's usually better to stick to one material, but with a higher texture resolution instead.
+
+In cases like the winter coat that features fur, you can have that as a separate extra material. 
+
+
+![](./images/number-of-materials.png)
+
+
+:::info
+For complex single pieces, 2 materials is more than enough in nearly every case.
+
+:::
+
+
+Like with triangle counts, higher numbers aren't always better! The more you can pack into one material, the better. For example below, this medieval armour is using only a single 2048px set.
+
+
+![](./images/like-with-triangle-counts-higher-numbers-aren-t-always-bett.png)
+
+
+---
+
+## Clothing materials 🕶️
+
+Select your material in the Asset Browser. In the Inspector, choose the **Standard** shader and assign your color, normal, roughness and ambient occlusion maps.
+
+For metal parts such as buckles, enable **Metalness Texture** under **PBR** and assign the metalness map.
+
+For cutouts such as lace, enable **Alpha Test** under **Translucent**. Assign your transparency texture to **Translucency** and adjust **Alpha Test Reference** to keep the edges clean. See [Render States](/rendering/shaders/render-states.md) for how alpha testing works.
+
+Under **Ambient Occlusion**, adjust **Direct Diffuse** and **Direct Specular** to control how much the map affects direct light.
+
+![Standard shader properties with Translucent, PBR and Ambient Occlusion expanded](./images/standard-material-inspector.png)
+
+:::info
+For clothing, prepare color, normal, bent normal, roughness and ambient occlusion maps. Keep the bent normal map with your source textures, as the Standard shader has no separate input for it. Metalness and alpha maps are optional.
+:::
+
+
+
+---
+
+## Clothing Skinning 🩻
+
+
+At the final stage of making a clothing asset, you will need to 'skin' your model. We expect the results to be exceptional, without any obvious **clipping, wrong skin-joint naming / missing joints or any major errors.** 
+
+
+![](./images/clothing-skinning.png)
+
+We recognise skinning adds more time to the production of making a clothing asset.
+
+
+
+:::warning
+The most important thing to never forget when skinning: the limb bones (`{arm/leg}_{upper/lower}_{R/L}`) are "containers" for their `*_twist{0/1}` bones.
+
+
+**Limb bones aren't skinning anything and should never skin anything; only their underlying "twist" bones should be assigned to skinning.** Limb bones are only "containers". If you don't respect this, height scaling will not work properly.
+
+:::
+
+
+
+:::warning
+We understand minor errors can happen. Though errors that are very noticeable will be flagged as an issue and will harm the chances of your clothing submission being accepted. 
+
+:::
+
+
+---
+
+
+## 'Level of Detail' meshes (LODs) ⚙️
+
+
+
+:::warning
+These are mandatory.
+
+:::
+
+
+Level of detail meshes keep processing load down on the GPU. When lots of triangles are packed in a very small area of the screen, the GPU spends a long time rendering the same pixels over and over. Simplifying meshes at a distance avoids this.
+
+
+Here's how we generally approach making LOD meshes for clothing.
+
+### **LOD0:** the starting point.
+
+5,000 triangles in this example. 
+
+### **LOD1:** 4,000 triangles, fairly short distance.
+
+This level only reduces the highest detail areas. 
+
+### **LOD2:** 1,000-1,500 triangles, medium distance.
+
+This level leaves major shapes and folds intact. Small details would be heavily reduced.
+
+### **LOD3:** 100-200 (or less) triangles, long distance.
+
+Extremely basic shapes. At this point, the character is only a handful of pixels on the screen.
+
+### **LOD4:** optional, removing extra materials.
+
+When we use this level, we use the same mesh as LOD3, but with only one material, to further reduce draw calls. Depending on your design, you could proceed with this material reduction on LOD3 as well.
+
+
+Here's an example with one of our hoodies.
+
+
+![Clothing LOD level example](./images/lod.mp4)
+
+
+
+:::tip
+Always keep in mind that your model will be seen from primarily a third person view. At LOD2 and LOD3, most fine details will be barely seen.
+
+:::
+
+
+You can check your LOD meshes in ModelDoc through the wireframe feature, or the 'quad overdraw' debug visualization. The older recording below demonstrates these views using the retired Citizen model; check your own clothing on the Human model.
+
+
+![ModelDoc](./images/sbox_modeldoc_lod.mp4)
+
+When you see the wireframe turning 'solid', this is a sign triangle density should be reduced. Likewise, in the 'quad overdraw' view, solid blue is best.
+
+
+
+---
+
+## Final Model Checks ☑️
+
+
+You're close to finishing and submitting your asset,  **but first consider** -
+
+![](./images/final-model-checks.png)
+
+***Does your clothing asset have…***
+
+- [ ] A reasonable triangle count ?
+- [ ] Good topology that deforms and skins well?
+- [ ] No more than two materials?
+- [ ] Suitable texture size(s)? 
+
+
+If you're unable to check one of these off, consider adjusting your model. 
+
+
+
+:::tip
+If you're finding it difficult to estimate the size of your triangle counts, how your topology should look in certain areas, how to manage your materials and their texture sizes… **consider reaching out to the s&box team through our community Discord server.**
+
+:::
+
+
+
+---
+
+## **Human Fit** 🧍
+
+![](./images/human-variations-2.gif)
+
+Make your clothing for the Human model from the start. A separate Citizen version is not needed. Test the fit on both male and female bodies, and make a female fit where the same mesh does not work for both.
+
+
+![](./images/human-variations-1.png)
+
+
+![](./images/human-variations.png)
+
+Assign your Human clothing VMDL to **Model** in the `.clothing` file. The illustrations show the older editor setup, where this field was labelled **Human Alt Model**.
+
+
+Assign a **Female Model** when the clothing needs a different fit, particularly when it includes exposed skin from the base body. Items that fit both bodies can use the same standard Human model.
+
+
+
+![](./images/you-also-will-need-to-add-a-human-alt-female-model-but.png)
+
+Check that both fits work with the other Human clothing layers.
+
+
+If you are updating existing clothing made for the retired Citizen, the conversion guide covers reshaping the mesh and rebuilding its LODs. It also explains how to make a female fit.
+
+
+**Read through our** [**Morphing to Human Guide**](/assets/clothing/morphing-to-humans.md).
+
+
+
+---
+
+
+## Get feedback
+
+For feedback on your clothing, ask in the [official s&box Discord](https://discord.gg/sbox). When you're ready, [publish your clothing to the Steam Workshop](/assets/clothing/publishing-clothing.md#publishing-to-steam-workshop).

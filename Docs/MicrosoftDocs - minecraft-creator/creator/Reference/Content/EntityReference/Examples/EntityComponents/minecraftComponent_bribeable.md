@@ -1,0 +1,35 @@
+---
+type: guide
+from: "MicrosoftDocs/minecraft-creator"
+source: "https://github.com/MicrosoftDocs/minecraft-creator/blob/HEAD/creator/Reference/Content/EntityReference/Examples/EntityComponents/minecraftComponent_bribeable.md"
+licence: "CC BY 4.0"
+trust: project docs
+made: build.py
+---
+
+# Entity Documentation - minecraft:bribeable
+
+Defines the way an entity can get into the 'bribed' state.
+
+
+## Bribeable Properties
+
+|Name       |Default Value |Type |Description |Example Values |
+|:----------|:-------------|:----|:-----------|:------------- |
+| bribe_cooldown | 2 | Decimal number | Time in seconds before the Entity can be bribed again. |  | 
+| bribe_items | *not set* | Array of strings | The list of items that can be used to bribe the entity. Can be an array or a single item string. | Dolphin: `["fish","salmon"]` | 
+| bribe_items (as String) | *not set* | String |  |  | 
+
+## Samples
+
+#### [Dolphin](https://github.com/Mojang/bedrock-samples/tree/preview/behavior_pack/entities/dolphin.json)
+
+
+```json
+"minecraft:bribeable": {
+  "bribe_items": [
+    "fish",
+    "salmon"
+  ]
+}
+```

@@ -1,0 +1,109 @@
+---
+type: guide
+from: "MicrosoftDocs/minecraft-creator"
+source: "https://github.com/MicrosoftDocs/minecraft-creator/blob/HEAD/creator/ScriptAPI/minecraft/server-editor/IBlockTablePropertyItem.md"
+licence: "CC BY 4.0"
+trust: project docs
+made: build.py
+---
+# IBlockTablePropertyItem Interface
+
+## Extends
+- *IPropertyItemBase*
+
+A property item which supports Block Table properties
+
+## Methods
+- [addOrUpdateEntry](#addorupdateentry)
+- [deleteEntry](#deleteentry)
+- [getEntry](#getentry)
+- [setHighlightedBlock](#sethighlightedblock)
+- [setTitle](#settitle)
+- [updateEntries](#updateentries)
+
+### **addOrUpdateEntry**
+`
+addOrUpdateEntry(block: string | minecraftserver.BlockType, blockInfo: IBlockTableEntryInfo): void
+`
+
+Create new or update an existing entry in the block table
+
+#### **Parameters**
+- **block**: *string* | *minecraftserver.BlockType*
+  
+  a new entry in the block table.
+- **blockInfo**: *IBlockTableEntryInfo*
+  
+  block info for the entry in the block table.
+
+**Returns** *void*
+
+### **deleteEntry**
+`
+deleteEntry(block: string): void
+`
+
+Delete entry in the block table, by block name
+
+#### **Parameters**
+- **block**: *string*
+  
+  an entry in the block table.
+
+**Returns** *void*
+
+### **getEntry**
+`
+getEntry(block: string | minecraftserver.BlockType): IBlockTableEntryInfo | undefined
+`
+
+Read entry from the block table, by block name
+
+#### **Parameters**
+- **block**: *string* | *minecraftserver.BlockType*
+  
+  an entry in the block table.
+
+**Returns** *IBlockTableEntryInfo* | *undefined*
+
+### **setHighlightedBlock**
+`
+setHighlightedBlock(blockId?: string): void
+`
+
+Highlights the row for a block, or clears the highlight when undefined.
+
+#### **Parameters**
+- **blockId**?: *string*
+  
+  Block ID matching an entry key.
+
+**Returns** *void*
+
+### **setTitle**
+`
+setTitle(title: LocalizedString): void
+`
+
+Updates title of the property item.
+
+#### **Parameters**
+- **title**: *LocalizedString*
+  
+  New title.
+
+**Returns** *void*
+
+### **updateEntries**
+`
+updateEntries(entries: Map<string, IBlockTableEntryInfo>): void
+`
+
+Update the block table entries
+
+#### **Parameters**
+- **entries**: *Map<string, IBlockTableEntryInfo>*
+  
+  The new value for the block table.
+
+**Returns** *void*

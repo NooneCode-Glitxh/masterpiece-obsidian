@@ -1,0 +1,32 @@
+---
+type: guide
+from: "PaperMC/docs"
+source: "https://github.com/PaperMC/docs/blob/HEAD/src/content/docs/misc/contact.md"
+licence: "BSD 2-Clause"
+trust: project docs
+made: build.py
+---
+
+## Discord
+
+The PaperMC project handles most communication via Discord. Use the following invite: https://discord.gg/papermc
+
+## Forums
+
+:::caution
+After careful consideration and due to limited usage, we’ve made the decision to discontinue the PaperMC forums.
+Moving forward, we recommend using Hangar for plugin uploads. For all other community discussions and support,
+please join us on Discord.
+:::
+
+- [Forums](https://forums.papermc.io)
+
+## Twitter/X
+
+We often tweet out version release notes, update notices, and other information via our Twitter
+page.
+
+- [@PaperPowered](https://x.com/PaperPowered)
+
+You should not DM or @ this account for support. It is not checked as regularly as the above
+locations.

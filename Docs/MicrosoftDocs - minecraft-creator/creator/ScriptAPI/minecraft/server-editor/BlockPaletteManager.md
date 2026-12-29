@@ -1,0 +1,139 @@
+---
+type: guide
+from: "MicrosoftDocs/minecraft-creator"
+source: "https://github.com/MicrosoftDocs/minecraft-creator/blob/HEAD/creator/ScriptAPI/minecraft/server-editor/BlockPaletteManager.md"
+licence: "CC BY 4.0"
+trust: project docs
+made: build.py
+---
+# BlockPaletteManager Class
+
+## Methods
+- [addOrReplacePalette](#addorreplacepalette)
+- [getPalette](#getpalette)
+- [getPaletteIdList](#getpaletteidlist)
+- [getPaletteItem](#getpaletteitem)
+- [getPrimaryPalette](#getprimarypalette)
+- [getSelectedBlockType](#getselectedblocktype)
+- [getSelectedItem](#getselecteditem)
+- [removePalette](#removepalette)
+- [setPaletteItem](#setpaletteitem)
+- [setPrimaryPalette](#setprimarypalette)
+- [setSelectedItem](#setselecteditem)
+
+### **addOrReplacePalette**
+`
+addOrReplacePalette(paletteId: string, palette: BlockPalette): void
+`
+
+#### **Parameters**
+- **paletteId**: *string*
+- **palette**: [*BlockPalette*](BlockPalette.md)
+  
+Notes:
+- This function can't be called in restricted-execution mode.
+
+### **getPalette**
+`
+getPalette(paletteId: string): BlockPalette | undefined
+`
+
+#### **Parameters**
+- **paletteId**: *string*
+
+**Returns** [*BlockPalette*](BlockPalette.md) | *undefined*
+
+### **getPaletteIdList**
+`
+getPaletteIdList(): string[]
+`
+
+**Returns** *string*[]
+
+### **getPaletteItem**
+`
+getPaletteItem(paletteId: string, index: number): IBlockPaletteItem
+`
+
+#### **Parameters**
+- **paletteId**: *string*
+- **index**: *number*
+
+**Returns** [*IBlockPaletteItem*](IBlockPaletteItem.md)
+  
+Notes:
+- This function can throw errors.
+
+### **getPrimaryPalette**
+`
+getPrimaryPalette(): BlockPalette
+`
+
+**Returns** [*BlockPalette*](BlockPalette.md)
+
+### **getSelectedBlockType**
+`
+getSelectedBlockType(): minecraftserver.BlockType
+`
+
+**Returns** [*@minecraft/server.BlockType*](../../../scriptapi/minecraft/server/BlockType.md)
+  
+Notes:
+- This function can throw errors.
+
+### **getSelectedItem**
+`
+getSelectedItem(): IBlockPaletteItem
+`
+
+**Returns** [*IBlockPaletteItem*](IBlockPaletteItem.md)
+
+### **removePalette**
+`
+removePalette(paletteId: string): void
+`
+
+#### **Parameters**
+- **paletteId**: *string*
+  
+Notes:
+- This function can't be called in restricted-execution mode.
+- This function can throw errors.
+
+### **setPaletteItem**
+`
+setPaletteItem(paletteId: string, index: number, item: IBlockPaletteItem): void
+`
+
+#### **Parameters**
+- **paletteId**: *string*
+- **index**: *number*
+- **item**: [*IBlockPaletteItem*](IBlockPaletteItem.md)
+  
+Notes:
+- This function can't be called in restricted-execution mode.
+- This function can throw errors.
+
+### **setPrimaryPalette**
+`
+setPrimaryPalette(paletteId: string): void
+`
+
+#### **Parameters**
+- **paletteId**: *string*
+  
+Notes:
+- This function can't be called in restricted-execution mode.
+- This function can throw errors.
+
+### **setSelectedItem**
+`
+setSelectedItem(item: IBlockPaletteItem): void
+`
+
+#### **Parameters**
+- **item**: [*IBlockPaletteItem*](IBlockPaletteItem.md)
+  
+Notes:
+- This function can't be called in restricted-execution mode.
+- This function can throw errors.

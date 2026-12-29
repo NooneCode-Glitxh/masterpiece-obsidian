@@ -1,0 +1,9 @@
+{
+  "userIgnoreFilters": [
+    "_tools/",
+    "_data/"
+  ],
+  "alwaysUpdateLinks": false,
+  "readableLineLength": true,
+  "defaultViewMode": "preview"
+}

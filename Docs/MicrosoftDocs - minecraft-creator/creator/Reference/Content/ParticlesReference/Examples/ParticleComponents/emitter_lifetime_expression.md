@@ -1,0 +1,35 @@
+---
+type: guide
+from: "MicrosoftDocs/minecraft-creator"
+source: "https://github.com/MicrosoftDocs/minecraft-creator/blob/HEAD/creator/Reference/Content/ParticlesReference/Examples/ParticleComponents/emitter_lifetime_expression.md"
+licence: "CC BY 4.0"
+trust: project docs
+made: build.py
+---
+
+# Particles Documentation - minecraft:emitter_lifetime_expression
+
+Controls when the emitter activates and expires using Molang expressions. The activation expression starts particle emission when it evaluates to non-zero, and the expiration expression stops it. This enables dynamic effects tied to entity state—like flames that only appear when an entity is on fire, or magic particles that pulse with the caster's mana.
+
+
+## Client Particles Emitter Lifetime Expression Properties
+
+|Name       |Default Value |Type |Description |
+|:----------|:-------------|:----|:-----------|
+| activation_expression | 1 | Molang | When the expression is non-zero, the emitter is activated. Can be a number or Molang expression. | 
+| activation_expression (as Named set of objects) | *not set* | Key/item pairs of [Activation Expression (Legacy Molang Expression)](#legacy-molang-expression) items |  | 
+| activation_expression (as Decimal number) | *not set* | Decimal number |  | 
+| expiration_expression | 0 | Molang | When the expression is non-zero, the emitter expires. Can be a number or Molang expression. | 
+| expiration_expression (as Named set of objects) | *not set* | Key/item pairs of [Expiration Expression (Legacy Molang Expression)](#legacy-molang-expression) items |  | 
+| expiration_expression (as Decimal number) | *not set* | Decimal number |  | 
+
+### Legacy Molang Expression
+
+#### Legacy Molang Expression Properties
+
+**JSON path:** `activation_expression`
+
+|Name       |Default Value |Type |Description |
+|:----------|:-------------|:----|:-----------|
+| expression | *not set* | String |  | 
+| version | *not set* | Integer number |  | 

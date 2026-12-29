@@ -1,0 +1,103 @@
+---
+type: guide
+from: "MicrosoftDocs/minecraft-creator"
+source: "https://github.com/MicrosoftDocs/minecraft-creator/blob/HEAD/creator/ScriptAPI/minecraft/server/BlockItemFrameComponent.md"
+licence: "CC BY 4.0"
+trust: project docs
+made: build.py
+---
+# BlockItemFrameComponent Class
+
+> [!CAUTION]
+> This class is still in pre-release.  Its signature may change or it may be removed in future releases.
+
+## Extends
+- [*BlockComponent*](BlockComponent.md)
+
+Represents the frame holding an item of a block in the world. You can replace the item, remove it, drop it into the world, or get and set its rotation.
+
+## Methods
+- [dropFramedItem](#dropframeditem)
+- [getFramedItem](#getframeditem)
+- [getRotation](#getrotation)
+- [setFramedItem](#setframeditem)
+- [setRotation](#setrotation)
+
+### **dropFramedItem**
+`
+dropFramedItem(): void
+`
+
+Removes the framed item and drops it into the world.
+  
+Notes:
+- This function can't be called in restricted-execution mode.
+- This function can throw errors.
+  - Throws [*InvalidBlockComponentError*](InvalidBlockComponentError.md)
+
+### **getFramedItem**
+`
+getFramedItem(): ItemStack | undefined
+`
+
+Gets the item stack currently displayed in the frame.
+
+**Returns** [*ItemStack*](ItemStack.md) | *undefined* - The framed item stack, or undefined if the frame is empty.
+  
+Notes:
+- This function can throw errors.
+  - Throws [*InvalidBlockComponentError*](InvalidBlockComponentError.md)
+
+### **getRotation**
+`
+getRotation(): ItemFrameRotation
+`
+
+Gets the current rotation of the item frame.
+
+**Returns** [*ItemFrameRotation*](ItemFrameRotation.md) - The current [*@minecraft/server.ItemFrameRotation*](../../../scriptapi/minecraft/server/ItemFrameRotation.md) of the item frame.
+  
+Notes:
+- This function can throw errors.
+  - Throws [*InvalidBlockComponentError*](InvalidBlockComponentError.md)
+
+### **setFramedItem**
+`
+setFramedItem(itemStack?: ItemStack): void
+`
+
+Sets or replaces the item displayed in the frame. Pass undefined to remove the item without dropping it.
+
+#### **Parameters**
+- **itemStack**?: [*ItemStack*](ItemStack.md) = `null`
+  
+  The item stack to display in the frame, or undefined to clear it without dropping it.
+  
+Notes:
+- This function can't be called in restricted-execution mode.
+- This function can throw errors.
+  - Throws [*InvalidBlockComponentError*](InvalidBlockComponentError.md)
+
+### **setRotation**
+`
+setRotation(rotation: ItemFrameRotation): void
+`
+
+Sets the rotation of the item frame.
+
+#### **Parameters**
+- **rotation**: [*ItemFrameRotation*](ItemFrameRotation.md)
+  
+  The [*@minecraft/server.ItemFrameRotation*](../../../scriptapi/minecraft/server/ItemFrameRotation.md) to apply to the item frame.
+  
+Notes:
+- This function can't be called in restricted-execution mode.
+- This function can throw errors.
+  - Throws [*InvalidBlockComponentError*](InvalidBlockComponentError.md)
+
+## Constants
+
+### **componentId**
+`static read-only componentId = "minecraft:item_frame";`
+
+Type: *string*

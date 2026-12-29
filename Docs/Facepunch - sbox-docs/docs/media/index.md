@@ -1,0 +1,40 @@
+---
+type: guide
+from: "Facepunch/sbox-docs"
+source: "https://github.com/Facepunch/sbox-docs/blob/HEAD/docs/media/index.md"
+licence: "CC BY 4.0"
+trust: project docs
+made: build.py
+---
+
+# Media
+
+s&box supports video playback, audio streaming, music, voice chat, positional 3D audio, and video encoding.
+
+See [Video](/media/video.md) and [Audio](/media/audio.md) for more details.
+
+## Codec & Format Support
+
+### Video
+
+| Codec | Formats | Encode | Notes |
+|---|---|---|---|
+| VP9 | .webm, .mp4 | Yes | |
+| AV1 | .webm, .mp4 | Yes | Best compression and quality |
+| WebP | .webp | Yes | Supports transparency |
+| H.264 | .mp4 | No | Windows only via Media Foundation, not recommended |
+
+### Audio
+
+| Codec | Formats | Notes |
+|---|---|---|
+| Opus | .webm, .mp4 | |
+| Vorbis | .ogg | |
+| MP3 | .mp3 | |
+| WAV / PCM | .wav | |
+| AAC | .mp4 | Windows only via Media Foundation, not recommended |
+
+:::warning
+H.264 and AAC are only available on Windows via system decoders. Use VP9 or AV1 for video, and Opus, MP3, or WAV for audio.
+:::
+

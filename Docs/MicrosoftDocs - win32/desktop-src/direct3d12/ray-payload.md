@@ -1,0 +1,13 @@
+---
+type: guide
+from: "MicrosoftDocs/win32"
+source: "https://github.com/MicrosoftDocs/win32/blob/HEAD/desktop-src/direct3d12/ray-payload.md"
+licence: "CC BY 4.0"
+trust: project docs
+made: build.py
+---
+
+# Ray payload structure 
+
+A user-defined structure that is provided as an inout argument in a [**TraceRay**](traceray-function.md) call, and as an inout parameter in the shader types that may access the ray payload, which include [any hit](any-hit-shader.md), [closest hit](closest-hit-shader.md), and [miss](miss-shader.md) shaders. Any shaders that access the ray payload must use the same structure as the one provided at the originating **TraceRay** call.  Even if one of these shaders doesn’t reference the ray payload at all, it still must specify the matching payload as the originating **TraceRay** call.
+

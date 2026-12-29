@@ -1,0 +1,64 @@
+---
+type: guide
+from: "MicrosoftDocs/win32"
+source: "https://github.com/MicrosoftDocs/win32/blob/HEAD/desktop-src/direct3dhlsl/d3dx-float2-to-r16g16-float.md"
+licence: "CC BY 4.0"
+trust: project docs
+made: build.py
+---
+
+# D3DX\_FLOAT2\_to\_R16G16\_FLOAT function
+
+Packs the given XMFLOAT2 back into a DXGI\_FORMAT\_R16G16\_FLOAT.
+
+## Syntax
+
+``` syntax
+UINT D3DX_FLOAT2_to_R16G16_FLOAT(
+   XMFLOAT2 unpackedInput
+);
+```
+
+## Parameters
+
+<dl> <dt>
+
+*unpackedInput* 
+</dt> <dd>
+
+The unpacked shader data.
+
+</dd> </dl>
+
+## Return value
+
+The packed shader data.
+
+## Requirements
+
+
+
+| Requirement | Value |
+|-------------------|--------------------------------------------------------------------------------------------------------|
+| Header<br/> | <dl> <dt>D3DX\_DXGIFormatConvert.inl</dt> </dl> |
+
+
+
+## See also
+
+<dl> <dt>
+
+[Functions](format-conversion-functions.md)
+</dt> <dt>
+
+[Unpacking and Packing DXGI\_FORMAT for In-Place Image Editing](dx-graphics-hlsl-unpacking-packing-dxgi-format.md)
+</dt> </dl>
+
+ 
+
+ 
+
+
+
+
+

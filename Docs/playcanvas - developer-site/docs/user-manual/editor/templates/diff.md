@@ -1,0 +1,20 @@
+---
+type: guide
+from: "playcanvas/developer-site"
+source: "https://github.com/playcanvas/developer-site/blob/HEAD/docs/user-manual/editor/templates/diff.md"
+licence: "MIT"
+trust: project docs
+made: build.py
+---
+
+The Override Diff View shows a detailed list of all the Template Overrides for a Template Instance. In here you can compare the overridden value to the value in the Template Asset and you can select which overrides to apply or revert.
+
+![Diff View](/img/user-manual/editor/templates/diff.webp)
+
+## Applying Overrides
+
+Click on the dot next to each override to see a dropdown menu to apply the override. If you have nested Templates then you will have the option to apply the change to any parent Template.
+
+## Reverting Overrides
+
+Click on the dot next to each override and click Revert to revert the override.

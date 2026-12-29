@@ -1,0 +1,65 @@
+---
+type: game
+year: 2020
+genre:
+  - "adventure video game"
+  - "photography game"
+developer:
+  - "ustwo Games"
+publisher:
+  - "ustwo Games"
+  - "PID Publishing"
+platform:
+  - "Microsoft Windows"
+  - "macOS"
+engine:
+  - "[[Unity (video game)|Unity]]"
+mode:
+  - "single-player video game"
+complete: 80
+words: 389
+sources: 16
+source: "https://en.wikipedia.org/w/index.php?oldid=1381489038"
+licence: CC BY-SA 4.0
+trust: community, cited
+checked: 2026-10-22
+made: build.py
+aliases:
+  - "Alba: A Wildlife Adventure"
+---
+
+# Alba: A Wildlife Adventure
+
+***Alba: A Wildlife Adventure*** is a 2020 open-world [[Adventure game|adventure game]] developed and published by Ustwo Games. It was released on iOS, macOS and Windows in 2020, and for Nintendo Switch, PlayStation 4, PlayStation 5, Xbox One and Xbox Series X/S in 2021. The Windows and console ports were published by PID Games along with Ustwo. The game focuses on exploring the island and conserving wildlife.
+
+## Synopsis
+
+The game takes place in and around Secarral, a fictional island town in Spain. The protagonist, a British Asian girl named Alba Singh, flies from the United Kingdom to visit her grandparents for a week-long vacation. After helping to rescue a stranded dolphin, she and her friend Inés form a wildlife rescue league. The next day the mayor announces that the local nature reserve, which suffered from a wildfire, will be developed into a luxury hotel. The girls decide to collect signatures into a petition to stop this. They help with multiple cleanups, repairs and animal rescue tasks, as well as photographing and cataloguing the local wildlife to raise awareness. One of the ultimate goals is to discover an elusive Iberian lynx, which follows Alba throughout the game's story.
+
+## Development
+
+PID Games published *Alba: A Wildlife Adventure* for iOS, macOS, and Microsoft Windows on December 11, 2020. Nintendo Switch, PlayStation 4, PlayStation 5, Xbox One and Xbox Series X/S ports followed on June 9, 2021.
+
+## Reception
+
+It received positive reviews on Metacritic. Christian Donlan of *Eurogamer* praised the realism present in the game's environments, writing "All these animals are a delight when they're knocking about, and when you find them flapping in oil or trapped in the shrink-wrap handcuffs from an idle six-pack, it's impossible not to leap in and help them immediately." Donlan also enjoyed the island setting of Pinar del Mar, calling it "the Spanish holiday island of everyone's dreams" and "beautifully observed". *Game Informer*' Marcus Stewart liked the photography mechanic of Alba, although he expressed disappointment at the lack of variety among animals. He also appreciated the straightforward side quests on the island. Jupiter Hadley, writing for *Pocket Gamer*, enjoyed how the player's actions had an impact on the island. Hadley praised the game for having a good message about advocating for a cause.
+
+The game won Apple Design Awards in 2021 in the Social Impact category.
+
+## Where the facts come from
+
+- Making Alba: How to build a performant open-world game, YouTube: <https://www.youtube.com/watch?v=YOtDVv5-0A4>
+- Alba: A Wildlife Adventure Switch Review - into the Great Wide Open: <https://www.gamezebo.com/reviews/alba-a-wildlife-adventure-switch-review-into-the-great-wide-open-2/>
+- Alba: A Wildlife Adventure launches December 11, Gematsu: <https://www.gematsu.com/2020/11/alba-a-wildlife-adventure-launches-december-11>
+- Plug In Digital announces new games label PID Publishing, Gematsu: <https://www.gematsu.com/2020/11/plug-in-digital-announces-new-games-label-pid-publishing>
+- Alba: A Wildlife Adventure coming to PS5, Xbox Series, PS4, Xbox One, and Switch on June 9, Gematsu: <https://www.gematsu.com/2021/06/alba-a-wildlife-adventure-coming-to-ps5-xbox-series-ps4-xbox-one-and-switch-on-june-9>
+- Alba: a Wildlife Adventure for iPhone/iPad Reviews, Metacritic: <https://www.metacritic.com/game/alba-a-wildlife-adventure/critic-reviews/?platform=ios-iphoneipad>
+- Alba: a Wildlife Adventure for PC Reviews, Metacritic: <https://www.metacritic.com/game/alba-a-wildlife-adventure/critic-reviews/?platform=pc>
+- Alba: a Wildlife Adventure for Switch Reviews, Metacritic: <https://www.metacritic.com/game/alba-a-wildlife-adventure/critic-reviews/?platform=nintendo-switch>
+- Alba: A Wildlife Adventure Reviews, OpenCritic: <https://opencritic.com/game/10673/alba-a-wildlife-adventure>
+- Review: Alba: A Wildlife Adventure, Destructoid: <https://www.destructoid.com/reviews/review-alba-a-wildlife-adventure/>
+- Alba: A Wildlife Adventure Review – A Good Deed, Game Informer: <https://www.gameinformer.com/review/alba-a-wildlife-adventure/alba-a-wildlife-adventure-review-a-good-deed>
+- Alba: A Wildlife Adventure review - "Becoming a Hero Through Small Actions", Pocket Gamer: <https://www.pocketgamer.com/articles/085197/alba-a-wildlife-adventure-review/>
+
+---
+Text from Wikipedia, "Alba: A Wildlife Adventure", by its authors, [this version](https://en.wikipedia.org/w/index.php?oldid=1381489038), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Changed: made into a note, pictures, tables and reference marks left out.

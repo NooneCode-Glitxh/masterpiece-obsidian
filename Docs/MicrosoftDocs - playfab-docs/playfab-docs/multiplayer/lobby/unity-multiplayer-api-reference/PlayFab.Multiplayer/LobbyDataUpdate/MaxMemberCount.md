@@ -1,0 +1,28 @@
+---
+type: guide
+from: "MicrosoftDocs/playfab-docs"
+source: "https://github.com/MicrosoftDocs/playfab-docs/blob/HEAD/playfab-docs/multiplayer/lobby/unity-multiplayer-api-reference/PlayFab.Multiplayer/LobbyDataUpdate/MaxMemberCount.md"
+licence: "CC BY 4.0"
+trust: project docs
+made: build.py
+---
+
+# LobbyDataUpdate.MaxMemberCount property
+
+An optional, updated capacity for the number of members in this lobby.
+
+```csharp
+public uint? MaxMemberCount { get; set; }
+```
+
+## Remarks
+
+This new value must be greater than than the number of members currently in the lobby and less than `LobbyMaxMemberCountUpperLimit`.
+
+This value can only be updated by the current lobby owner.
+
+## See Also
+
+* class [LobbyDataUpdate](../LobbyDataUpdate.md)
+* namespace [PlayFab.Multiplayer](../../PlayFabMultiplayerSDK.md)
+

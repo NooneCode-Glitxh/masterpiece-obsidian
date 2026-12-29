@@ -1,0 +1,85 @@
+---
+type: guide
+from: "MicrosoftDocs/minecraft-creator"
+source: "https://github.com/MicrosoftDocs/minecraft-creator/blob/HEAD/creator/ScriptAPI/minecraft/server/InventoryItemEventOptions.md"
+licence: "CC BY 4.0"
+trust: project docs
+made: build.py
+---
+# InventoryItemEventOptions Interface
+
+Contains additional filtering options for inventory item events.
+
+## Properties
+
+### **allowedSlots**
+`allowedSlots?: number[];`
+
+The slot indexes to consider. Values should be positive numbers. If not specified, all slots are considered.
+
+Type: *number*[]
+
+Notes:
+  - This property has a bounds of [`0`, `1000`]
+
+### **excludeItems**
+`excludeItems?: string[];`
+
+The names for the items to exclude.
+
+Type: *string*[]
+
+::: moniker range="=minecraft-bedrock-experimental"
+### **excludeNamespaces**
+`excludeNamespaces?: string[];`
+
+Type: *string*[]
+
+> [!CAUTION]
+> This property is still in pre-release.  Its signature may change or it may be removed in future releases.
+::: moniker-end
+
+### **excludeTags**
+`excludeTags?: string[];`
+
+The item tags to exclude.
+
+Type: *string*[]
+
+### **ignoreQuantityChange**
+`ignoreQuantityChange?: boolean;`
+
+Flag to specify to ignore quantity changes only. True to ignore quantity changes, false to not ignore quantity changes.
+
+Type: *boolean*
+
+### **includeItems**
+`includeItems?: string[];`
+
+The item names to consider.
+
+Type: *string*[]
+
+::: moniker range="=minecraft-bedrock-experimental"
+### **includeNamespaces**
+`includeNamespaces?: string[];`
+
+Type: *string*[]
+
+> [!CAUTION]
+> This property is still in pre-release.  Its signature may change or it may be removed in future releases.
+::: moniker-end
+
+### **includeTags**
+`includeTags?: string[];`
+
+The item tags to consider.
+
+Type: *string*[]
+
+### **inventoryType**
+`inventoryType?: PlayerInventoryType;`
+
+The player inventory type to consider.
+
+Type: [*PlayerInventoryType*](PlayerInventoryType.md)

@@ -1,0 +1,34 @@
+---
+type: guide
+from: "MicrosoftDocs/minecraft-creator"
+source: "https://github.com/MicrosoftDocs/minecraft-creator/blob/HEAD/creator/ScriptAPI/minecraft/server/ItemCompostableComponent.md"
+licence: "CC BY 4.0"
+trust: project docs
+made: build.py
+---
+# ItemCompostableComponent Class
+
+## Extends
+- [*ItemComponent*](ItemComponent.md)
+
+When present, the item can be composted in the composter block if the composting chance is in the range [1 - 100].
+
+## Properties
+
+### **compostingChance**
+`read-only compostingChance: number;`
+
+This is the percent chance of the item composting in the composter block and generating a compost layer. Note this api will also return the composting chance for vanilla items that are compostable but do not use the compostable item component.
+
+Type: *number*
+
+Notes:
+  - This property can throw errors when used.
+    - Throws if value outside the range [1 - 100]
+
+## Constants
+
+### **componentId**
+`static read-only componentId = "minecraft:compostable";`
+
+Type: *string*

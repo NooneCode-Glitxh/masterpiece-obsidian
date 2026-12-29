@@ -1,0 +1,43 @@
+---
+type: guide
+from: "MicrosoftDocs/win32"
+source: "https://github.com/MicrosoftDocs/win32/blob/HEAD/desktop-src/direct3d11/atoc-dx-graphics-direct3d-11.md"
+licence: "CC BY 4.0"
+trust: project docs
+made: build.py
+---
+
+# Direct3D 11 Graphics
+
+You can use Microsoft Direct3D 11 graphics to create 3-D graphics for games and scientific and desktop applications.
+
+This section contains information about programming with Direct3D 11 graphics.
+
+For more information, see [Direct3D 11 Features](direct3d-11-features.md).
+
+
+
+|                                   | Supported                                                                                                  |
+|-----------------------------------|---------------------------------------------------------------------------------------------------|
+| **Supported runtime environments**    | Windows/C++            |
+| **Recommended programming languages** | C/C++                                                                                             |
+| **Minimum supported client**          | Windows 7             |
+| **Minimum supported server**          | Windows Server 2008 R2 |
+
+ 
+
+| Topic                                                                          | Description                                                                                                                                                                                           |
+|--------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| [How to Use Direct3D 11](how-to-use-direct3d-11.md)<br/>                | This section demonstrates how to use the Direct3D 11 API to accomplish several common tasks.<br/>                                                                                               |
+| [What's new in Direct3D 11](dx-graphics-overviews-introduction.md)<br/> | This section describes features added in Direct3D 11, Direct3D 11.1, and Direct3D 11.2.<br/>                                                                                                    |
+| [Programming Guide for Direct3D 11](dx-graphics-overviews.md)<br/>      | The programming guide contains information about how to use the Direct3D 11 programmable pipeline to create realtime 3D graphics for games as well as scientific and desktop applications.<br/> |
+| [Direct3D 11 Reference](atoc-d3d11-graphics-reference.md)<br/>          | This section contains the reference pages for Direct3D 11-based graphics programming.<br/>                                                                                                      |
+
+
+
+ 
+
+For info about new Direct3D 11.1 features that are included with Windows 8, Windows Server 2012, and are partially available on Windows 7 and Windows Server 2008 R2 via the [Platform Update for Windows 7](https://support.microsoft.com/kb/2670838), see [Direct3D 11.1 Features](direct3d-11-1-features.md) and the [Platform Update for Windows 7](/windows/desktop/direct3darticles/platform-update-for-windows-7).
+
+ 
+

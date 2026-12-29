@@ -1,0 +1,43 @@
+---
+type: guide
+from: "MicrosoftDocs/minecraft-creator"
+source: "https://github.com/MicrosoftDocs/minecraft-creator/blob/HEAD/creator/Reference/Content/CommandsReference/Examples/Commands/clear.md"
+licence: "CC BY 4.0"
+trust: project docs
+made: build.py
+---
+
+# `/clear` Command
+
+Clears items from player inventory.
+
+| | |
+|:---|:---|
+| **Permission Level** | Game Directors |
+| **Requires Cheats** | Yes |
+
+## Syntax Overview
+
+`/clear [player: target] [itemName: Item] [data: int] [maxCount: int]`
+
+## Usage
+
+`/clear [player: target] [itemName: Item] [data: int] [maxCount: int]`
+
+Clears, from a player's inventory, an item with a specified name or ID, in a given quantity.
+
+| Argument | Type | Required | Description |
+|:---------|:-----|:---------|:------------|
+| player | [target](../CommandTypes/type_selection.md) | Optional | Player selector. May be a player name `string` or a [selected target](https://learn.microsoft.com/minecraft/creator/documents/commandsintroduction#target-selectors) of type player. |
+| itemName | [Item](../CommandTypes/type_item.md) | Optional | The item to clear. Clears all items if no specified. Item`ID`or block id. |
+| data | [int](../CommandTypes/type_int.md) | Optional | The `item id` to be cleared. If not specified, all will be cleared. Default: `-1`. |
+| maxCount | [int](../CommandTypes/type_int.md) | Optional | An `integer` that specifies how many items to clear. Default: `-1`. |
+
+## Arguments Reference
+
+| Argument | Type | Description |
+|:---------|:-----|:------------|
+| data | [int](../CommandTypes/type_int.md) | The `item id` to be cleared. If not specified, all will be cleared. Default: `-1`. |
+| itemName | [Item](../CommandTypes/type_item.md) | The item to clear. Clears all items if no specified. Item`ID`or block id. |
+| maxCount | [int](../CommandTypes/type_int.md) | An `integer` that specifies how many items to clear. Default: `-1`. |
+| player | [target](../CommandTypes/type_selection.md) | Player selector. May be a player name `string` or a [selected target](https://learn.microsoft.com/minecraft/creator/documents/commandsintroduction#target-selectors) of type player. |

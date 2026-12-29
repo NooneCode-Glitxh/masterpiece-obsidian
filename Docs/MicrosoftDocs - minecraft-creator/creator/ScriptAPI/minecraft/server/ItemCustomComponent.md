@@ -1,0 +1,74 @@
+---
+type: guide
+from: "MicrosoftDocs/minecraft-creator"
+source: "https://github.com/MicrosoftDocs/minecraft-creator/blob/HEAD/creator/ScriptAPI/minecraft/server/ItemCustomComponent.md"
+licence: "CC BY 4.0"
+trust: project docs
+made: build.py
+---
+# ItemCustomComponent Interface
+
+Contains a set of events that will be raised for an item. This object must be bound using the ItemComponentRegistry.
+
+## Properties
+
+### **onBeforeDurabilityDamage**
+`onBeforeDurabilityDamage?: (arg0: ItemComponentBeforeDurabilityDamageEvent, arg1: CustomComponentParameters) => void;`
+
+This function will be called when an item containing this component is hitting an entity and about to take durability damage.
+
+Type: (arg0: [*ItemComponentBeforeDurabilityDamageEvent*](ItemComponentBeforeDurabilityDamageEvent.md), arg1: [*CustomComponentParameters*](CustomComponentParameters.md)) => *void*
+
+### **onCompleteUse**
+`onCompleteUse?: (arg0: ItemComponentCompleteUseEvent, arg1: CustomComponentParameters) => void;`
+
+This function will be called when an item containing this component's use duration was completed.
+
+Type: (arg0: [*ItemComponentCompleteUseEvent*](ItemComponentCompleteUseEvent.md), arg1: [*CustomComponentParameters*](CustomComponentParameters.md)) => *void*
+
+### **onConsume**
+`onConsume?: (arg0: ItemComponentConsumeEvent, arg1: CustomComponentParameters) => void;`
+
+This function will be called when an item containing this component is eaten by an entity.
+
+Type: (arg0: [*ItemComponentConsumeEvent*](ItemComponentConsumeEvent.md), arg1: [*CustomComponentParameters*](CustomComponentParameters.md)) => *void*
+
+### **onHitEntity**
+`onHitEntity?: (arg0: ItemComponentHitEntityEvent, arg1: CustomComponentParameters) => void;`
+
+This function will be called when an item containing this component is used to hit another entity.
+
+Type: (arg0: [*ItemComponentHitEntityEvent*](ItemComponentHitEntityEvent.md), arg1: [*CustomComponentParameters*](CustomComponentParameters.md)) => *void*
+
+### **onMineBlock**
+`onMineBlock?: (arg0: ItemComponentMineBlockEvent, arg1: CustomComponentParameters) => void;`
+
+This function will be called when an item containing this component is used to mine a block.
+
+Type: (arg0: [*ItemComponentMineBlockEvent*](ItemComponentMineBlockEvent.md), arg1: [*CustomComponentParameters*](CustomComponentParameters.md)) => *void*
+
+::: moniker range="=minecraft-bedrock-experimental"
+### **onReleaseUse**
+`onReleaseUse?: (arg0: ItemComponentReleaseUseEvent, arg1: CustomComponentParameters) => void;`
+
+This function will be called when a player releases use of an item containing this component. It will only be called if the item has the minecraft:use_duration component.
+
+Type: (arg0: [*ItemComponentReleaseUseEvent*](ItemComponentReleaseUseEvent.md), arg1: [*CustomComponentParameters*](CustomComponentParameters.md)) => *void*
+
+> [!CAUTION]
+> This property is still in pre-release.  Its signature may change or it may be removed in future releases.
+::: moniker-end
+
+### **onUse**
+`onUse?: (arg0: ItemComponentUseEvent, arg1: CustomComponentParameters) => void;`
+
+This function will be called when an item containing this component is used by a player.
+
+Type: (arg0: [*ItemComponentUseEvent*](ItemComponentUseEvent.md), arg1: [*CustomComponentParameters*](CustomComponentParameters.md)) => *void*
+
+### **onUseOn**
+`onUseOn?: (arg0: ItemComponentUseOnEvent, arg1: CustomComponentParameters) => void;`
+
+This function will be called when an item containing this component is used on a block.
+
+Type: (arg0: [*ItemComponentUseOnEvent*](ItemComponentUseOnEvent.md), arg1: [*CustomComponentParameters*](CustomComponentParameters.md)) => *void*

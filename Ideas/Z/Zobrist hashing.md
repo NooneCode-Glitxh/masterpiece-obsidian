@@ -1,0 +1,121 @@
+---
+type: idea
+words: 766
+sources: 1
+source: "https://en.wikipedia.org/w/index.php?oldid=1303977365"
+licence: CC BY-SA 4.0
+trust: community, cited
+checked: 2025-08-03
+made: build.py
+aliases:
+  - "Zobrist hashing"
+---
+
+# Zobrist hashing
+
+**Zobrist hashing** (also referred to as **Zobrist keys** or **Zobrist signatures** ) is a hash function construction used in computer programs that play abstract board games, such as [[Computer chess|chess]] and Go, to implement [[Transposition table|transposition table]]s, a special kind of hash table that is indexed by a board position and used to avoid analyzing the same position more than once. Zobrist hashing is named for its inventor, Albert Lindsey Zobrist. It has also been applied as a method for recognizing substitutional alloy configurations in simulations of crystalline materials. Zobrist hashing is the first known instance of the generally useful underlying technique called tabulation hashing.
+
+## Calculation of the hash value
+
+Zobrist hashing starts by randomly generating bitstrings for each possible element of a board game, i.e. for each combination of a piece and a position (in the game of chess, that's 6 pieces × 2 colors × 64 board positions, with a constant number of additional bitstrings for castling rights, pawns that may capture *en passant*, and which player moves next). Now any board configuration can be broken up into independent piece/position components, which are mapped to the random bitstrings generated earlier. The final Zobrist hash is computed by combining those bitstrings using bitwise XOR. Example pseudocode for the game of chess:
+
+constant indices
+
+white_pawn := 1
+
+white_rook := 2
+# etc.
+
+black_king := 12
+
+**function** init_zobrist:
+# fill a table of random numbers/bitstrings
+
+table := a 2-d array of size 64×12
+
+**for** i from 1 to 64: # loop over the board, represented as a linear array
+
+**for** j from 1 to 12: # loop over the pieces
+
+table[i][j] := random_bitstring
+
+table.black_to_move = random_bitstring
+
+**function** hash(board):
+
+h := 0
+
+if is_black_turn(board):
+
+h := h XOR table.black_to_move
+
+**for** i from 1 to 64: # loop over the board positions
+
+**if** board[i] ≠ empty:
+
+j := the piece at board[i], as listed in the constant indices, above
+
+h := h XOR table[i][j]
+
+**return** h
+
+## Use of the hash value
+
+If the bitstrings are long enough, different board positions will almost certainly hash to different values; however longer bitstrings require proportionally more computer resources to manipulate. The most commonly used bitstring (key) length is 64 bits. Many game engines store only the hash values in the transposition table, omitting the position information itself entirely to reduce memory usage, and assuming that hash collisions will not occur, or will not greatly influence the results of the table if they do.
+
+Zobrist hashing is the first known instance of tabulation hashing. The result is a 3-wise independent hash family. In particular, it is strongly universal.
+
+As an example, in chess, at any one time each of the 64 squares can at any time be empty, or contain one of the 6 game pieces, which are either black or white. Also, it can be either black's turn to play or white's turn to play. Thus one needs to generate 6 x 2 x 64 + 1 = 769 random bitstrings. Given a position, one obtains its Zobrist hash by finding out which pieces are on which squares, and combining the relevant bitstrings together.
+
+If the position is black to move, the black-to-move bitstring is also included in the Zobrist hash.
+
+## Updating the hash value
+
+Rather than computing the hash for the entire board every time, as the pseudocode above does, the hash value of a board can be incrementally updated simply by XORing out the bitstring(s) for positions that have changed, and XORing in the bitstrings for the new positions. For instance, if a pawn on a chessboard square is replaced by a rook from another square, the resulting position would be produced by XORing the existing hash with the bitstrings for:
+
+'pawn at this square' (XORing *out* the pawn at this square)
+
+'rook at this square' (XORing *in* the rook at this square)
+
+'rook at source square' (XORing *out* the rook at the source square)
+
+This makes Zobrist hashing very efficient for traversing a game tree.
+
+In [[Computer Go|computer Go]], this technique is also used for superko detection.
+
+## Wider usage
+
+More generically, Zobrist hashing can be applied over finite sets of elements (in the chess example, these elements are tuples), as long as a random bitstring can be assigned to each possible element. This can be either done with a random number generator for smaller element spaces, or with a hash function for larger ones. This method has been used to recognize substitutional alloy configurations during Monte Carlo simulations in order to prevent wasting computational effort on states that have already been calculated.
+
+## See also
+
+- [[Alpha–beta pruning]]
+
+## Games linked to this
+
+```base
+filters:
+  and:
+    - note.type == "game"
+    - file.hasLink(this.file)
+views:
+  - type: table
+    name: Games
+    limit: 200
+    order:
+      - file.name
+      - note.year
+      - note.genre
+      - note.developer
+      - note.words
+    sort:
+      - property: note.words
+        direction: DESC
+```
+
+## Where the facts come from
+
+- Zobrist Hashing - Chessprogramming wiki: <https://www.chessprogramming.org/Zobrist_Hashing#Initialization>
+
+---
+Text from Wikipedia, "Zobrist hashing", by its authors, [this version](https://en.wikipedia.org/w/index.php?oldid=1303977365), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Changed: made into a note, pictures, tables and reference marks left out.

@@ -1,0 +1,33 @@
+---
+type: guide
+from: "MicrosoftDocs/minecraft-creator"
+source: "https://github.com/MicrosoftDocs/minecraft-creator/blob/HEAD/creator/Reference/Content/EntityReference/Examples/EventActions/remove_component_group.md"
+licence: "CC BY 4.0"
+trust: project docs
+made: build.py
+---
+
+# Entity Actions Documentation - minecraft:remove_component_group
+
+Removes component groups from the current entity. This can be any group you have defined in the 'component_groups' section of the file.
+
+
+## Remove Component Group Properties
+
+|Name       |Default Value |Type |Description |
+|:----------|:-------------|:----|:-----------|
+| component_groups | *not set* | String | List of component groups to remove from the entity. | 
+
+## Samples
+
+
+```json
+""sequence": [
+			{
+				"remove": { "component_groups": [ "one" ] }
+			},
+			{
+				"remove": { "component_groups": [ "two", "five", "etc.." ] }
+			}
+		]"
+```

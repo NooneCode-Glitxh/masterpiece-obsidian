@@ -1,0 +1,90 @@
+---
+type: game
+year: 2010
+genre:
+  - "[[Role-playing video game|role-playing video game]]"
+developer:
+  - "[[Matrix Software]]"
+publisher:
+  - "[[Square Enix]]"
+platform:
+  - "Android"
+series:
+  - "[[Final Fantasy (video game)|Final Fantasy]]"
+composer:
+  - "Naoshi Mizuta"
+mode:
+  - "single-player video game"
+director:
+  - "Toshio Akiyama"
+complete: 100
+words: 2582
+sources: 30
+source: "https://en.wikipedia.org/w/index.php?oldid=1347748505"
+licence: CC BY-SA 4.0
+trust: community, cited
+checked: 2026-04-08
+made: build.py
+aliases:
+  - "Final Fantasy Dimensions"
+---
+
+# Final Fantasy Dimensions
+
+***Final Fantasy Dimensions*** is a [[Role-playing video game|role-playing video game]] developed by [[Matrix Software]] and published by [[Square Enix]] for mobile devices. Similar to *[[Final Fantasy IV - The After Years|Final Fantasy IV: The After Years]]*, it was initially released as an episodic game, with the first two installments released in September 2010 on the Japanese i-mode distribution service, and in December 2010 for the EZweb distribution service. The game was remade for the iOS and Android platforms and released internationally in August 2012.
+
+*Final Fantasy Dimensions* features 2D graphics and a Job Change System similar to that of *[[Final Fantasy V]]*. Its battle system is a variation of the *Final Fantasy* series's Active Time Battle system. The game follows two parties, the Warriors of Light and the Warriors of Darkness, with players controlling up to five party members at a time in battle, on their quest to reform their shattered world and foil the dark plans of the Avalon Empire. In 2015, a sequel was released, titled *[[Final Fantasy Dimensions II]]*.
+
+## Gameplay
+
+*Final Fantasy Dimensions* is a [[Role-playing video game|role-playing video game]], developed in the style of previous 16-bit *Final Fantasy* games. The game uses the [[Active Time Battle]] system in which a character's turn are determined by a gauge that fills over time during battle. Once the gauge fills completely from one character, players can choose a command from that specific character. After choosing a command, the gauge fills over again to execute the command. Once the gauge fills again and the command is executed, the gauge empties and repeats the cycle. Similar to *[[Final Fantasy IV - The After Years|Final Fantasy IV: The After Years]]*, the game was released in an episodic format, but players must play through each episode in sequence. Players command a party of five with the party members changing in each episode.
+
+The game uses a Job System similar to *[[Final Fantasy V]]* as a base of its battles. The game allows players to change job while still retaining skills that have already been acquired. Job-specific abilities can be learned after crossing a certain amount of AP for the current job given. That learned ability can be set even if the player changes to a different job. Players are limited in how many abilities they can set at a given time. This limit rises as the job's level rises. The game also has "Fusion Abilities" which players can form by setting combinations of certain abilities.
+
+The Jobs available from the beginning for all the eight main characters are Freelancer, Warrior, Monk, Thief, Red Mage, White Mage, Black Mage, and Summoner. Each episode introduces a new Job, which is unlocked after completing the episode. The unlockable jobs for the Warriors of Light are Dragoon, Bard, Memorist, Paladin, and Seer, while the jobs unlocked for the Warriors of Darkness are Ranger, Dark Knight, Dancer, Ninja, and Magus.
+
+## Plot
+
+Long ago, there was a great world war ended by the efforts of the Avalon Empire, which became the dominant power in the land. The story begins with Sol, Diana, Glaive and Aigis being sent by the King of Lux to investigate a powerful crystal linked to the balance of the world. Simultaneously, Nacht, Alba, Dusk and Sarah are sent by the Avalon Empire to break their treaty with Lux by stealing the same crystal. On the way to the crystal's shrine, Sol's party aids a mysterious man called Elgo, who agrees to accompany them to the temple. When the two groups meet within the crystal shrine, the crystal's guardian spirit attacks them. Upon its guardian's defeat, the crystal shatters and splits the world into two halves: the "World of Light", ever in daylight, and the "World of Darkness" in which day never rises. Sol, Aigis, Dusk, and Sarah remain in the first half of the world and become the "Warriors of Light", with Elgo accompanying them. Nacht, Alba, Diana and Glaive find themselves in the other half and become the "Warriors of Darkness". Both groups of Warriors travel the split world in search of each other. As they travel, they retrieve the fragments of the crystal, which grant them new abilities and gradually cause the world to reform. They also encounter the Avalon Empire and their four Generals: Vata, Baugauven, Asmodai, and Styx. All four generals are defeated except for Vata, who decides to aid the Warriors for reasons unknown. In the battle between the Warriors of Light and Baugauven aboard an Avalon ship, Elgo seemingly sacrifices himself to save the Warriors of Light.
+
+As the two worlds begin to merge, Dusk and Alba reveal their plans to go to the ancient floating city known as Mysidia. Once the Warriors of Light arrive and meet the Elder of Mysidia, Sophia, the Avalon Empire attempt to strike Mysidia with their airship superweapon Heliogabalus. The warriors destroy the ship with the aid of Dr. Lugae, the living doll Argy, and Barbara and her dragons. Sophia then helps the warriors gain the last remaining crystal in the World of Light within the caves of Mysidia. After gaining the crystal's ability, Mysidia falls to the ground while simultaneously the Warriors of Darkness are aided by a mysterious man known as The Mask in gaining the last crystal fragment remaining in the World of Darkness. They succeed in gaining the fragment, but The Mask dies. Before his death, he reveals himself to be Elgo's other half that formed when the world split in two and asks the Warriors of Darkness to take care of his other Half as he dies. After both parties gain the fragments, the split world merges and both parties are reunited, but most of the people in the world have disappeared. Attempting to make a frontal attack to the Avalon Empire, the warriors discover a barrier protecting Avalon and eight gates across the world, linking to a realm called the Rift. Upon entering one of the gates, the warriors encounter a dark sphere in which Sophia explains it is a substance found only in the Rift known as Dark Matter, and that Avalon's goal is to harvest it for their evil purposes. Vata explains the Avalon Empire is guarding the dark matter across the world with their generals, who have been revived in undead forms. After collecting all eight pieces of the dark matter and defeating the undead generals, the dark matter fuses together, creating a new crystal and revealing that the crystal split the world to protect itself from the Empire's plans. The crystal then breaks the barrier that was protecting Avalon, allowing the warriors to enter.
+
+Upon entering Avalon, they defeat all of the Divine Generals. Once the Warriors attack the Emperor, it is revealed that they were battling with his armor, and that he was never there. After this revelation, a new gate to the Rift opens within Avalon. When the warriors enter the Rift, they encounter Vata, who explains that they are in the void and warns them that, in order for them to proceed, someone must make a sacrifice. As they traverse the void, they encounter the armies of Nil, having to fight the four magical blades of Nil. After defeating the four blades, another gate appears in the Void. Dr. Lugae reports to the warriors that the gates are what is known as "Dark Flow", and that it is draining the life of the world into Nil, a dark dimension of shadows. Vata attempts to aid the warriors in destroying the Dark Flow by being engulfed by it and attempting to control it. As he is being engulfed by Dark Flow, he reveals he originally was part of a village that Avalon destroyed. He trained to be in the ranks of the generals of Avalon, but when he discovered he could never be a match for them, he gave up on his plans until he discovered the Warriors. Vata fails at the cost of his life, and the Dark Flow remains. The Warriors then enter Dark Flow, leading them to the World of Nil.
+
+Coming to the palace at the center of Nil, they encounter the Emperor himself, who is revealed to be Elgo. Elgo explains to the party that he wished to use the crystals to achieve immortality, and predicted that the crystals, sensing his purpose, would split the world hoping to halt his plans. Elgo then utilized the power of Nil to move between the worlds and ensured that the Warriors collect the crystals in effort to restore the world so that he could achieve his goals. The Warriors and Elgo battle, with Elgo using the power of Nil against them. When he is defeated, Elgo loses control of Nil and it mutates him into a dark monster. The Warriors, seeing that Nil will ravage their world unchecked, fight the transformed Elgo and win. As Nil reverses its flow and life is returned to the world, all the Warriors flee, apart from Dusk and Alba, who are presumed dead. Soon however, they are revealed to be alive, saved by the spirits of Vata and the Mask. The game ends with the Warriors reunited, and the world and its crystal restored.
+
+## Development
+
+The game was developed by the same internal Square Enix team that made *[[Final Fantasy IV - The After Years|Final Fantasy IV: The After Years]]*, which was also initially a game for Japanese cell phones. The game was directed by Toshio Akiyama and produced by Takashi Tokita. Character designs were provided by Akira Oguro while the in-game 2D dot versions were created by Kazuko Shibuya. Takashi Tokita explained the game was meant to transcend the expectations of RPGs in cellphones. The team set the theme of a scenario of creating another game for the SNES. The team also added several references to previous games such as Sarah and Matoya being references to the original *[[Final Fantasy (video game)|Final Fantasy]]* game and Dusk and Alba being reminiscent of Palom and Porom from *[[Final Fantasy IV]]*. When asked about the high pricing for the game, the team explained their reasons: "This title offers about 50 hours of gameplay, and we feel that our community can enjoy the contents of this game as much as they would a console title. Also, we have set the price where it is because this title was developed specifically for the mobile platform, as opposed to just being a port of an older console or handheld game". When developing the smartphone version, Takashi Tokita changed the structure of selling a group of episodes rather than individually. Tokita noted that the episodic format of the game allowed them to focus on different origins to protagonist and tell two stories that intertwine together. Player feedback between episodes was vital factor in the story progress, as the fate of the characters was undetermined.
+
+### Music
+
+Naoshi Mizuta composed the music of *Final Fantasy Dimensions* with the exception of a number of songs previously composed by Nobuo Uematsu. Naoshi intended to compose the music closer to previous *Final Fantasy* games such as a solid melody that can be hummed or whistled. Naoshi also made it so that the Light chapters would have different music from the Dark chapters in order to have variation of music between them. A soundtrack for the game titled *Final Fantasy Legends: Hikari to Yami no Senshi Original Soundtrack* was released digitally in Japan on August 8, 2011 to celebrate the completion of the game. An EP soundtrack titled *Sekai no yukue from Final Fantasy Legends* was also released digitally in Japan on iTunes and mora music store on August 31, 2012. The EP contains the arranged ending song with added lyrics featured in the iOS/Android version and being renamed using Katakana. The song was arranged by Hajime Kikuchi with added lyrics performed by Riya of Eufonius.
+
+### Release history
+
+The game was initially hinted when Square Enix trademarked *Hikari to Yami no Senshi* which was initially believed to be related to *Tactics Ogre: Let Us Cling Together*. The game was revealed in Japan as *Final Fantasy Legends: Hikari to Yami no Senshi* in July 2010. The first chapters of the game were first released for iMode phones on September 6, and for EZweb phones on December 9 the same year. The rest of the chapters were released approximately once a month since then till August 8, 2011 for iMode and November 10 for EZweb. An iOS and Android versions, with improved graphics and sound, and support for slide-pad controls over the feature phone version, were later announced and iOS version was released internationally as *Final Fantasy Dimensions* on August 31, 2012. Due to technical difficulties, only "Prologue" was released first for the iOS version. All other chapters were purchasable at the in-app shop after upgrading from 1.0.0 to 1.0.1 which was available later in the same day. The Android version was released on December 21 in its complete form.
+
+## Reception
+
+The game had received mainly positive reviews. *Final Fantasy Dimensions* received an aggregated score of 78 out of 100 on Metacritic based on 10 critics and 74% on GameRankings based on 7 reviews. *Slide to Play* praised the game and commented: "Square Enix has made a truly masterful game here. The story is huge, the characters enjoyable and fun to play, and other than the iffy controls, the game works fantastically well on the touchscreen. The menus in particular are elegantly designed. The music and graphics are even great in creating a world that reminds us that the old and new can coexist, and do so with aplomb". Justin Davis of *[[IGN]]* criticized the episodic structure of the game, saying that the "players can't fully explore the game world until they're almost at the end – over 30 hours in!", but also praised the gameplay stating: "What *Dimensions* lacks in scenario & story flexibility it makes up for with sheer depth and flexibility in its job system. Players can assign any party member to any available job on-the-fly, with more opening up as the story progresses". Joe Juba of *Game Informer* praised the gameplay but criticized the lack of fanfare: "Despite the fun job system and classic vibe to the combat, *Dimensions* seems like it was set up to fail. It released to little fanfare at a prohibitive price point for mobile games". Tof Eklund of *TouchArcade* praised the games features: "There's an epic, high fantasy plot with lots of twists, a large cast of characters whose appearance and abilities vary wildly, tons of random combat, lots of leveling-up and abilities to unlock, a gradual opening up of the world, secret items, bonus dungeons, and a lot of looking inside pots and barrels in order to pilfer the worldly goods of the townspeople you run across". *GamesTM* praised the game for resembling previous *Final Fantasy* games.
+
+Derek Heemsbergen of *RPGFan* gave it a mixed review: "I'm grateful that the game was released in English, and while it isn't everything I hoped it would be, *Final Fantasy: Dimensions* does enough right to be worth playing". Nathan Mustafa of *Touchgen* however, criticized the dialogue structure, the lack of animation, and sound of the game: "In the end, I cannot reconcile these cheapened portions of the game. I understand it is a port of a 'mobile' game from Japan, but the quality of the port could have been much better. Had my three key issues with how the game presents itself not been present, I would probably have walked away feeling quite positive about *Final Fantasy Dimensions*. In its current form, though, I can only give it a middling score".
+
+## Where the facts come from
+
+- FF Legends: Hands-on with the Latest "Classic" Final Fantasy, 1UP.com: <http://www.1up.com/previews/legends-hands-on-latest-classic-final>
+- These Are The Heroes Of Final Fantasy Legends: Warriors Of Light And Darkness, Siliconera: <http://www.siliconera.com/2010/08/20/these-are-the-heroes-of-final-fantasy-legends-warriors-of-light-and-darkness/>
+- Square Enix to release Final Fantasy Dimensions in summer, Android Authority: <http://www.androidauthority.com/square-enix-to-release-final-fantasy-dimensions-in-summer-104274/>
+- Final Fantasy Legends Job System Detailed, Andrasang: <http://andriasang.com/comoyf/ff_legends_job_system/>
+- Final Fantasy Legends Detailed, Andriasang: <http://andriasang.com/comn77/ff_legends_detailed/>
+- Final Fantasy Dimensions Was Square Enixs Take On A New SNES FF Game, Siliconera: <http://www.siliconera.com/2013/01/17/final-fantasy-dimensions-was-square-enixs-take-on-a-new-snes-ff-game/>
+- SQEXスマホ用新作『FF ディメンションズ』、『DEMONS SCORE』の 詳細に迫る！ 時田貴司氏インタビュー【E3 2012】, Famitsu: <http://www.famitsu.com/news/201206/08015998.html>
+- Interview: Serializing RPG Storylines On Final Fantasy Legends, Gamasutra: <https://www.gamedeveloper.com/audio/interview-serializing-rpg-storylines-on-i-final-fantasy-legends-i->
+- セカイノユクエ from FINAL FANTASY LEGENDS - EP, Square Enix: <https://music.apple.com/jp/album/sekainoyukue-from-final-fantasy/553777482>
+- The Latest Square Enix Trademark Is Warrior Of Light And Darkness, Siliconera: <http://andriasang.com/commzs/ff_legends_announced/>
+- Final Fantasy Legends Formally Announced, Andriasang: <http://andriasang.com/commzs/ff_legends_announced/>
+- Final Fantasy Legends: Warriors of Light and Darkness detailed, QJ.NET: <http://www.qj.net/qjnet/news/final-fantasy-legends-warriors-of-light-and-darkness-detailed.html>
+
+---
+Text from Wikipedia, "Final Fantasy Dimensions", by its authors, [this version](https://en.wikipedia.org/w/index.php?oldid=1347748505), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Changed: made into a note, pictures, tables and reference marks left out.

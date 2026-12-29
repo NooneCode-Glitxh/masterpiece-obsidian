@@ -1,0 +1,15 @@
+filters:
+  and:
+    - '!file.inFolder("Make Games")'
+views:
+  - type: table
+    name: Last changed
+    limit: 60
+    order:
+      - file.name
+      - note.type
+      - file.mtime
+      - file.folder
+    sort:
+      - property: file.mtime
+        direction: DESC

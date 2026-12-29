@@ -1,0 +1,32 @@
+filters:
+  and:
+    - note.type == "roblox-game"
+views:
+  - type: cards
+    name: Pictures
+    image: note.image
+    imageAspectRatio: 0.56
+    cardSize: 260
+    order:
+      - file.name
+      - ccu
+      - likes
+      - genre
+    sort:
+      - property: ccu
+        direction: DESC
+  - type: table
+    name: All numbers
+    order:
+      - file.name
+      - ccu
+      - likes
+      - visits
+      - genre
+      - server_size
+      - created
+      - updated
+      - maturity
+    sort:
+      - property: ccu
+        direction: DESC

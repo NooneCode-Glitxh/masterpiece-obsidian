@@ -1,0 +1,37 @@
+---
+description: 'Godot 4 traps that cost real time: headless runs that hang or pass while the picture is wrong, transposed hand-written transforms, awaits that resume after a node left the tree, theme and Light2D surprises, animation import traps, GLB re-import traps, VRAM costs and export-only bugs. Read before writing scenes, probes, animation or an export in any Godot project.'
+tags: [lessons, godot, engine, testing, animation, export]
+updated: 2026-12-03
+---
+# Godot lessons
+
+Engine traps that each cost a build round or a playtest. The process side is covered by the headless-testing rules in [[godot-testing-and-ci]].
+
+## Check every time
+- **A green headless run is not a visual pass; render real frames for any visual change.** Symptom: the headless run is clean and green while the first real render is almost entirely black with giant overlapping text. Cause: headless runs draw nothing. Fix: screenshot scenes (`res://tools/screenshot.tscn --resolution 1600x900`, not `--headless`), checked at 1600x900 and 1024x768. Check: every visual unit ends with a real-pixel screenshot or says "not verified".
+- **Never hand-write a rotated `Transform3D` in a `.tscn`; place a marker and compute rotation with `looking_at()` at runtime.** Symptom: the encounter camera points at the ceiling and the key lights light nothing, with zero errors. Cause: hand-authored bases were transposed, and a transposed basis is silently valid. Fix: scenes author positions only. Check: grep `.tscn` files for `Transform3D(` with a non-identity basis (suggested lint).
+- **Headless probes never run with `-d`, and every run has a hard timeout.** Symptom: runs that never finished and logs of hundreds of MB, one run writing tens of millions of lines. Cause: on a parse error `-d` waits forever at a debugger prompt. A new `class_name` is also invisible until `--headless --import` registers it. Fix: no `-d`, `--import` first, timeout in verify (exit 124 when hung). Check: the verify timeout; `--check-only` before a probe run.
+- **After every `await` in a node, check `is_inside_tree()`; `_exit_tree` puts carried things somewhere safe.** Symptom: a scene taken out of the tree resumed its coroutines with `get_tree()` null (SCRIPT ERROR) and left a carried card in a hand; leaving a minigame mid-await did the same. Cause: in 4.7 a node removed but not freed still resumes its pending awaits. Fix: `if not is_inside_tree(): return` after every await, `_exit_tree()` lands carried cards. Check: teardown probe cases (freed and detached, for every scene) failed before the fix.
+- **Themes do not cross a `CanvasLayer` or `SubViewport`; set the theme on each layer's root Control.** Symptom: panels drew in Godot's default translucent grey with rounded corners, unnoticed until someone measures a pixel. Fix: assign the shared UI theme per layer. Check: sample a pixel of each panel in a render.
+- **Light2D adds and CanvasModulate multiplies; a sprite that must show an exact palette colour gets its own light layer.** Symptom: the interact prompt drew a blown-out mint that exists nowhere in the palette; an amber lamp on red brick read red. Fix: separate light layer with one white key light, neutral ambient for the floor. Check: pixel measurement of key colours in a render.
+- **Test imported animation in the engine, not in the .blend.** Four traps, each proven: the importer's AnimationPlayer optimizer folds equal keys so held fingers bow 5-20 degrees (only the node-level `PATH:AnimationPlayer` option turns it off in 4.7); AnimationTree blends relative to each bone's rest, so some routes dipped into the table until rests were set to the hub pose; `play()` made the tree skip 2 advances so events led the shown pose by 2 frames; speed applied twice ran clips at the square of their speed. Check: a fade-dip probe, an event-lag probe, and a pose-vs-clip check within a tiny tolerance at 30/60/120 fps.
+- **Godot will not overwrite textures it already extracted from a GLB; check what the exported GLB really holds.** Symptoms: a rebuilt GLB kept its old textures; a room collection excluded from the view layer exported an empty GLB with no error, so a whole room was a black void; a removed UV layer still exported, so the atlas sat in UV2 while Godot samples UV1. Fix: delete extracted textures and re-import; assert a non-empty selection before export; check TEXCOORD sets in the file. Check: an export script that asserts a non-empty selection (a model-presence probe alone would not catch the UV2 case).
+- **Measure VRAM per lighting feature, and change `scaling_3d_scale` only at transitions.** A ReflectionProbe cost hundreds of MB of VRAM in one scene; lossless 2048 PNG imports were the other big cost; changing render scale at runtime rebuilds the render target. Check: interleaved before/after GPU pairs, since single-run noise is about 1 ms.
+- **Build and run the exported exe early; release builds have their own bugs.** Godot packed hundreds of screenshots from `build/` into the exe; a relative `--log-file` path segfaults the exe; a dev menu could open in release; renaming `config/name` would move `user://` and lose saves. Fix: `.gdignore` in `build/`, absolute paths, dev menu off in release, keys bound by physical key. Check: probes run inside the exported exe.
+- **Probe timing runs on game time with a fixed step, and every RNG a probe depends on is seeded.** A table-surface probe failed one random frame per run because it timed with the wall clock while tweens ran on game time; soak results varied because the card shoe is never seeded. Fix: fixed 60 fps timestep; a seed flag (such as `--shoe-seed=N`) set by the probe.
+- **Scripts run with `-s` have no autoloads.** Anything touching an autoload such as a run-state or save manager needs a `.tscn` probe; "Identifier not found" from `--check-only -s` can be false.
+- **Smaller traps, each proven once:** GDScript lambdas capture locals by value (mutate captured arrays in place); a runtime error inside an `await` chain kills the coroutine silently; `Label3D` with `fixed_size` and `no_depth_test` draws through walls; a `.tres` <-> `.tscn` cycle fails with a bare "non-existent resource" (store a path String); `change_scene_to_file()` frees a probe that is the current scene; `Input.action_press()` sends no InputEvent; `Camera3D.unproject_position` answers in canvas units; a freed object passed to a typed parameter is a SCRIPT ERROR; a flat Button skips its normal stylebox when only keyboard-focused; exit-time "resources still in use" errors print after `--log-file` closes.
+
+## Recommendations
+- AA. When the camera is parked most of the time, a good default for card or table games is: supersampling plus MSAA, no TAA (it ghosts moving cards).
+- Texture look. If 3D surfaces look unintentionally pixelated, use linear filtering with mipmaps and anisotropy, rooms at 2 screen px per texel or less (a room-quality audit scene). Default: never force nearest filtering on 3D surfaces unless pixel art is the decided look.
+- Prototype mode first: `presentation/prototype_mode=true` (one font, flat UI, labelled blockouts) until art polish is requested.
+
+## Related
+- [[godot4-patterns]] — general Godot 4 patterns these traps sit under
+- [[godot-testing-and-ci]] — the headless probe loop
+- [[godot-ui-and-themes]] — themes and Controls
+- [[godot-3d-performance]] — VRAM and render cost
+- [[godot-export-and-steam]] — export builds
+- [[blender-export-to-engines]] — GLB export rules
+

@@ -1,0 +1,203 @@
+{
+ "nodes": [
+  {
+   "id": "a2576339e7185584",
+   "type": "text",
+   "text": "## 1 The idea\n- [[Make Games/1 Top G/02 Game Design and Economy/Foundations Planning/Community Knowledge/One-Page Design Docs for Roblox Games|One-Page Design Docs for Roblox Games]]\n- [[Make Games/6 Roblox Course/course/01-idea-generation|01-idea-generation]]\n- [[Make Games/5 Maker Vault/storytelling/brand-and-pitch-story|brand-and-pitch-story]]\n- [[Make Games/0 LihFolk/10 Game Design and Genres/Core Loops and Session Design|Core Loops and Session Design]]\n- [[Make Games/2 Adam Does Roblox/18 Free Guides/Free Guide - Trending Roblox Game Ideas|Free Guide - Trending Roblox Game Ideas]]\n- [[Make Games/6 Roblox Course/course/progress|progress]]",
+   "x": 0,
+   "y": 0,
+   "width": 420,
+   "height": 320,
+   "color": "4"
+  },
+  {
+   "id": "d2c255660ea15f65",
+   "type": "text",
+   "text": "## 2 The loop\n- [[Make Games/1 Top G/30 Official Roblox Docs/Production/Game Design/Core loops|Core loops]]\n- [[Make Games/3 Famous Games and UI/02 Game Design/Core Gameplay Loops|Core Gameplay Loops]]\n- [[Make Games/0 LihFolk/10 Game Design and Genres/Core Loops and Session Design|Core Loops and Session Design]]\n- [[Make Games/1 Top G/13 Growth and Monetization/Analytics Discovery/First 10 Minutes Retention Design|First 10 Minutes Retention Design]]\n- [[Make Games/0 LihFolk/57 API and Concept Atlas/Funnels|Funnels]]\n- [[Make Games/3 Famous Games and UI/02 Game Design/What Every Roblox Game Needs|What Every Roblox Game Needs]]",
+   "x": 480,
+   "y": 0,
+   "width": 420,
+   "height": 320,
+   "color": "4"
+  },
+  {
+   "id": "46bf8f7b77415f53",
+   "type": "text",
+   "text": "## 3 The world\n- [[Make Games/5 Maker Vault/level-design/ld-process-and-tools|ld-process-and-tools]]\n- [[Make Games/5 Maker Vault/level-design/ld-fundamentals|ld-fundamentals]]\n- [[Make Games/1 Top G/09 Maps and Worlds/Maps/Deep Dives/Map Blockout to Art Pass Workflow|Map Blockout to Art Pass Workflow]]\n- [[Make Games/1 Top G/40 Community Resources/Maps Worlds and Level Design/Maps Worlds and Level Design - Hub|Maps Worlds and Level Design - Hub]]\n- [[Make Games/5 Maker Vault/level-design/_index|_index]]\n- [[Make Games/1 Top G/09 Maps and Worlds/Maps/Community Knowledge/Map - Verticality and Multi-Level Maps - Floor Planes, Stairs, Drops and Ladders|Map - Verticality and Multi-Level Maps - Floor Planes, Stairs, Drops and Ladders]]",
+   "x": 960,
+   "y": 0,
+   "width": 420,
+   "height": 320,
+   "color": "4"
+  },
+  {
+   "id": "f9b8f8cc5a155fea",
+   "type": "text",
+   "text": "## 4 The feel\n- [[Make Games/0 LihFolk/07 Lighting VFX and Audio/Game Feel and Juice|Game Feel and Juice]]\n- [[Make Games/5 Maker Vault/game-logic/visual/gl-visual-design|gl-visual-design]]\n- [[Make Games/0 LihFolk/47 Game Feel and Juice/Game Feel Start Here|Game Feel Start Here]]\n- [[Make Games/0 LihFolk/57 API and Concept Atlas/Juice|Juice]]\n- [[Make Games/5 Maker Vault/game-logic/visual/gl-visual-by-engine|gl-visual-by-engine]]\n- [[Make Games/0 LihFolk/57 API and Concept Atlas/Haptics|Haptics]]",
+   "x": 1440,
+   "y": 0,
+   "width": 420,
+   "height": 320,
+   "color": "4"
+  },
+  {
+   "id": "c8720b8c9f7d5769",
+   "type": "text",
+   "text": "## 5 The screen\n- [[Make Games/0 LihFolk/INDEX|INDEX]]\n- [[Make Games/3 Famous Games and UI/04 UI and GUI/HUD and Currency Displays|HUD and Currency Displays]]\n- [[Make Games/4 Horror and Systems/06 - UI UX and Game Feel/R-mobile-safe-areas|R-mobile-safe-areas]]\n- [[Make Games/1 Top G/12 UI Audio and Camera/Accessibility Localization/Deep Dives/Safe Areas, Thumb Zones and Console UI Navigation|Safe Areas, Thumb Zones and Console UI Navigation]]\n- [[Make Games/3 Famous Games and UI/04 UI and GUI/UI Design Principles for Roblox|UI Design Principles for Roblox]]\n- [[Make Games/5 Maker Vault/roblox/ui-and-feel|ui-and-feel]]",
+   "x": 0,
+   "y": 380,
+   "width": 420,
+   "height": 320,
+   "color": "5"
+  },
+  {
+   "id": "0898d4e3baec5d11",
+   "type": "text",
+   "text": "## 6 Friends\n- [[Make Games/3 Famous Games and UI/02 Game Design/Social Features and Multiplayer Hooks|Social Features and Multiplayer Hooks]]\n- [[Make Games/5 Maker Vault/roblox/genres/rbx-genre-party-social|rbx-genre-party-social]]\n- [[Make Games/0 LihFolk/10 Game Design and Genres/Social Design and Multiplayer Play|Social Design and Multiplayer Play]]\n- [[Make Games/3 Famous Games and UI/02 Game Design/Game Design MOC|Game Design MOC]]\n- [[Make Games/5 Maker Vault/roblox/genres/rbx-genre-roleplay-life-sim|rbx-genre-roleplay-life-sim]]\n- [[Make Games/0 LihFolk/10 Game Design and Genres/Genre Playbook - Roleplay and Social Hangouts|Genre Playbook - Roleplay and Social Hangouts]]",
+   "x": 480,
+   "y": 380,
+   "width": 420,
+   "height": 320,
+   "color": "5"
+  },
+  {
+   "id": "8e2ebce1ea1c5d52",
+   "type": "text",
+   "text": "## 7 Coming back\n- [[Make Games/1 Top G/02 Game Design and Economy/Inventory Economy/Community Knowledge/Streaks With Grace - Freezes, Repairs and Loss Aversion|Streaks With Grace - Freezes, Repairs and Loss Aversion]]\n- [[Make Games/0 LihFolk/10 Game Design and Genres/Retention and Return Hooks|Retention and Return Hooks]]\n- [[Make Games/1 Top G/03 Scripting and Systems/Scripting/Community Knowledge/Recipe - Daily Reward with Streak|Recipe - Daily Reward with Streak]]\n- [[Make Games/1 Top G/13 Growth and Monetization/Monetization/Community Knowledge/Creator Rewards - Designing for Daily Engagement and Audience Expansion|Creator Rewards - Designing for Daily Engagement and Audience Expansion]]\n- [[Make Games/1 Top G/02 Game Design and Economy/Foundations Planning/Deep Dives/Core Loop and Session Design for D1 and D7 Retention|Core Loop and Session Design for D1 and D7 Retention]]\n- [[Make Games/3 Famous Games and UI/02 Game Design/Retention and Progression Systems|Retention and Progression Systems]]",
+   "x": 960,
+   "y": 380,
+   "width": 420,
+   "height": 320,
+   "color": "5"
+  },
+  {
+   "id": "a03b6a902e5c568f",
+   "type": "text",
+   "text": "## 8 Money, fair\n- [[Make Games/1 Top G/40 Community Resources/Reddit Game Design and Growth/Ethical Monetization Lines - Where Devs Draw Pay-to-Win|Ethical Monetization Lines - Where Devs Draw Pay-to-Win]]\n- [[Make Games/1 Top G/13 Growth and Monetization/Monetization/Shop UX, Pricing and Player Trust|Shop UX, Pricing and Player Trust]]\n- [[Make Games/1 Top G/40 Community Resources/Reddit Game Design and Growth/Fixing Very Low ARPDAU - VR Hand Simulator Thread|Fixing Very Low ARPDAU - VR Hand Simulator Thread]]\n- [[Make Games/0 LihFolk/10 Game Design and Genres/Ethical Design and Player Trust|Ethical Design and Player Trust]]\n- [[Make Games/0 LihFolk/11 Monetization Publishing and Live Ops/Monetization Overview|Monetization Overview]]\n- [[Make Games/0 LihFolk/57 API and Concept Atlas/GetProductInfoAsync|GetProductInfoAsync]]",
+   "x": 1440,
+   "y": 380,
+   "width": 420,
+   "height": 320,
+   "color": "5"
+  },
+  {
+   "id": "05d22a2fdd665104",
+   "type": "text",
+   "text": "## 9 Phones\n- [[Make Games/1 Top G/12 UI Audio and Camera/UI UX/Community Knowledge/Platform - Memory Limits on Low-End Phones - Budgets and Crash Avoidance|Platform - Memory Limits on Low-End Phones - Budgets and Crash Avoidance]]\n- [[Make Games/0 LihFolk/12 Performance Testing and Debugging/Weather Performance Budgets and Quality Tiers|Weather Performance Budgets and Quality Tiers]]\n- [[Make Games/0 LihFolk/47 Game Feel and Juice/Juice on a Budget - Mobile and Low-End|Juice on a Budget - Mobile and Low-End]]\n- [[Make Games/0 LihFolk/12 Performance Testing and Debugging/Mobile and Low-End Optimization|Mobile and Low-End Optimization]]\n- [[Make Games/0 LihFolk/52 Core Concepts/Frame Budget|Frame Budget]]\n- [[Make Games/0 LihFolk/Skill - Roblox Performance Audit|Skill - Roblox Performance Audit]]",
+   "x": 0,
+   "y": 760,
+   "width": 420,
+   "height": 320,
+   "color": "2"
+  },
+  {
+   "id": "e6f818f4168e5835",
+   "type": "text",
+   "text": "## 10 Cheaters\n- [[Make Games/4 Horror and Systems/08 - Bugs and Solutions/B-remote-exploit-hypothetical|B-remote-exploit-hypothetical]]\n- [[Make Games/6 Roblox Course/skills/anti-exploit-security/anti-exploit-security - skill|anti-exploit-security - skill]]\n- [[Make Games/0 LihFolk/15 AI Tools/AI Pitfalls - Networking and Security|AI Pitfalls - Networking and Security]]\n- [[Make Games/5 Maker Vault/roblox/networking-and-security|networking-and-security]]\n- [[Make Games/0 LihFolk/03 Architecture and Networking/Exploits and Anti-Cheat|Exploits and Anti-Cheat]]\n- [[Make Games/0 LihFolk/22 Anti-Exploit and Security/Anti-Exploit Start Here|Anti-Exploit Start Here]]",
+   "x": 480,
+   "y": 760,
+   "width": 420,
+   "height": 320,
+   "color": "2"
+  },
+  {
+   "id": "0d93370201455d38",
+   "type": "text",
+   "text": "## 11 Being found\n- [[Make Games/0 LihFolk/61 Thumbnails and CTR/Thumbnails and CTR Start Here|Thumbnails and CTR Start Here]]\n- [[Make Games/0 LihFolk/52 Core Concepts/Click-Through Rate|Click-Through Rate]]\n- [[Make Games/3 Famous Games and UI/02 Game Design/Thumbnails Icons and Titles|Thumbnails Icons and Titles]]\n- [[Make Games/5 Maker Vault/roblox/growth/rbx-icons-thumbnails-and-titles|rbx-icons-thumbnails-and-titles]]\n- [[Make Games/1 Top G/13 Growth and Monetization/Analytics Discovery/Deep Dives/Home Recommendations - What Roblox Documents About Discovery|Home Recommendations - What Roblox Documents About Discovery]]\n- [[Make Games/1 Top G/13 Growth and Monetization/Thumbnails/Deep Dives/Thumbnail Personalization and Icon Testing Workflow|Thumbnail Personalization and Icon Testing Workflow]]",
+   "x": 960,
+   "y": 760,
+   "width": 420,
+   "height": 320,
+   "color": "2"
+  },
+  {
+   "id": "062dcfe74cac5b7f",
+   "type": "text",
+   "text": "## 12 Test and update\n- [[Make Games/1 Top G/13 Growth and Monetization/LiveOps Social/Deep Dives/LiveOps Calendar and Update Cadence Planner|LiveOps Calendar and Update Cadence Planner]]\n- [[Make Games/5 Maker Vault/roblox/genres/rbx-genre-tower-defense|rbx-genre-tower-defense]]\n- [[Make Games/0 LihFolk/57 API and Concept Atlas/Funnels|Funnels]]\n- [[Make Games/0 LihFolk/57 API and Concept Atlas/Private Servers|Private Servers]]\n- [[Make Games/0 LihFolk/50 Team Collaboration and Project Management/Roadmaps Milestones and Scope Control|Roadmaps Milestones and Scope Control]]\n- [[Make Games/1 Top G/16 Fast Game Kit/Playbook/Playbook - Hub|Playbook - Hub]]",
+   "x": 1440,
+   "y": 760,
+   "width": 420,
+   "height": 320,
+   "color": "2"
+  }
+ ],
+ "edges": [
+  {
+   "id": "6bbdbd3ab1a55049",
+   "fromNode": "a2576339e7185584",
+   "toNode": "d2c255660ea15f65",
+   "fromSide": "right",
+   "toSide": "left"
+  },
+  {
+   "id": "ac6960e8bbbe58cd",
+   "fromNode": "d2c255660ea15f65",
+   "toNode": "46bf8f7b77415f53",
+   "fromSide": "right",
+   "toSide": "left"
+  },
+  {
+   "id": "f2ae8296ccce5533",
+   "fromNode": "46bf8f7b77415f53",
+   "toNode": "f9b8f8cc5a155fea",
+   "fromSide": "right",
+   "toSide": "left"
+  },
+  {
+   "id": "19112fc075315f65",
+   "fromNode": "f9b8f8cc5a155fea",
+   "toNode": "c8720b8c9f7d5769",
+   "fromSide": "bottom",
+   "toSide": "top"
+  },
+  {
+   "id": "fd5c4d43be0c5b42",
+   "fromNode": "c8720b8c9f7d5769",
+   "toNode": "0898d4e3baec5d11",
+   "fromSide": "right",
+   "toSide": "left"
+  },
+  {
+   "id": "dd33f00e04e35a58",
+   "fromNode": "0898d4e3baec5d11",
+   "toNode": "8e2ebce1ea1c5d52",
+   "fromSide": "right",
+   "toSide": "left"
+  },
+  {
+   "id": "184082e031f55a94",
+   "fromNode": "8e2ebce1ea1c5d52",
+   "toNode": "a03b6a902e5c568f",
+   "fromSide": "right",
+   "toSide": "left"
+  },
+  {
+   "id": "a2254ae21bd1518e",
+   "fromNode": "a03b6a902e5c568f",
+   "toNode": "05d22a2fdd665104",
+   "fromSide": "bottom",
+   "toSide": "top"
+  },
+  {
+   "id": "60ad381503195f65",
+   "fromNode": "05d22a2fdd665104",
+   "toNode": "e6f818f4168e5835",
+   "fromSide": "right",
+   "toSide": "left"
+  },
+  {
+   "id": "3e3c25000cc85a91",
+   "fromNode": "e6f818f4168e5835",
+   "toNode": "0d93370201455d38",
+   "fromSide": "right",
+   "toSide": "left"
+  },
+  {
+   "id": "b84f4d11e1605046",
+   "fromNode": "0d93370201455d38",
+   "toNode": "062dcfe74cac5b7f",
+   "fromSide": "right",
+   "toSide": "left"
+  }
+ ]
+}

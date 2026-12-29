@@ -1,0 +1,266 @@
+---
+type: guide
+from: "colyseus/docs"
+source: "https://github.com/colyseus/docs/blob/HEAD/pages/state.mdx"
+licence: "MIT"
+trust: project docs
+made: build.py
+---
+import { Cards, Steps, Tabs } from 'nextra/components'
+import { CodeSquareIcon, FileBinaryIcon, EyeIcon, MeterIcon } from '@primer/octicons-react'
+import { MovedAnchors } from '../components/moved-anchors'
+
+# State Synchronization
+
+{/* The decorator tsconfig section moved to the decorators page; keep old deep links working.
+    The best-practices half of the old combined heading became /state/optimization. */}
+<MovedAnchors map={{
+    "typescript-config": "/state/schema/decorators#typescript-config",
+    "limitations-and-best-practices": "/state#limitations",
+}} />
+
+<Cards>
+    <Cards.Card icon={<FileBinaryIcon/>} title="Schema Definition" href="/state/schema" />
+    <Cards.Card icon={<EyeIcon/>} title="State View" href="/state/view" />
+    <Cards.Card icon={<CodeSquareIcon/>} title="State Sync Callbacks" href="/state/callbacks" />
+    <Cards.Card icon={<MeterIcon/>} title="Optimizing State" href="/state/optimization" />
+</Cards>
+
+## Overview
+
+Colyseus uses a schema-based approach to define the state of a room. The server is responsible for mutating the state, and the client listens for state changes to keep the user interface in sync.
+
+- The room's state is defined using `schema()` from `@colyseus/schema`. Only the server can directly mutate the state.
+- Clients send messages to the server to request state changes. Your room code processes these requests and updates the state.
+- Colyseus optimizes performance and bandwidth by tracking property-level changes. Only the latest mutation of each property is queued and sent to clients during the [patchRate](/room#configuration-properties) interval.
+- On the frontend, you listen for state changes to keep the user interface in sync.
+
+<Steps>
+	### Backend: Define your state structures
+
+    Define your state structures using `schema()` and `t.*` field builders from `@colyseus/schema`, or the classic [`@type()` decorator style](/state/schema/decorators):
+
+    <Tabs items={["Schema Builder", "Decorators"]} storageKey="schema-style">
+        <Tabs.Tab>
+        ```ts filename="src/rooms/MyState.ts"
+        import { schema, t, type SchemaType } from "@colyseus/schema";
+
+        export const Player = schema({
+            name: t.string(),
+            x: t.number(),
+            y: t.number(),
+        }, "Player");
+        export type Player = SchemaType<typeof Player>;
+
+        export const MyState = schema({
+            players: t.map(Player),
+        }, "MyState");
+        export type MyState = SchemaType<typeof MyState>;
+        ```
+
+        The `type` aliases are TypeScript-only sugar: `schema()` returns a value, and `SchemaType` derives the instance type under the same name. Plain JavaScript users omit those lines.
+        </Tabs.Tab>
+        <Tabs.Tab>
+        ```ts filename="src/rooms/MyState.ts"
+        import { Schema, MapSchema, type } from "@colyseus/schema";
+
+        export class Player extends Schema {
+            @type("string") name: string;
+            @type("number") x: number;
+            @type("number") y: number;
+        }
+
+        export class MyState extends Schema {
+            @type({ map: Player }) players = new MapSchema<Player>();
+        }
+        ```
+
+        The decorator style requires two `tsconfig.json` flags. See [Decorators → TypeScript Config](/state/schema/decorators#typescript-config).
+        </Tabs.Tab>
+    </Tabs>
+
+
+    ### ... assign and mutate the state
+
+    Setting up the state in your room class and mutating it when clients join or leave the room:
+
+    <Tabs items={["TypeScript", "JavaScript"]} storageKey="ts-or-js">
+        <Tabs.Tab>
+        ```ts {2,5,8,11} filename="src/rooms/MyRoom.ts"
+        import { Room } from "colyseus";
+        import { MyState, Player } from "./MyState";
+
+        export class MyRoom extends Room<MyState> {
+            state = new MyState();
+
+            onJoin (client, options) {
+                this.state.players.set(client.sessionId, new Player());
+            }
+            onLeave (client) {
+                this.state.players.delete(client.sessionId);
+            }
+        }
+        ```
+        </Tabs.Tab>
+
+        <Tabs.Tab>
+        ```js {2,5,8,11} filename="src/rooms/MyRoom.js"
+        import { Room } from "colyseus";
+        import { MyState, Player } from "./MyState";
+
+        export class MyRoom extends Room {
+            state = new MyState();
+
+            onJoin (client, options) {
+                this.state.players.set(client.sessionId, new Player());
+            }
+            onLeave (client) {
+                this.state.players.delete(client.sessionId);
+            }
+        }
+        ```
+        </Tabs.Tab>
+    </Tabs>
+
+    ### Frontend: Full state received on join
+
+    Clients receive the full state when they join the room. Whenever a mutation occurs in the backend, the state is automatically synchronized with all clients in the room.
+
+    Below is an example of how to listen to player additions and removals on the frontend:
+
+    ```js {9-11,14-16} copy filename="client.js"
+    import { Client, Callbacks } from "@colyseus/sdk";
+
+    // ...
+    const client = new Client('http://localhost:2567');
+    const room = await client.joinOrCreate('my_room', {/* */});
+    const callbacks = Callbacks.get(room);
+
+    // Listen to 'player' instance additions
+    callbacks.onAdd("players", (player, sessionId) => {
+        console.log('Player joined:', player);
+    });
+
+    // Listen to 'player' instance removals
+    callbacks.onRemove("players", (player, sessionId) => {
+        console.log('Player left:', player);
+    });
+    ```
+
+    ### ... request the server to mutate the state
+
+    The frontend is not capable of mutating the state directly. Instead, it sends messages to the server to request state changes.
+
+    ```js {4} filename="client.js"
+    import { Client, Callbacks } from '@colyseus/sdk';
+
+    // ...
+    room.send("set-position", { x: 16, y: 16 });
+    ```
+
+    ### Backend: Listen to client messages
+
+    The backend processes the client messages and mutates the state. Colyseus will take care of synchronizing the state with all clients in the room.
+
+    ```ts {6-11} filename="src/rooms/MyRoom.ts"
+    // ...
+    export class MyRoom extends Room<MyState> {
+        state = new MyState();
+
+        messages = {
+            "set-position": (client, data) => {
+                const player = this.state.players.get(client.sessionId);
+                player.x = data.x;
+                player.y = data.y;
+            }
+        }
+        // ...
+    ```
+
+    ### Frontend: Listen to state changes
+
+    The client listens to state changes on the instance directly to keep the user interface in sync.
+
+    <Tabs items={["Using .onChange() on an instance", "Using .listen() on a property"]}>
+        <Tabs.Tab>
+        ```js {10-12} filename="client.js"
+        import { Client, Callbacks } from "@colyseus/sdk";
+        // ...
+        const client = new Client('http://localhost:2567');
+        const room = await client.joinOrCreate('my_room', {/* */});
+        const callbacks = Callbacks.get(room);
+
+        // Listen to 'player' instance additions
+        callbacks.onAdd("players", (player, sessionId) => {
+            // Listening for any change on the player instance
+            callbacks.onChange(player, () => {
+                console.log('Player changed:', player.x, player.y);
+            });
+        });
+        ```
+        </Tabs.Tab>
+
+        <Tabs.Tab>
+        ```js {10-15} filename="client.js"
+        import { Client, Callbacks } from "@colyseus/sdk";
+        // ...
+        const client = new Client('http://localhost:2567');
+        const room = await client.joinOrCreate('my_room', {/* */});
+        const callbacks = Callbacks.get(room);
+
+        // Listen to 'player' instance additions
+        callbacks.onAdd("players", (player, sessionId) => {
+            // Listen to property changes directly
+            callbacks.listen(player, "x", (x, prevX) => {
+                console.log('Player changed:', x, "from", prevX);
+            });
+            callbacks.listen(player, "y", (y, prevY) => {
+                console.log('Player changed:', y, "from", prevY);
+            });
+        });
+        ```
+        </Tabs.Tab>
+    </Tabs>
+</Steps>
+
+---
+
+## Limitations
+
+- Each `Schema` structure can hold up to `63` serialized fields. If you need more fields, use nested `Schema` structures.
+    - Inherited fields count toward the limit, so check the parent class too. Defining the 64th field throws where the class is defined.
+- `NaN` is encoded as `0`. `Infinity` is encoded as the largest safe integer, which costs 9 bytes.
+- `null` strings are encoded as `""`.
+- Multi-dimensional arrays are not supported. [See how to use 1D arrays as multi-dimensional](https://softwareengineering.stackexchange.com/questions/212808/treating-a-1d-data-structure-as-2d-grid/212813#212813)
+- `@colyseus/schema` encoding order is based on field definition order: the order fields appear in the `schema()` object literal (or, for decorators, declaration order).
+    - Both encoder (server) and decoder (client) must have the same schema definition.
+    - The order of the fields must be the same.
+
+For what a patch costs in bytes and how to make it smaller, see [Optimizing State](/state/optimization).
+
+---
+
+## How does it work, internally?
+
+- **Handshake**: When a client joins a room, the server sends all the types that compose the room's state, followed by the full state.
+    - Handshake is skipped on automatic reconnections, OR when the client has provided the concrete state classes when joining the room.
+- **Enqueueing changes**: When the server mutates the state, it tracks which properties have changed since the last state synchronization, per `Schema` instance. Each `Schema` instance holds a `ChangeTree` object that tracks its changes.
+- **Sending changes**: The server encodes only the changed properties and sends them to the client during the [patchRate](/room#configuration-properties) interval.
+- **`refId`**: Each `Schema` instance has a unique `refId` that is used to identify the instance across the network. The `refId` is how Colyseus knows which instance has been added, removed, or updated.
+- **Decoding changes**: When the client receives the state changes, it decodes them and applies them to each `Schema` instance based on the `refId`. Decoding triggers the `onChange`, `listen`, and `onAdd`/`onRemove` callbacks on the frontend.
+
+---
+
+## Troubleshooting
+
+The `schema()` builder needs no compiler configuration. If you use the [`@type()` decorator style](/state/schema/decorators), two `tsconfig.json` flags are required. See [Decorators → TypeScript Config](/state/schema/decorators#typescript-config).
+
+---
+
+## Next Steps
+
+- [Schema Definition](/state/schema) - Complete reference for defining state structures
+- [Decorators (@type)](/state/schema/decorators) - The classic decorator-based definition style
+- [State Sync Callbacks](/state/callbacks) - All methods for listening to state changes
+- [State View](/state/view) - Control which parts of state each client can see
+- [Optimizing State](/state/optimization) - What a patch costs, and how to make it smaller

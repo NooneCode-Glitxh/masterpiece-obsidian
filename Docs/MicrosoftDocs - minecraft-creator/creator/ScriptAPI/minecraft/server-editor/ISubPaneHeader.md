@@ -1,0 +1,67 @@
+---
+type: guide
+from: "MicrosoftDocs/minecraft-creator"
+source: "https://github.com/MicrosoftDocs/minecraft-creator/blob/HEAD/creator/ScriptAPI/minecraft/server-editor/ISubPaneHeader.md"
+licence: "CC BY 4.0"
+trust: project docs
+made: build.py
+---
+# ISubPaneHeader Interface
+
+## Extends
+- *IPane*
+
+A fixed-layout header that replaces the default expander header of a sub pane. Only the two dynamic widgets are add*-able; they land in the right region, in call order, just left of the menu.
+
+## Methods
+- [addColorPicker](#addcolorpicker)
+- [addIconButton](#addiconbutton)
+- [setMenu](#setmenu)
+
+### **addColorPicker**
+`
+addColorPicker(value: IObservableProp<minecraftserver.RGBA>, options?: ISubPaneHeaderColorOptions): ISubPaneHeaderColorItem
+`
+
+Adds a color picker to the dynamic region of the header.
+
+#### **Parameters**
+- **value**: *IObservableProp<minecraftserver.RGBA>*
+  
+  Observable driving the color value.
+- **options**?: *ISubPaneHeaderColorOptions*
+  
+  Header-local color options.
+
+**Returns** *ISubPaneHeaderColorItem*
+
+### **addIconButton**
+`
+addIconButton(action: ButtonPropertyItemSupportedActionTypes, options: ISubPaneHeaderButtonOptions): ISubPaneHeaderButtonItem
+`
+
+Adds an icon button to the dynamic region of the header.
+
+#### **Parameters**
+- **action**: *ButtonPropertyItemSupportedActionTypes*
+  
+  Action to run when the button is clicked.
+- **options**: *ISubPaneHeaderButtonOptions*
+  
+  Header-local button options.
+
+**Returns** *ISubPaneHeaderButtonItem*
+
+### **setMenu**
+`
+setMenu(entries: IMenuCreationParams[]): void
+`
+
+Replaces the overflow menu entries of the header.
+
+#### **Parameters**
+- **entries**: *IMenuCreationParams*[]
+  
+  New menu entries.
+
+**Returns** *void*

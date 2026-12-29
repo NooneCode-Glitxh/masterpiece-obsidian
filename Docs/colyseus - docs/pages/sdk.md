@@ -1,0 +1,1173 @@
+---
+type: guide
+from: "colyseus/docs"
+source: "https://github.com/colyseus/docs/blob/HEAD/pages/sdk.mdx"
+licence: "MIT"
+trust: project docs
+made: build.py
+---
+import { Callout, Cards, Tabs } from "nextra/components";
+import { ZapIcon, SyncIcon, ServerIcon, PasskeyFillIcon } from "@primer/octicons-react";
+import { SDKTabs } from "../components/SDKTabs"
+import { MovedAnchors } from "../components/moved-anchors";
+
+# Client SDK
+
+{/*
+  Connection lifecycle moved to a child page; keep old deep links working.
+  `#connection-lifecycle` is absent on purpose: that heading survives here as
+  a pointer, and redirecting it would make this page's own table of contents
+  bounce readers away.
+*/}
+<MovedAnchors map={{
+    "leaving-a-room": "/sdk/connection#leaving-a-room",
+    "automatic-reconnection": "/sdk/connection#automatic-reconnection",
+    "on-drop-event": "/sdk/connection#on-drop-event",
+    "on-reconnect-event": "/sdk/connection#on-reconnect-event",
+    "reconnection-options": "/sdk/connection#reconnection-options",
+    "manual-reconnection": "/sdk/connection#manual-reconnection",
+    "error-handling": "/sdk/connection#error-handling",
+    "removing-listeners": "/sdk/connection#removing-listeners",
+}} />
+
+<Cards>
+    <Cards.Card icon={<ZapIcon/>} title="Getting Started" href="/getting-started" />
+    <Cards.Card icon={<SyncIcon />} title="State Sync Callbacks" href="/state/callbacks" />
+</Cards>
+
+The Client SDK provides everything you need to connect to a Colyseus server from your game or application.
+
+---
+
+## Client Setup
+
+The `Client` instance is your entry point to connect to the server.
+
+<SDKTabs>
+
+    <Tabs.Tab>
+    ```ts filename="client.ts"
+    import { Client } from "@colyseus/sdk";
+    const client = new Client("http://localhost:2567");
+
+    // ... with full-stack type safety (optional)
+    import type { server } from "../../server/src/app.config.ts";
+    const client = new Client<typeof server>("http://localhost:2567");
+    ```
+    </Tabs.Tab>
+
+
+    <Tabs.Tab>
+    ```cs filename="Client.cs"
+    using Colyseus;
+
+    Client client = new Client("http://localhost:2567");
+    ```
+    </Tabs.Tab>
+
+    <Tabs.Tab>
+    ```lua filename="client.lua"
+    local Colyseus = require("colyseus.sdk")
+
+    local client = Colyseus.Client("http://localhost:2567");
+    ```
+    </Tabs.Tab>
+
+    <Tabs.Tab>
+    ```haxe filename="client.hx"
+    import io.colyseus.Client;
+
+    var client = new Client("http://localhost:2567");
+    ```
+    </Tabs.Tab>
+
+    <Tabs.Tab>
+    ```gdscript filename="client.gd"
+    var client = Colyseus.Client.new("ws://localhost:2567")
+    ```
+    </Tabs.Tab>
+
+    <Tabs.Tab>
+    ```dart filename="client.dart"
+    import 'package:colyseus/colyseus.dart';
+
+    final client = ColyseusClient('ws://localhost:2567');
+    ```
+    </Tabs.Tab>
+
+    <Tabs.Tab>
+    ```js filename="client.gml"
+    // Create event
+    client = colyseus_client_create("http://localhost:2567");
+
+    // Step event
+    colyseus_process(); // once per Step: delivers every queued event and callback
+    ```
+    </Tabs.Tab>
+
+</SDKTabs>
+
+---
+
+## Joining Rooms
+
+Once you have a client, you can join rooms. Choose the method that best fits your matchmaking needs.
+
+### Join or Create (Recommended)
+
+The most common way to connect. Joins an existing room if available, or creates a new one.
+
+
+<SDKTabs>
+
+    <Tabs.Tab>
+    ```ts filename="client.ts"
+    try {
+      const room = await client.joinOrCreate("battle", {/* options */});
+      console.log("joined successfully", room);
+
+    } catch (e) {
+      console.error("join error", e);
+    }
+    ```
+    </Tabs.Tab>
+
+
+    <Tabs.Tab>
+    ```cs filename="Client.cs"
+    try {
+      Colyseus.Room<YourStateClass> room = await client.JoinOrCreate<YourStateClass>("battle", /* Dictionary of options */);
+      Debug.Log("joined successfully");
+
+    } catch (ex) {
+      Debug.Log("join error");
+      Debug.Log(ex.Message);
+    }
+    ```
+    </Tabs.Tab>
+
+    <Tabs.Tab>
+    ```lua filename="client.lua"
+    client:join_or_create("battle", {--[[options]]}, function(err, room)
+      if (err ~= nil) then
+        print("join error: " .. err)
+        return
+      end
+
+      print("joined successfully")
+    end)
+    ```
+    </Tabs.Tab>
+
+    <Tabs.Tab>
+    ```haxe filename="client.hx"
+    client.joinOrCreate("battle", [/* options */], YourStateClass, function(err, room) {
+      if (err != null) {
+        trace("join error: " + err);
+        return;
+      }
+
+      trace("joined successfully");
+    });
+    ```
+    </Tabs.Tab>
+
+    <Tabs.Tab>
+    ```gdscript filename="client.gd"
+    var room: Colyseus.Room = client.join_or_create("battle")
+
+    room.joined.connect(func():
+        print("joined successfully"))
+
+    room.error.connect(func(code: int, message: String):
+        printerr("join error: ", message))
+    ```
+    </Tabs.Tab>
+
+    <Tabs.Tab>
+    ```dart filename="client.dart"
+    try {
+      final room = await client.joinOrCreate('battle',
+          options: {/* options */}, stateType: MyRoomState.new);
+      print('joined successfully');
+
+    } catch (e) {
+      print('join error: $e');
+    }
+    ```
+    </Tabs.Tab>
+
+    <Tabs.Tab>
+    ```js filename="client.gml"
+    // "room" is a GameMaker built-in, so use another name
+    net_room = colyseus_client_join_or_create(client, "battle", {/* options */});
+
+    colyseus_on_join(net_room, function(_room) {
+        show_debug_message("joined successfully");
+    });
+
+    colyseus_on_error(net_room, function(_code, _message) {
+        show_debug_message("join error: " + _message);
+    });
+    ```
+    </Tabs.Tab>
+
+</SDKTabs>
+
+<Callout type="info">
+    Locked or private rooms are ignored by this method.
+</Callout>
+
+### Other Join Methods
+
+These methods use the same pattern as `joinOrCreate`. Replace the method name accordingly.
+
+| Method | Signature | Description |
+|--------|-----------|-------------|
+| `create` | `client.create(roomName, options)` | Always creates a new room, even if others exist. |
+| `join` | `client.join(roomName, options)` | Joins an existing room. Fails if none available. Locked/private rooms are ignored. |
+| `joinById` | `client.joinById(roomId, options)` | Joins a specific room by its unique ID. **Private rooms can be joined by ID.** Useful for invite links. |
+| `consumeSeatReservation` | `client.consumeSeatReservation(reservation)` | Joins with a seat your backend reserved. See [Consuming a Seat Reservation](#consuming-a-seat-reservation). |
+
+<Callout type="info">
+  You may disallow the client from creating rooms. See [Matchmaker → Restricting the frontend from creating rooms](/matchmaker#restricting-the-frontend-from-creating-rooms)
+</Callout>
+
+**Example: Creating an invite link with `joinById`**
+
+```ts filename="client.ts"
+// Share the room ID with other players
+const inviteLink = `https://mygame.com/join?roomId=${room.roomId}`;
+
+// On the receiving end, parse the room ID and join
+const params = new URLSearchParams(window.location.search);
+const room = await client.joinById(params.get("roomId"));
+```
+
+### Consuming a Seat Reservation
+
+Your backend can do the matchmaking itself and hand the client a seat. The server reserves it with a [matchmaker method](/matchmaker#methods) such as `matchMaker.joinOrCreate()` or `matchMaker.reserveSeatFor()`. The client then joins with `consumeSeatReservation`, which makes no matchmaking request of its own.
+
+```ts filename="app.config.ts"
+import { defineServer, createEndpoint, createRouter, matchMaker } from "colyseus";
+
+const findMatch = createEndpoint("/find_match", { method: "POST" }, async (ctx) => {
+    // apply your own rules here (party, rank, region), then reserve the seat
+    return await matchMaker.joinOrCreate("battle", { mode: "duo" });
+});
+
+const server = defineServer({
+    routes: createRouter({ findMatch }),
+});
+```
+
+The client posts to that route and consumes the reservation it returns:
+
+<SDKTabs>
+
+    <Tabs.Tab>
+    ```ts filename="client.ts"
+    const { data: reservation } = await client.http.post("/find_match");
+    const room = await client.consumeSeatReservation(reservation);
+    ```
+    </Tabs.Tab>
+
+    <Tabs.Tab>
+    ```cs filename="Client.cs"
+    var reservation = await client.Http.Post<SeatReservation>("find_match");
+    var room = await client.ConsumeSeatReservation<YourStateClass>(reservation);
+    ```
+    </Tabs.Tab>
+
+    <Tabs.Tab>
+    ```lua filename="client.lua"
+    client.http:post("/find_match", function(err, reservation)
+      if (err ~= nil) then return end
+
+      client:consume_seat_reservation(reservation, function(err, room)
+        if (err ~= nil) then
+          print("join error: " .. err)
+          return
+        end
+        print("joined " .. room.room_id)
+      end)
+    end)
+    ```
+    </Tabs.Tab>
+
+    <Tabs.Tab>
+    ```haxe filename="client.hx"
+    client.http.post("find_match", null, function(err, reservation) {
+      if (err != null) return;
+
+      client.consumeSeatReservation(reservation, YourStateClass, function(err, room) {
+        if (err != null) {
+          trace("join error: " + err);
+          return;
+        }
+        trace("joined " + room.roomId);
+      });
+    });
+    ```
+    </Tabs.Tab>
+
+    <Tabs.Tab>
+    ```gdscript filename="client.gd"
+    client.http.post("/find_match", {}, func(err, reservation):
+        if err:
+            return
+        # a Dictionary, or the same object as a JSON String
+        var room: Colyseus.Room = client.consume_seat_reservation(reservation)
+        room.joined.connect(func(): print("joined ", room.get_id()))
+        room.error.connect(func(code, message): printerr("join error: ", message)))
+    ```
+    </Tabs.Tab>
+
+    <Tabs.Tab>
+    ```dart filename="client.dart"
+    final response = await client.http.post('/find_match');
+    final room = await client.consumeSeatReservation(
+        SeatReservation.fromJson(response.json),
+        stateType: MyRoomState.new);
+    ```
+    </Tabs.Tab>
+
+    <Tabs.Tab>
+    ```js filename="client.gml"
+    colyseus_http_post(client, "/find_match", {}, function(_err, _reservation) {
+        if (_err != undefined) return;
+
+        net_room = colyseus_client_consume_seat_reservation(client, _reservation);
+        colyseus_on_join(net_room, function(_room) {
+            show_debug_message("joined " + colyseus_room_get_id(_room));
+        });
+        colyseus_on_error(net_room, function(_code, _message) {
+            show_debug_message("join error: " + _message);
+        });
+    });
+    ```
+    </Tabs.Tab>
+
+</SDKTabs>
+
+A [queue](/matchmaker/queue#receiving-a-seat-reservation) or lobby room can send the reservation as a message instead. Pass the message payload the same way. GDScript and GML take it as it arrives (a `Dictionary` and a struct), and Dart reads it with `SeatReservation.fromJson()`.
+
+The [Swift](/getting-started/swift#quick-example) and [C](/getting-started/native-sdk#seat-reservations) SDKs expose the same call. Minimum native SDK versions: Godot 0.18.4, Flutter 0.18.5, GameMaker 0.18.5, Swift and C 0.18.9.
+
+<Callout type="info">
+    A reservation expires if the client doesn't join within the room's `seatReservationTimeout` (15 seconds by default). When the server sets a [`publicAddress`](/server#public-address-publicaddress), the reservation carries it, and the client connects to that address directly.
+</Callout>
+
+---
+
+## Send and Receive Messages
+
+Once connected to a room, you can send and receive messages in real-time.
+
+### Sending Messages
+
+Send messages to the room. Messages are encoded with MsgPack and can hold any JSON-serializable data.
+
+
+<SDKTabs>
+    <Tabs.Tab>
+    ```ts filename="client.ts"
+    //
+    // sending message with string type
+    //
+    room.send("move", { direction: "left"});
+
+    //
+    // sending message with number type
+    //
+    room.send(0, { direction: "left"});
+    ```
+    </Tabs.Tab>
+
+
+    <Tabs.Tab>
+    ```cs filename="Client.cs"
+    //
+    // sending message with string type
+    //
+    await room.Send("move", new { direction = "left" });
+
+    //
+    // sending message with number type
+    //
+    await room.Send(0, new { direction = "left" });
+    ```
+    </Tabs.Tab>
+
+    <Tabs.Tab>
+    ```lua filename="client.lua"
+    --
+    -- sending message with string type
+    --
+    room:send("move", { direction = "left" })
+
+    --
+    -- sending message with number type
+    --
+    room:send(0, { direction = "left" })
+    ```
+    </Tabs.Tab>
+
+    <Tabs.Tab>
+    ```haxe filename="client.hx"
+    //
+    // sending message with string type
+    //
+    room.send("move", { direction: "left" });
+
+    //
+    // sending message with number type
+    //
+    room.send(0, { direction: "left" });
+    ```
+    </Tabs.Tab>
+
+    <Tabs.Tab>
+    ```gdscript filename="client.gd"
+    # sending message with string type
+    room.send_message("move", {"direction": "left"})
+
+    # sending message with number type
+    room.send_message(0, {"direction": "left"})
+    ```
+    </Tabs.Tab>
+
+    <Tabs.Tab>
+    ```dart filename="client.dart"
+    //
+    // sending message with string type
+    //
+    room.send('move', {'direction': 'left'});
+
+    //
+    // sending message with number type
+    //
+    room.sendInt(0, {'direction': 'left'});
+    ```
+    </Tabs.Tab>
+
+    <Tabs.Tab>
+    ```js filename="client.gml"
+    // sending message with string type
+    colyseus_send(net_room, "move", { direction: "left" });
+
+    // sending message with number type
+    colyseus_send(net_room, 0, { direction: "left" });
+    ```
+    </Tabs.Tab>
+</SDKTabs>
+
+<Callout type="info">
+    **Backend:** See [Room → Message Handling](/room#message-handling) for detailed documentation on receiving messages from the client.
+</Callout>
+
+### Send Raw Bytes
+
+For custom encoding, send a `Uint8Array` of raw bytes.
+
+```js filename="client.js"
+//
+// sending message with number type
+//
+room.sendBytes(0, new Uint8Array([ 172, 72, 101, 108, 108, 111, 32, 119, 111, 114, 108, 100, 33 ]));
+
+//
+// sending message with string type
+//
+room.sendBytes("some-bytes", new Uint8Array([ 172, 72, 101, 108, 108, 111, 32, 119, 111, 114, 108, 100, 33 ]));
+```
+
+<Callout type="warning">
+    The payload must be a `Uint8Array`. A plain `number[]` array silently sends an **empty** message, since the SDK reads `.byteLength` from the payload.
+</Callout>
+
+### Receiving Messages
+
+Listen for messages sent from the server.
+
+<SDKTabs>
+
+    <Tabs.Tab>
+    ```ts filename="client.ts"
+    room.onMessage("powerup", (message) => {
+      console.log("message received from server");
+      console.log(message);
+    });
+    ```
+    </Tabs.Tab>
+
+
+    <Tabs.Tab>
+    ```cs filename="Client.cs"
+    class PowerUpMessage {
+      string kind;
+    }
+
+    room.OnMessage<PowerUpMessage>("powerup", (message) => {
+      Debug.Log ("message received from server");
+      Debug.Log(message);
+    });
+    ```
+    </Tabs.Tab>
+
+    <Tabs.Tab>
+    ```lua filename="client.lua"
+    room:on_message("powerup", function(message)
+      print("message received from server")
+      print(message)
+    end)
+    ```
+    </Tabs.Tab>
+
+    <Tabs.Tab>
+    ```haxe filename="client.hx"
+    room.onMessage("powerup", function(message) {
+      trace("message received from server");
+      trace(Std.string(message));
+    });
+    ```
+    </Tabs.Tab>
+
+    <Tabs.Tab>
+    ```gdscript filename="client.gd"
+    room.message_received.connect(_on_message_received)
+
+    func _on_message_received(type: Variant, message: Variant):
+        print("message received from server")
+        print(message)
+    ```
+    </Tabs.Tab>
+
+    <Tabs.Tab>
+    ```dart filename="client.dart"
+    room.onMessage('powerup').listen((message) {
+      print('message received from server');
+      print(message);
+    });
+    ```
+    </Tabs.Tab>
+
+    <Tabs.Tab>
+    ```js filename="client.gml"
+    // one handler per room receives every message type
+    colyseus_on_message(net_room, function(_room, _type, _message) {
+        if (_type != "powerup") return;
+
+        show_debug_message("message received from server");
+        show_debug_message(_message);
+    });
+    ```
+    </Tabs.Tab>
+
+</SDKTabs>
+
+<Callout type="info">
+    **Backend:** To send a message from the server to a client, use [client.send()](/room#send-message) or [room.broadcast()](/room/#broadcast-message).
+</Callout>
+
+### Request/Response
+
+Send a message and await the server's reply. The server answers by [returning a value from its matching message handler](/room#responding-to-a-message-requestresponse).
+
+```ts filename="client.ts"
+//
+// Promise form: room.request(type, payload)
+//
+const profile = await room.request("get-profile", { userId: 42 });
+
+//
+// Override the default timeout (10s) per request
+//
+const result = await room.request("slow-task", { id }, { timeout: 30_000 });
+
+//
+// Callback form: pass a 3rd argument to room.send()
+//
+room.send("get-profile", { userId: 42 }, (profile, error) => {
+    if (error) { return console.error(error); }
+    console.log(profile);
+});
+```
+
+The promise rejects (or the callback receives an `error`) when the handler throws or no handler is registered for that type. Rejection also happens when the connection closes first, or when no reply arrives within the timeout. The default timeout is `Room.defaultRequestTimeout` (10000 ms), overridable per request via the `timeout` option.
+
+The server may also **deliberately reject** a request via [`ctx.reject(reason)`](/room#responding-to-a-message-requestresponse): a business-logic "no", distinct from an error. The rejection arrives as an `Error` with `name: "rejected"`, and the server's raw `reason` on its `.reason` property:
+
+```ts filename="client.ts"
+try {
+    await room.request("join-team", { team: "red" });
+} catch (e: any) {
+    if (e.name === "rejected") {
+        console.log(e.reason); // => { code: "TEAM_FULL", team: "red" }
+    }
+}
+```
+
+Pass `mode: "unreliable"` in the options to send the request over the unreliable channel, when the transport has one. A genuine packet drop is then surfaced by the timeout.
+
+<Callout type="info">
+    Request/response is currently available in the **JavaScript/TypeScript** SDK.
+</Callout>
+
+---
+
+## Sending Input (Netcode)
+
+For prediction-ready rooms (rooms that call [`defineInput()`](/netcode/server-input) on the server), `room.input()` returns a typed input channel: stage fields on `input.data`, then `input.send()` once per fixed step.
+
+```ts filename="client.ts"
+const input = room.input();   // input schema arrives from the server's defineInput()
+
+input.data.moveX = 1;
+input.data.jump = true;
+input.send();
+```
+
+Inputs are buffered and acknowledged, and power [client-side prediction](/netcode/client-prediction) and [lag compensation](/netcode/lag-compensation). See **[`room.input(options)`](/netcode/client-prediction#roominputoptions)** for the full reference: reliability modes, redundancy, and the `InputHandle` surface.
+
+<Callout type="info">
+    The netcode APIs (`room.input()`, `room.clock`, `Predict`) are available in Colyseus 0.18+ **across the official SDKs**. See [Client Prediction](/netcode/client-prediction).
+</Callout>
+
+---
+
+## State Synchronization
+
+The room state is automatically synchronized from the server to all connected clients. The `room.state` property always contains the latest state.
+
+### State Sync Callbacks (Recommended)
+
+Use `Callbacks` to listen for specific property changes with fine-grained control.
+
+<SDKTabs>
+    <Tabs.Tab>
+    ```ts filename="client.ts"
+    import { Callbacks } from "@colyseus/sdk";
+
+    const callbacks = Callbacks.get(room);
+
+    callbacks.listen("currentTurn", (currentValue, previousValue) => {
+        console.log("Turn changed:", previousValue, "->", currentValue);
+    });
+
+    callbacks.onAdd("players", (player, sessionId) => {
+        console.log("Player joined:", sessionId);
+
+        callbacks.listen(player, "hp", (currentHp, previousHp) => {
+            console.log("Player", sessionId, "hp:", currentHp);
+        });
+    });
+
+    callbacks.onRemove("players", (player, sessionId) => {
+        console.log("Player left:", sessionId);
+    });
+    ```
+    </Tabs.Tab>
+
+    <Tabs.Tab>
+    ```cs filename="client.cs"
+    var callbacks = Colyseus.Schema.Callbacks.Get(room);
+
+    callbacks.Listen(state => state.currentTurn, (currentValue, previousValue) => {
+        Debug.Log($"Turn changed: {previousValue} -> {currentValue}");
+    });
+
+    callbacks.OnAdd(state => state.players, (sessionId, player) => {
+        Debug.Log($"Player joined: {sessionId}");
+
+        callbacks.Listen(player, p => p.hp, (currentHp, previousHp) => {
+            Debug.Log($"Player {sessionId} hp: {currentHp}");
+        });
+    });
+
+    callbacks.OnRemove(state => state.players, (sessionId, player) => {
+        Debug.Log($"Player left: {sessionId}");
+    });
+    ```
+    </Tabs.Tab>
+
+    <Tabs.Tab>
+    ```lua filename="client.lua"
+    local callbacks = ColyseusSDK.callbacks(room)
+
+    callbacks:listen("currentTurn", function(currentValue, previousValue)
+        print("Turn changed: " .. tostring(previousValue) .. " -> " .. tostring(currentValue))
+    end)
+
+    callbacks:on_add("players", function(player, sessionId)
+        print("Player joined: " .. sessionId)
+
+        callbacks:listen(player, "hp", function(currentHp, previousHp)
+            print("Player " .. sessionId .. " hp: " .. tostring(currentHp))
+        end)
+    end)
+
+    callbacks:on_remove("players", function(player, sessionId)
+        print("Player left: " .. sessionId)
+    end)
+    ```
+    </Tabs.Tab>
+
+    <Tabs.Tab>
+    ```haxe filename="client.hx"
+    import io.colyseus.serializer.schema.Callbacks;
+
+    var callbacks = Callbacks.get(room);
+
+    callbacks.listen("currentTurn", function(currentValue, previousValue) {
+        trace("Turn changed: " + previousValue + " -> " + currentValue);
+    });
+
+    callbacks.onAdd("players", function(player, sessionId) {
+        trace("Player joined: " + sessionId);
+
+        callbacks.listen(player, "hp", function(currentHp, previousHp) {
+            trace("Player " + sessionId + " hp: " + currentHp);
+        });
+    });
+
+    callbacks.onRemove("players", function(player, sessionId) {
+        trace("Player left: " + sessionId);
+    });
+    ```
+    </Tabs.Tab>
+
+    <Tabs.Tab>
+    ```gdscript filename="client.gd"
+    var callbacks = Colyseus.Callbacks.of(room)
+
+    callbacks.listen("currentTurn", _on_turn_change)
+    callbacks.on_add("players", _on_player_add)
+    callbacks.on_remove("players", _on_player_remove)
+
+    func _on_turn_change(current_value, previous_value):
+        print("Turn changed: ", previous_value, " -> ", current_value)
+
+    func _on_player_add(player: Dictionary, key: String):
+        callbacks.listen(player, "hp", func(current_hp, previous_hp):
+            print("Player ", key, " hp: ", current_hp))
+
+    func _on_player_remove(player: Dictionary, key: String):
+        print("Player left: ", key)
+    ```
+    </Tabs.Tab>
+
+    <Tabs.Tab>
+    ```dart filename="client.dart"
+    final callbacks = Callbacks.get(room);
+    final state = room.state!;   // joined with stateType: MyRoomState.new
+
+    callbacks.listen(state, 'currentTurn', (String value, String? previous) {
+      print('Turn changed: $previous -> $value');
+    });
+
+    callbacks.onAdd(state.players, (sessionId, player) {
+      print('Player joined: $sessionId');
+
+      callbacks.listen(player, 'hp', (double hp, double? previous) {
+        print('Player $sessionId hp: $hp');
+      });
+    });
+
+    callbacks.onRemove(state.players, (sessionId, player) {
+      print('Player left: $sessionId');
+    });
+    ```
+    </Tabs.Tab>
+
+    <Tabs.Tab>
+    ```js filename="client.gml"
+    // the callbacks manager needs the joined room's state
+    colyseus_on_join(net_room, function(_room) {
+        callbacks = colyseus_callbacks_create(_room);
+
+        colyseus_listen(callbacks, "currentTurn", function(_value, _previous) {
+            show_debug_message("Turn changed: " + string(_previous) + " -> " + string(_value));
+        });
+
+        colyseus_on_add(callbacks, "players", function(_player, _session_id) {
+            show_debug_message("Player joined: " + _session_id);
+
+            // nested callbacks can't see outer locals: bind them with method()
+            colyseus_listen(callbacks, _player, "hp", method({ session_id: _session_id }, function(_hp, _previous) {
+                show_debug_message("Player " + session_id + " hp: " + string(_hp));
+            }));
+        });
+
+        colyseus_on_remove(callbacks, "players", function(_player, _session_id) {
+            show_debug_message("Player left: " + _session_id);
+        });
+    });
+    ```
+    </Tabs.Tab>
+</SDKTabs>
+
+<Callout type="info">
+    See the full [State Sync Callbacks](/state/callbacks) documentation for all available methods including `listen`, `onAdd`, `onRemove`, and more.
+</Callout>
+
+### On State Change
+
+The `onStateChange` event fires whenever the server synchronizes state updates. Use this when you need to know _something_ changed, without tracking individual properties.
+
+```ts
+room.onStateChange((state) => {
+    console.log("the room state has been updated:", state);
+});
+```
+
+<Callout type="info">
+    Read more about [<SyncIcon/> State Synchronization](/state)
+</Callout>
+
+---
+
+## Connection Lifecycle
+
+Leaving a room, automatic and manual reconnection, error handling, and
+removing listeners. See
+**[Connection Lifecycle & Reconnection](/sdk/connection)** for the full reference.
+
+---
+
+## Latency & Server Selection
+
+Measure network latency and choose optimal servers for your players.
+
+### Measuring Latency
+
+#### Before Joining
+
+Create a temporary connection to measure latency before joining a room.
+
+
+**Parameters**
+
+- `options.pingCount`: Number of pings to send (default: `1`). Returns the average latency when greater than 1.
+
+<SDKTabs>
+    <Tabs.Tab>
+    ```ts filename="client.ts"
+    const latency = await client.getLatency();
+    console.log("Latency:", latency, "ms");
+
+    // With multiple pings for a more accurate average
+    const avgLatency = await client.getLatency({ pingCount: 5 });
+    console.log("Average Latency:", avgLatency, "ms");
+    ```
+    </Tabs.Tab>
+
+
+    <Tabs.Tab>
+    ```cs filename="Client.cs"
+    float latency = await client.GetLatency();
+    Debug.Log("Latency: " + latency + " ms");
+
+    // With multiple pings for a more accurate average
+    float avgLatency = await client.GetLatency(new LatencyOptions { PingCount = 5 });
+    Debug.Log("Average Latency: " + avgLatency + " ms");
+    ```
+    </Tabs.Tab>
+
+    <Tabs.Tab>
+    ```lua filename="client.lua"
+    client:get_latency(function(err, latency)
+      print("Latency: " .. latency .. " ms")
+    end)
+
+    -- With multiple pings for a more accurate average
+    client:get_latency({ ping_count = 5 }, function(err, avg_latency)
+      print("Average Latency: " .. avg_latency .. " ms")
+    end)
+    ```
+    </Tabs.Tab>
+
+    <Tabs.Tab>
+    ```haxe filename="client.hx"
+    client.getLatency(function(err, latency) {
+      trace("Latency: " + latency + " ms");
+    });
+
+    // With multiple pings for a more accurate average
+    client.getLatency({ pingCount: 5 }, function(err, avgLatency) {
+      trace("Average Latency: " + avgLatency + " ms");
+    });
+    ```
+    </Tabs.Tab>
+
+    <Tabs.Tab>
+    ```gdscript filename="client.gd"
+    # Latency measurement API may vary in the Godot SDK
+    # Check the SDK documentation for available methods
+    ```
+    </Tabs.Tab>
+
+    <Tabs.Tab>
+    ```dart filename="client.dart"
+    // Not available in the Flutter SDK.
+    // Measure round-trip time on a live connection with room.ping() instead.
+    ```
+    </Tabs.Tab>
+
+    <Tabs.Tab>
+    ```js filename="client.gml"
+    colyseus_get_latency(client, "ws://localhost:2567", function(_err, _latency) {
+        if (_err != undefined) return;
+        show_debug_message("Latency: " + string(_latency) + " ms");
+    });
+
+    // No pingCount option: each call sends one ping.
+    ```
+    </Tabs.Tab>
+</SDKTabs>
+
+#### During a Room Connection
+
+Measure round-trip time on an existing connection.
+
+
+<SDKTabs>
+    <Tabs.Tab>
+    ```ts filename="client.ts"
+    room.ping((latency) => {
+      console.log("Latency:", latency, "ms");
+    });
+    ```
+    </Tabs.Tab>
+
+
+    <Tabs.Tab>
+    ```cs filename="Client.cs"
+    room.Ping((latency) => {
+      Debug.Log("Latency: " + latency + " ms");
+    });
+    ```
+    </Tabs.Tab>
+
+    <Tabs.Tab>
+    ```lua filename="client.lua"
+    room:ping(function(latency)
+      print("Latency: " .. latency .. " ms")
+    end)
+    ```
+    </Tabs.Tab>
+
+    <Tabs.Tab>
+    ```haxe filename="client.hx"
+    room.ping(function(latency) {
+      trace("Latency: " + latency + " ms");
+    });
+    ```
+    </Tabs.Tab>
+
+    <Tabs.Tab>
+    ```gdscript filename="client.gd"
+    # Ping API may vary in the Godot SDK
+    # Check the SDK documentation for available methods
+    ```
+    </Tabs.Tab>
+
+    <Tabs.Tab>
+    ```dart filename="client.dart"
+    final latency = await room.ping();
+    print('Latency: $latency ms');
+    ```
+    </Tabs.Tab>
+
+    <Tabs.Tab>
+    ```js filename="client.gml"
+    // Not available in the GameMaker SDK.
+    // Measure latency with colyseus_get_latency() instead.
+    ```
+    </Tabs.Tab>
+</SDKTabs>
+
+<Callout type="info">
+    If the connection is not open, calling `ping()` has no effect.
+</Callout>
+
+### Multi-Region Server Selection
+
+Automatically connect to the server with the lowest latency from a list of endpoints.
+
+
+**Parameters**
+
+- `endpoints`: Array of server endpoints (URLs or endpoint settings objects).
+- `options`: Optional client options to pass to each client instance.
+- `latencyOptions.pingCount`: Number of pings to send per endpoint (default: `1`).
+
+<SDKTabs>
+    <Tabs.Tab>
+    ```ts filename="client.ts"
+    import { Client } from "@colyseus/sdk";
+
+    // Select the best server from multiple regions
+    const client = await Client.selectByLatency([
+      "https://us-east.gameserver.com",
+      "https://eu-west.gameserver.com",
+      "https://asia.gameserver.com",
+    ]);
+
+    // Now use the client with the lowest latency
+    const room = await client.joinOrCreate("game");
+    ```
+    </Tabs.Tab>
+
+
+    <Tabs.Tab>
+    ```cs filename="Client.cs"
+    using Colyseus;
+
+    // Select the best server from multiple regions
+    Colyseus.Client client = await Colyseus.Client.SelectByLatency(new string[] {
+        "https://us-east.gameserver.com",
+        "https://eu-west.gameserver.com",
+        "https://asia.gameserver.com"
+    });
+
+    // Now use the client with the lowest latency
+    Room<YourStateClass> room = await client.joinOrCreate<YourStateClass>("game");
+    ```
+    </Tabs.Tab>
+
+    <Tabs.Tab>
+    ```lua filename="client.lua"
+    local Colyseus = require("colyseus.sdk")
+
+    -- Select the best server from multiple regions
+    Colyseus.Client.select_by_latency({
+      "https://us-east.gameserver.com",
+      "https://eu-west.gameserver.com",
+      "https://asia.gameserver.com"
+    }, function(err, client)
+      -- Now use the client with the lowest latency
+      client:join_or_create("game", {}, function(err, room)
+        print("joined successfully")
+      end)
+    end)
+    ```
+    </Tabs.Tab>
+
+    <Tabs.Tab>
+    ```haxe filename="client.hx"
+    import io.colyseus.Client;
+
+    // Select the best server from multiple regions
+    Client.selectByLatency([
+      "https://us-east.gameserver.com",
+      "https://eu-west.gameserver.com",
+      "https://asia.gameserver.com"
+    ], function(err, client) {
+      // Now use the client with the lowest latency
+      client.joinOrCreate("game", [], YourStateClass, function(err, room) {
+        trace("joined successfully");
+      });
+    });
+    ```
+    </Tabs.Tab>
+
+    <Tabs.Tab>
+    ```gdscript filename="client.gd"
+    # Multi-region server selection may vary in the Godot SDK
+    # You can manually test latency to multiple endpoints:
+    var endpoints = [
+        "wss://us-east.gameserver.com",
+        "wss://eu-west.gameserver.com",
+        "wss://asia.gameserver.com"
+    ]
+
+    # Select endpoint with lowest latency and create client
+    var client = Colyseus.Client.new(endpoints[0])  # Set your preferred endpoint
+    ```
+    </Tabs.Tab>
+
+    <Tabs.Tab>
+    ```dart filename="client.dart"
+    // Multi-region selection is not available in the Flutter SDK.
+    // Pick an endpoint yourself and create the client for it:
+    final client = ColyseusClient('wss://us-east.gameserver.com');
+    ```
+    </Tabs.Tab>
+
+    <Tabs.Tab>
+    ```js filename="client.gml"
+    // Select the best server from multiple regions
+    colyseus_select_by_latency(client, [
+        "wss://us-east.gameserver.com",
+        "wss://eu-west.gameserver.com",
+        "wss://asia.gameserver.com"
+    ], function(_err, _best) {
+        if (_err != undefined) return;
+
+        // Now use a client for the lowest-latency endpoint
+        colyseus_client_free(client);
+        client = colyseus_client_create(_best.endpoint);
+
+        net_room = colyseus_client_join_or_create(client, "game", {});
+        colyseus_on_join(net_room, function(_room) {
+            show_debug_message("joined successfully");
+        });
+    });
+    ```
+    </Tabs.Tab>
+</SDKTabs>
+
+<Callout type="info">
+    The method logs the latency for each endpoint to the console for debugging purposes. If all endpoints fail to respond, an error is thrown.
+</Callout>
+
+---
+
+## HTTP Requests
+
+The `client.http` utility performs HTTP requests to your server endpoint. The `client.auth.token` is sent automatically as an `Authorization` header.
+
+```ts
+// GET
+const response = await client.http.get("/profile");
+
+// POST
+const response = await client.http.post("/profile", { body: { name: "Jake" } });
+
+// PUT
+const response = await client.http.put("/profile", { body: { name: "Jake" } });
+
+// DELETE
+const response = await client.http.delete("/profile");
+```
+
+<Callout type="info">
+    See [<ServerIcon/> Server → HTTP Routes](/server/http-routes) for setting up HTTP endpoints on your server, and [<PasskeyFillIcon/> Authentication → HTTP Middleware](/auth/http) for securing them.
+</Callout>
+
+---
+
+## Room Reference
+
+Quick reference for room properties.
+
+| Property | Type | Description |
+|----------|------|-------------|
+| `state` | `any` | The synchronized room state from the server |
+| `sessionId` | `string` | Unique identifier for the current client connection |
+| `roomId` | `string` | Unique room ID (shareable for direct joins) |
+| `name` | `string` | Name of the room type (e.g., `"battle"`) |
+| `reconnectionToken` | `string` | Token for manual reconnection |
+| `reconnection` | `ReconnectionOptions` | Automatic reconnection configuration |
+| `clock` | `RoomClock` | Server time & latency estimates (`serverNow()`, `rtt()`). See [`room.clock`](/netcode/client-prediction#roomclock) |
+
+---
+
+## Next Steps
+
+- [State Sync Callbacks](/state/callbacks) - Listen for state changes on the client
+- [Netcode](/netcode) - Predict local input and reconcile to server state
+- [Room API](/room) - Server-side room implementation
+- [Authentication](/auth) - Secure your room connections
+- [Tutorials](/learn/tutorial) - Step-by-step game implementations

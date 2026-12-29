@@ -1,0 +1,35 @@
+---
+type: guide
+from: "MicrosoftDocs/minecraft-creator"
+source: "https://github.com/MicrosoftDocs/minecraft-creator/blob/HEAD/creator/Reference/Content/FeaturesReference/Examples/Features/minecraft_beards_and_shavers.md"
+licence: "CC BY 4.0"
+trust: project docs
+made: build.py
+---
+
+# Feature Documentation - minecraft:beards_and_shavers
+
+> [!IMPORTANT]
+> This type is internal to vanilla Minecraft usage, and is not functional or supported within custom Minecraft content.
+
+Carves or fills terrain within a defined bounding box during world generation. 'Beard' operations add blocks below structures to connect them to ground, while 'shaver' operations remove blocks above to create clearance. Used for natural integration of structures like villages into varied terrain.
+
+
+## Beards And Shavers Properties
+
+|Name       |Default Value |Type |Description |
+|:----------|:-------------|:----|:-----------|
+| bounding_box_max | *not set* | Array of strings | Dimensions of the Bounding Box | 
+| bounding_box_min | *not set* | Array of strings | Dimensions of the Bounding Box | 
+| description | *not set* | [Description](#description) item |  | 
+| format_version | *not set* | String |  | 
+
+### Description
+
+#### Description Properties
+
+**JSON path:** `description`
+
+|Name       |Default Value |Type |Description |
+|:----------|:-------------|:----|:-----------|
+| identifier | *not set* | String | The name of this feature in the form 'namespace_name:feature_name'. 'feature_name' must match the filename. | 

@@ -1,0 +1,242 @@
+---
+type: guide
+from: "colyseus/docs"
+source: "https://github.com/colyseus/docs/blob/HEAD/pages/getting-started/defold.mdx"
+licence: "MIT"
+trust: project docs
+made: build.py
+---
+import { defold } from "../../components/icons/platforms"
+import { Callout } from 'nextra/components'
+import { DevicesIcon } from '@primer/octicons-react'
+import { ServerRequired } from "../../components/server-required"
+
+# Defold Engine
+
+The Colyseus SDK for Defold supports all major platforms, including:
+
+- HTML5,
+- iOS,
+- Android
+- Native (Mac, and Windows.)
+
+## Install package
+
+From your `game.project` file, add the following Dependencies to your project:
+
+```txt
+https://github.com/colyseus/colyseus-defold/archive/0.18.zip
+```
+
+```txt
+https://github.com/defold/extension-websocket/archive/4.2.1.zip
+```
+
+Now, select **Project** ▸ **Fetch Libraries** to update library dependencies. Two folders with the library names should appear in your Defold project, indicating the libraries have been imported correctly.
+
+<Callout type="info">
+    Read more about [Setting up library dependencies](https://defold.com/manuals/libraries/#setting-up-library-dependencies) on Defold documentation.
+</Callout>
+
+## SDK Example Project
+
+The [colyseus-defold](https://github.com/colyseus/colyseus-defold) repository contains a raw example project that demonstrates the SDK features. To run the example:
+
+1. Clone the repository: `git clone https://github.com/colyseus/colyseus-defold.git`
+2. Open the project in Defold Editor
+
+### Running the test server locally
+
+To run the test server locally, you will need to run the following commands in your terminal:
+
+```sh filename="Terminal"
+git clone https://github.com/colyseus/sdks-test-server
+cd sdks-test-server
+npm install
+npm start
+```
+
+<Callout type="info">
+    You can see the source code for the test server [here](https://github.com/colyseus/sdks-test-server).
+</Callout>
+
+You should be able to see the server running at `http://localhost:2567`, and the example project will be able to connect to it.
+
+## Quick Example
+
+<ServerRequired />
+
+This example shows how to connect to a room, listen for state changes, send messages, and leave the room.
+
+```lua filename="network.script"
+local ColyseusSDK = require("colyseus.sdk")
+
+local client
+local room
+local callbacks
+
+function init(self)
+    client = ColyseusSDK.Client("ws://localhost:2567")
+
+    client:join_or_create("my_room", {}, function(err, _room)
+        if err then
+            print("JOIN ERROR: " .. err)
+            return
+        end
+
+        room = _room
+        print("Joined room: " .. room.room_id)
+
+        -- Get state callbacks handler
+        callbacks = ColyseusSDK.callbacks(room)
+
+        -- Listen for players being added
+        callbacks:on_add("players", function(player, sessionId)
+            print("Player joined: " .. sessionId)
+
+            callbacks:listen(player, "x", function(currentX, previousX)
+                print("Player " .. sessionId .. " x: " .. tostring(currentX))
+            end)
+        end)
+
+        -- Listen for players being removed
+        callbacks:on_remove("players", function(player, sessionId)
+            print("Player left: " .. sessionId)
+        end)
+
+        -- Send a message to the server
+        room:send("move", { x = 10, y = 20 })
+
+        -- Listen for messages from the server
+        room:on_message("chat", function(message)
+            print("Chat: " .. message)
+        end)
+
+        room:on_leave(function(code)
+            print("Left room: " .. code)
+        end)
+    end)
+end
+```
+
+## Client-side prediction
+
+Colyseus 0.18 ships the full netcode stack for Defold. You get input on a fixed
+timestep, rollback-and-replay reconciliation of your own entity, and
+interpolation of the entities you don't control. [Client Prediction &
+Reconciliation](/netcode/client-prediction) covers it in depth. Every example
+there has a **Lua** tab. The Defold-shaped loop:
+
+```lua filename="network.script"
+local Predict = require("colyseus.predict.predict")
+
+local predict = Predict.get(room)
+local input = room:input()
+
+-- Entities you DON'T control: interpolated, rendered 100ms in the past.
+predict:attach_all("players", { mode = "lerp", fields = { "x", "y" } })
+
+-- Your own entity: predicted immediately, rolled back and replayed on each ack.
+local me = predict:sim({
+    input = input,
+    world = { paddle = room.state.players[room.session_id], puck = room.state.puck },
+    step = function(ctx, world, cmd)   -- the SAME function the server runs
+        apply_input(world, cmd, ctx.dt)
+    end,
+    smooth_ms = 65,
+})
+
+function update(self, dt)
+    -- tick() FIRST: it advances the render clock every value() read below uses,
+    -- and returns how many fixed input steps are due this frame.
+    local steps = predict:tick()
+    for _ = 1, steps do
+        input.data.dx, input.data.dy = move_axis()
+        input:send()
+    end
+    draw(predict:value(room.state.puck, "x"), predict:value(room.state.puck, "y"))
+end
+```
+
+`Predict.get(room, options)` takes the same options as an attach and uses them
+as defaults, so `Predict.get(room, { mode = "lerp", delay = 100 })` lets every
+attach name only its fields.
+
+<Callout type="info">
+    **Translating the JavaScript examples.** The Lua surface is the same API in
+    Defold spelling. Methods and option keys are `snake_case` (`attach_all`,
+    `smooth_ms`, `render_delay`, `on_predict`, `unique_by`). Method calls use
+    `:`, so a callback context reads `ctx:predict(channel, payload)`.
+</Callout>
+
+## SDK API
+
+Navigate to the [<DevicesIcon/> Client SDK](/sdk) for API Reference, and select the **Lua (Defold)** tab.
+
+## FAQ
+
+### Defold Editor is not opening the project!
+
+If you placed your server directory inside the Defold project directory, the Defold Editor might fail to load the project. You can fix this by adding the server directory to the `.defignore` file.
+
+```txt filename=".defignore"
+/server
+```
+
+### "I can't connect to the local server!"
+
+When running on localhost, make sure no other service is running on port 80.
+Otherwise the client won't connect to the specified port number.
+
+Alternatively, you can bind the Colyseus server to port 80.
+
+**WSL2 Users**
+
+When running the colyseus server inside WSL2, you won't be able to use `localhost` as the hostname.
+You'll need to get the WSL2 machine's IP by using `wsl hostname -I` and use that IP.
+
+### "How do I point a build at a different server?"
+
+`os.getenv()` returns `nil` on HTML5, so the endpoint cannot come from the
+environment there. Put it in `game.project` and read it with
+`sys.get_config_string`, which works on every platform:
+
+```txt filename="game.project"
+[colyseus]
+endpoint = ws://localhost:2567
+```
+
+```lua
+local endpoint = sys.get_config_string("colyseus.endpoint", "ws://localhost:2567")
+client = ColyseusSDK.Client(endpoint)
+```
+
+Bundling overrides it without touching the file:
+
+```sh filename="Terminal"
+java -jar bob.jar --config=colyseus.endpoint=wss://your-server.example.com \
+    resolve build bundle
+```
+
+### "`reconnect()` is not working on iOS!"
+
+If you lock your phone, all WebSocket connections will be closed. You can call `reconnect()` to reestablish the session, which needs a workaround for iOS:
+
+```lua
+function window_callback(self, event, data)
+    if event == window.WINDOW_EVENT_FOCUS_GAINED then
+        -- iOS workaround to re-active WebSocket connection after phone is unlocked
+        room:send("whatever")
+    end
+end
+
+window.set_listener(window_callback)
+```
+
+## Next Steps
+
+- [Client SDK API Reference](/sdk) - Full API documentation (select the **Lua (Defold)** tab)
+- [Client Prediction & Reconciliation](/netcode/client-prediction) - Input, rollback and interpolation
+- [Server Input & Timestep](/netcode/server-input) - The server half of the netcode stack
+- [State Synchronization](/state) - Understanding Schema definitions
+- [Room API](/room) - Server-side room implementation

@@ -1,0 +1,44 @@
+---
+type: guide
+from: "MicrosoftDocs/minecraft-creator"
+source: "https://github.com/MicrosoftDocs/minecraft-creator/blob/HEAD/creator/ScriptAPI/minecraft/server/BlockComponent.md"
+licence: "CC BY 4.0"
+trust: project docs
+made: build.py
+---
+# BlockComponent Class
+
+## Extends
+- [*Component*](Component.md)
+
+## Classes that extend BlockComponent
+- [*BlockCustomComponentInstance*](BlockCustomComponentInstance.md)
+- [*BlockFluidContainerComponent*](BlockFluidContainerComponent.md)
+- [*BlockInventoryComponent*](BlockInventoryComponent.md)
+- [*BlockMapColorComponent*](BlockMapColorComponent.md)
+- [*BlockMovableComponent*](BlockMovableComponent.md)
+- [*BlockPistonComponent*](BlockPistonComponent.md)
+- [*BlockRecordPlayerComponent*](BlockRecordPlayerComponent.md)
+- [*BlockSignComponent*](BlockSignComponent.md)
+- [*BlockDynamicPropertiesComponent*](BlockDynamicPropertiesComponent.md)
+- [*BlockInstrumentComponent*](BlockInstrumentComponent.md)
+- [*BlockPrecipitationInteractionsComponent*](BlockPrecipitationInteractionsComponent.md)
+- [*BlockRedstoneProducerComponent*](BlockRedstoneProducerComponent.md)
+- [*BlockRecipeCraftingComponent*](BlockRecipeCraftingComponent.md)
+- [*BlockRecipeProcessingComponent*](BlockRecipeProcessingComponent.md)
+- [*BlockVibrationPropertiesComponent*](BlockVibrationPropertiesComponent.md)
+- [*BlockClimbablePropertiesComponent*](BlockClimbablePropertiesComponent.md)
+- [*BlockEntityStorageComponent*](BlockEntityStorageComponent.md)
+- [*BlockFlammableComponent*](BlockFlammableComponent.md)
+- [*BlockItemFrameComponent*](BlockItemFrameComponent.md)
+
+Base type for components associated with blocks.
+
+## Properties
+
+### **block**
+`read-only block: Block;`
+
+Block instance that this component pertains to.
+
+Type: [*Block*](Block.md)

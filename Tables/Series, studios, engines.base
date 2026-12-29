@@ -1,0 +1,82 @@
+filters:
+  and:
+    - '["series","studio","engine","genre","character","idea"].contains(note.type)'
+views:
+  - type: table
+    name: Series
+    limit: 300
+    filters:
+      and:
+        - 'note.type == "series"'
+    order:
+      - file.name
+      - note.words
+      - note.sources
+    sort:
+      - property: note.words
+        direction: DESC
+  - type: table
+    name: Ideas
+    limit: 300
+    filters:
+      and:
+        - 'note.type == "idea"'
+    order:
+      - file.name
+      - note.words
+      - note.sources
+    sort:
+      - property: note.words
+        direction: DESC
+  - type: table
+    name: Genres
+    limit: 300
+    filters:
+      and:
+        - 'note.type == "genre"'
+    order:
+      - file.name
+      - note.words
+      - note.sources
+    sort:
+      - property: note.words
+        direction: DESC
+  - type: table
+    name: Engines
+    limit: 300
+    filters:
+      and:
+        - 'note.type == "engine"'
+    order:
+      - file.name
+      - note.words
+      - note.sources
+    sort:
+      - property: note.words
+        direction: DESC
+  - type: table
+    name: Studios
+    limit: 300
+    filters:
+      and:
+        - 'note.type == "studio"'
+    order:
+      - file.name
+      - note.words
+      - note.sources
+    sort:
+      - property: note.words
+        direction: DESC
+  - type: table
+    name: Characters
+    limit: 300
+    filters:
+      and:
+        - 'note.type == "character"'
+    order:
+      - file.name
+      - note.words
+      - note.sources
+    sort:
+      - property: note.words
+        direction: DESC

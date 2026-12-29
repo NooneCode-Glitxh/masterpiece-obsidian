@@ -1,0 +1,34 @@
+---
+type: guide
+from: "colyseus/docs"
+source: "https://github.com/colyseus/docs/blob/HEAD/pages/learn/examples/threejs.mdx"
+licence: "MIT"
+trust: project docs
+made: build.py
+---
+import { Callout, Table, Td, Th, Tr } from 'nextra/components';
+
+# Three.js Examples
+
+<Callout type="warning">
+    Submit your own examples! Click "Edit this page" on the sidebar and create a pull-request..
+</Callout>
+
+<Table>
+  <thead>
+    <Tr>
+      <Th>Preview</Th>
+      <Th>Name + Description</Th>
+    </Tr>
+  </thead>
+  <tbody>
+    <Tr>
+      <Td>![Mazmorra](https://repository-images.githubusercontent.com/163449522/e8b6a300-cb5a-11ea-860f-56e5e9974f11)</Td>
+      <Td>
+        **Mazmorra** - A multiplayer dungeon crawler game
+
+        [GitHub →](https://github.com/endel/mazmorra)
+      </Td>
+    </Tr>
+  </tbody>
+</Table>

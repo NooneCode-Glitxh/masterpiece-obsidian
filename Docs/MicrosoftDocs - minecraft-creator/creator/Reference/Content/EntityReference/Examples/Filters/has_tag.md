@@ -1,0 +1,65 @@
+---
+type: guide
+from: "MicrosoftDocs/minecraft-creator"
+source: "https://github.com/MicrosoftDocs/minecraft-creator/blob/HEAD/creator/Reference/Content/EntityReference/Examples/Filters/has_tag.md"
+licence: "CC BY 4.0"
+trust: project docs
+made: build.py
+---
+
+# Entity Filters Documentation - minecraft:has_tag
+
+Returns true if the subject entity has the tag provided.
+
+> [!Note]
+> Does not require any parameters to work properly. It can be used as a standalone filter.
+
+
+## Has Tag Properties
+
+|Name       |Default Value |Type |Description |
+|:----------|:-------------|:----|:-----------|
+| operator | equals | [Operator](#operator-choices) choices | (Optional) The comparison to apply with 'value'. | 
+| subject | self | [Subject](#subject-choices) choices | (Optional) The subject of this filter test. | 
+| value | *not set* | String | (Optional) A string value. | 
+
+### Operator choices
+
+|Value       |Title |Description |
+|:-----------|:-----|:-----------|
+| != | != | Test for inequality.|
+| < | < | Test for less-than the value.|
+| <= | <= | Test for less-than or equal to the value.|
+| <> | <> | Test for inequality.|
+| = | = | Test for equality.|
+| == | == | Test for equality.|
+| > | > | Test for greater-than the value.|
+| >= | >= | Test for greater-than or equal to the value.|
+| equals | Equals | Test for equality.|
+| not | Not | Test for inequality.|
+
+### Subject choices
+
+|Value       |Title |Description |
+|:-----------|:-----|:-----------|
+| block | Block | The block involved with the interaction.|
+| damager | Damager | The damaging actor involved with the interaction.|
+| other | Other | The other member of an interaction, not the caller.|
+| parent | Parent | The caller's current parent.|
+| player | Player | The player involved with the interaction.|
+| self | Self | The entity or object calling the test|
+| target | Target | The caller's current target.|
+
+## Samples
+
+At Full..: 
+
+```json
+{ "test": "has_tag", "subject": "self", "operator": "equals", "value": "" }
+```
+
+At Short (using Defaults)..: 
+
+```json
+{ "test": "has_tag" }
+```

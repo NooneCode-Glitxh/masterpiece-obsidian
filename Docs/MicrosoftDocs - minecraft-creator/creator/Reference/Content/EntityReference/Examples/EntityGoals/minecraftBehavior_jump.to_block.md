@@ -1,0 +1,112 @@
+---
+type: guide
+from: "MicrosoftDocs/minecraft-creator"
+source: "https://github.com/MicrosoftDocs/minecraft-creator/blob/HEAD/creator/Reference/Content/EntityReference/Examples/EntityGoals/minecraftBehavior_jump.to_block.md"
+licence: "CC BY 4.0"
+trust: project docs
+made: build.py
+---
+
+# Entity Documentation - minecraft:behavior.jump_to_block
+
+Allows an entity to jump to another random block.
+
+> [!Note]
+> In format version 1.26.20, `cooldown_range` must be specified as a Float Range object (an object with `range_min` / `range_max`). Legacy scalar or array forms no longer parse.
+
+
+## Entity Jump To Block Behavior Properties
+
+|Name       |Default Value |Type |Description |Example Values |
+|:----------|:-------------|:----|:-----------|:------------- |
+| control_flags | [] | [Control Flags](#control-flags-choices) choices |  |  | 
+| cooldown_range | {"max":20,"min":10} | [Cooldown Range](#legacy-floatrange) item | Minimum and maximum cooldown time-range (positive, in seconds) between each attempted jump. | Frog: `{"min":5,"max":7}`, Goat: `{"min":30,"max":60}` | 
+| forbidden_blocks | [] | String | Blocks that the mob can't jump to. | Frog: `[{"name":"minecraft:water"}]` | 
+| forbidden_blocks (as Keyed set of strings) | *not set* | Keyed set of strings |  |  | 
+| max_velocity | 1.5 | Decimal number | The maximum velocity with which the mob can jump. | Frog: `1` | 
+| minimum_distance | 2 | Integer number | The minimum distance (in blocks) from the mob to a block, in order to consider jumping to it. | Frog: `1` | 
+| minimum_path_length | 5 | Integer number | The minimum length (in blocks) of the mobs path to a block, in order to consider jumping to it. | Frog: `2`, Goat: `8` | 
+| preferred_blocks | [] | String | Blocks that the mob prefers jumping to. | Frog: `[{"name":"minecraft:waterlily"},{"name":"minecraft:big_dripleaf"}]` | 
+| preferred_blocks (as Keyed set of strings) | *not set* | Keyed set of strings |  |  | 
+| preferred_blocks_chance | 1 | Decimal number | Chance (between 0.0 and 1.0) that the mob will jump to a preferred block, if in range. Only matters if preferred blocks are defined. Value must be <= 1. | Frog: `0.5` | 
+| priority | 0 | Integer number | As priority approaches 0, the priority is increased. The higher the priority, the sooner this behavior will be executed as a goal. | Frog: `10`, Goat: `8` | 
+| scale_factor | 0.699999988079071 | Decimal number | The scalefactor of the bounding box of the mob while it is jumping. | Frog: `0.6` | 
+| search_height | 10 | Integer number | The height (in blocks, in range [1, 15]) of the search box, centered around the mob. Value must be >= 1. Value must be <= 15. | Frog: `4`, Goat: `10` | 
+| search_width | 8 | Integer number | The width (in blocks, in range [1, 15]) of the search box, centered around the mob. Value must be >= 1. Value must be <= 15. | Frog: `8`, Goat: `10` | 
+
+### cooldown_range
+
+Minimum and maximum cooldown time-range (positive, in seconds) between each attempted jump.  Check that the limits imposed on the range (minimum, maximum and maximum distance between values) are respected.
+
+
+### Control Flags choices
+
+|Value       |Title |Description |
+|:-----------|:-----|:-----------|
+| jump | Jump | |
+| look | Look | |
+| move | Move | |
+
+### Legacy FloatRange
+
+#### Legacy FloatRange Properties
+
+**JSON path:** `cooldown_range`
+
+|Name       |Default Value |Type |Description |
+|:----------|:-------------|:----|:-----------|
+| max | 0 | Decimal number |  | 
+| min | 0 | Decimal number |  | 
+
+## Samples
+
+#### [Frog](https://github.com/Mojang/bedrock-samples/tree/preview/behavior_pack/entities/frog.json)
+
+
+```json
+"minecraft:behavior.jump_to_block": {
+  "cooldown_range": {
+    "min": 5,
+    "max": 7
+  },
+  "priority": 10,
+  "max_velocity": 1,
+  "forbidden_blocks": [
+    {
+      "name": "minecraft:water"
+    }
+  ],
+  "minimum_distance": 1,
+  "minimum_path_length": 2,
+  "preferred_blocks": [
+    {
+      "name": "minecraft:waterlily"
+    },
+    {
+      "name": "minecraft:big_dripleaf"
+    }
+  ],
+  "preferred_blocks_chance": 0.5,
+  "scale_factor": 0.6,
+  "search_height": 4,
+  "search_width": 8
+}
+```
+
+#### [Goat](https://github.com/Mojang/bedrock-samples/tree/preview/behavior_pack/entities/goat.json)
+
+
+```json
+"minecraft:behavior.jump_to_block": {
+  "priority": 8,
+  "search_width": 10,
+  "search_height": 10,
+  "minimum_path_length": 8,
+  "minimum_distance": 1,
+  "scale_factor": 0.6,
+  "cooldown_range": {
+    "min": 30,
+    "max": 60
+  }
+}
+```

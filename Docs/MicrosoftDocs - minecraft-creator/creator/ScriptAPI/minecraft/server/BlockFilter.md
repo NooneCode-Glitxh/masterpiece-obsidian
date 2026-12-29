@@ -1,0 +1,79 @@
+---
+type: guide
+from: "MicrosoftDocs/minecraft-creator"
+source: "https://github.com/MicrosoftDocs/minecraft-creator/blob/HEAD/creator/ScriptAPI/minecraft/server/BlockFilter.md"
+licence: "CC BY 4.0"
+trust: project docs
+made: build.py
+---
+# BlockFilter Interface
+
+Options to include or exclude blocks based on type, tag, permutation, or namespaces. If no include options are added it will select all blocks that are not rejected by the exclude options. If at least one include option is added the block must match one of the include options to not be rejected.
+
+## Properties
+
+::: moniker range="=minecraft-bedrock-experimental"
+### **excludeNamespaces**
+`excludeNamespaces?: string[];`
+
+Array of namespaces that the filter should reject if the block belongs to at least one.
+
+Type: *string*[]
+
+> [!CAUTION]
+> This property is still in pre-release.  Its signature may change or it may be removed in future releases.
+::: moniker-end
+
+### **excludePermutations**
+`excludePermutations?: BlockPermutation[];`
+
+Array of block permutations that the filter should reject if any matches.
+
+Type: [*BlockPermutation*](BlockPermutation.md)[]
+
+### **excludeTags**
+`excludeTags?: string[];`
+
+Array of block tags that the filter should reject if any matches.
+
+Type: *string*[]
+
+### **excludeTypes**
+`excludeTypes?: string[];`
+
+Array of block types that the filter should reject if any matches.
+
+Type: *string*[]
+
+::: moniker range="=minecraft-bedrock-experimental"
+### **includeNamespaces**
+`includeNamespaces?: string[];`
+
+Array of namespaces that the filter should select if the block belongs to at least one.
+
+Type: *string*[]
+
+> [!CAUTION]
+> This property is still in pre-release.  Its signature may change or it may be removed in future releases.
+::: moniker-end
+
+### **includePermutations**
+`includePermutations?: BlockPermutation[];`
+
+Array of block permutations that the filter should select if at least one matches.
+
+Type: [*BlockPermutation*](BlockPermutation.md)[]
+
+### **includeTags**
+`includeTags?: string[];`
+
+Array of block tags that the filter should select if at least one matches.
+
+Type: *string*[]
+
+### **includeTypes**
+`includeTypes?: string[];`
+
+Array of block types that the filter should select if at least one matches.
+
+Type: *string*[]

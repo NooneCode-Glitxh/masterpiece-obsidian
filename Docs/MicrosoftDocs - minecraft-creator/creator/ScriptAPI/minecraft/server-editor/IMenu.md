@@ -1,0 +1,104 @@
+---
+type: guide
+from: "MicrosoftDocs/minecraft-creator"
+source: "https://github.com/MicrosoftDocs/minecraft-creator/blob/HEAD/creator/ScriptAPI/minecraft/server-editor/IMenu.md"
+licence: "CC BY 4.0"
+trust: project docs
+made: build.py
+---
+# IMenu Interface
+
+## Properties
+
+### **checked**
+`checked?: boolean;`
+
+If defined, the menu will show a checked or unchecked checkbox.
+
+Type: *boolean*
+
+### **enabled**
+`enabled: boolean;`
+
+The menu will be in either an enabled or disabled state
+
+Type: *boolean*
+
+### **id**
+`read-only id: string;`
+
+Unique ID for the menu
+
+Type: *string*
+
+### **submenu**
+`read-only submenu: IMenu[];`
+
+Sub menus of this menu
+
+Type: *IMenu*[]
+
+## Methods
+- [addItem](#additem)
+- [dispose](#dispose)
+- [hide](#hide)
+- [replaceAction](#replaceaction)
+- [show](#show)
+
+### **addItem**
+`
+addItem(params: IMenuCreationParams, action?: RegisteredAction<NoArgsAction>): IMenu
+`
+
+Create a child menu on this menu.
+
+#### **Parameters**
+- **params**: *IMenuCreationParams*
+  
+  The menu creation parameters for the sub item being added
+- **action**?: *RegisteredAction<NoArgsAction>*
+  
+  The action to associate with the menu item. Only a subset of actions are supported
+
+**Returns** *IMenu*
+
+### **dispose**
+`
+dispose(): void
+`
+
+Destroy the menu and all of its children.
+
+**Returns** *void*
+
+### **hide**
+`
+hide(): void
+`
+
+Hide the menu and all of its children.
+
+**Returns** *void*
+
+### **replaceAction**
+`
+replaceAction(action: RegisteredAction<NoArgsAction>): void
+`
+
+Replaces the current associated menu action with a new action
+
+#### **Parameters**
+- **action**: *RegisteredAction<NoArgsAction>*
+  
+  The registered action to associated with this menu item
+
+**Returns** *void*
+
+### **show**
+`
+show(): void
+`
+
+Show the menu and all of its children.
+
+**Returns** *void*

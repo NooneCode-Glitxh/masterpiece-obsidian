@@ -1,0 +1,44 @@
+---
+type: guide
+from: "MicrosoftDocs/minecraft-creator"
+source: "https://github.com/MicrosoftDocs/minecraft-creator/blob/HEAD/creator/Commands/commands/playsound.md"
+licence: "CC BY 4.0"
+trust: project docs
+made: build.py
+---
+# `/playsound` Command
+Plays a sound.
+
+<table>
+  <tr>
+    <th>Permission Level</th>
+    <td>Game Directors</td>
+  </tr>
+  <tr>
+    <th>Requires Cheats?</th>
+    <td>Yes</td>
+  </tr>
+</table>
+
+## Usage
+### Play sound
+`/playsound <sound: string> [player: target] [position: x y z] [volume: float] [pitch: float] [minimumVolume: float]`
+
+Play a `sound` with optional `player`, `position`, `volume`, `pitch`, and `minimum volume`.
+
+## Arguments
+- `minimumVolume`: float
+A `float` that specifies the volume. Between 0.0 and 1.0.
+Default: `0.0`.
+- `pitch`: float
+Optional. A `float` that specifies the pitch. Must bet between 0.0 and 256.
+Default: `1.0`.
+- `player`: target
+Optional. A player name `string` or [`target selector`](https://learn.microsoft.com/minecraft/creator/documents/commandsintroduction#target-selectors) to identify the player.
+- `position: x y z`: position
+Optional. `Vector` [x y z] of the position sounds originate from.
+- `sound`: string
+Required. A `string` that defines the sound. Should be defined in `sound.definitions.josn`.
+- `volume`: float
+Optional. A `float` that specifies the volume. Between 0.0 and 1.0. Below 1.0 diminishes the sound. 0 is inaudible.
+Default: `1.0`.

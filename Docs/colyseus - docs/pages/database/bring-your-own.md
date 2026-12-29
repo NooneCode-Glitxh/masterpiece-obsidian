@@ -1,0 +1,72 @@
+---
+type: guide
+from: "colyseus/docs"
+source: "https://github.com/colyseus/docs/blob/HEAD/pages/database/bring-your-own.mdx"
+licence: "MIT"
+trust: project docs
+made: build.py
+---
+import { Cards } from 'nextra/components'
+import { LinkExternalIcon } from '@primer/octicons-react'
+
+# Bring your own database
+
+`@colyseus/database` is the recommended path, but Colyseus does not require it. Any database or Node.js module works. Query it directly from your room's lifecycle methods.
+
+If you go this route, we still recommend [Drizzle ORM](https://orm.drizzle.team/) (what `@colyseus/database` is built on). Other commonly used tools:
+
+## ORMs (Object-Relational Mappers)
+
+ORMs are known for abstracting the database layer and providing a more object-oriented approach.
+
+<Cards>
+    <Cards.Card target="_blank" icon={<LinkExternalIcon/>} title="DrizzleORM" href="https://orm.drizzle.team/" />
+    <Cards.Card target="_blank" icon={<LinkExternalIcon/>} title="MikroORM" href="https://mikro-orm.io/" />
+    <Cards.Card target="_blank" icon={<LinkExternalIcon/>} title="Prisma" href="http://www.prisma.io/" />
+    <Cards.Card target="_blank" icon={<LinkExternalIcon/>} title="Sequelize" href="https://sequelize.org/" />
+    <Cards.Card target="_blank" icon={<LinkExternalIcon/>} title="TypeORM" href="https://typeorm.io/" />
+</Cards>
+
+## Query builders
+
+Query builders are known for their simplicity and flexibility.
+
+<Cards>
+    <Cards.Card target="_blank" icon={<LinkExternalIcon/>} title="Kysely" href="https://kysely.dev/" />
+    <Cards.Card target="_blank" icon={<LinkExternalIcon/>} title="Knex" href="https://knexjs.org/" />
+</Cards>
+
+## Backend-as-a-Service
+
+[Firebase](https://firebase.google.com/) (Firestore / Realtime Database) is a common choice when you want managed persistence, authentication, and hosting without running your own database. Use the [Firebase Admin SDK](https://firebase.google.com/docs/admin/setup) from your server and call it from the room lifecycle methods below, just like any other database client.
+
+## Usage patterns with Colyseus
+
+### Query the database in `onAuth()`
+
+Fetch user data from the join `options` the client sends, or from the authentication token.
+
+```ts filename="src/rooms/MyRoom.ts"
+// db: your own client (pg, knex, prisma, ...)
+async onAuth(client, options) {
+    const user = await db.query('SELECT * FROM users WHERE id = ?', [options.userId]);
+    return user;
+}
+
+async onJoin (client, options) {
+    // ...
+    await db.query('UPDATE users SET online = true WHERE id = ?', [client.auth.id]);
+}
+```
+
+### Update the database in `onLeave()`
+
+Update the database when the client leaves the room.
+
+```ts filename="src/rooms/MyRoom.ts"
+// ...
+async onLeave(client, consented) {
+    // ...
+    await db.query('UPDATE users SET online = false WHERE id = ?', [client.auth.id]);
+}
+```

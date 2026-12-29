@@ -1,0 +1,30 @@
+---
+type: guide
+from: "PaperMC/docs"
+source: "https://github.com/PaperMC/docs/blob/HEAD/src/content/docs/adventure/serializer/json.md"
+licence: "BSD 2-Clause"
+trust: project docs
+made: build.py
+---
+
+The JSON serializer provides a common interface for serializer implementations that translate between a Component and JSON strings. This allows a library to support any underlying JSON library that an application may want to use.
+
+## Use
+
+The JSON serializer works similar to all others, providing the basic serialize and deserialize operations:
+
+```java
+// Component to text
+final String json = JSONComponentSerializer.json().serialize(Component.text("Hello world", NamedTextColor.LIGHT_PURPLE));
+
+// JSON string to component
+final Component component = JSONComponentSerializer.json().deserialize(json);
+```
+
+Additionally, there is a `JSONComponentSerializer.builder()` available for advanced use that requires configuring legacy compatibility options.
+
+## Known implementations
+
+| Name                                                         | Description                                             |
+| ------------------------------------------------------------ | ------------------------------------------------------- |
+| [adventure-text-serializer-gson](/adventure/serializer/gson) | A mature serializer working with Google's Gson library. |

@@ -1,0 +1,123 @@
+---
+type: guide
+from: "MicrosoftDocs/minecraft-creator"
+source: "https://github.com/MicrosoftDocs/minecraft-creator/blob/HEAD/creator/ScriptAPI/minecraft/server-editor/ICollectionTreeEntry.md"
+licence: "CC BY 4.0"
+trust: project docs
+made: build.py
+---
+# ICollectionTreeEntry Interface
+
+## Properties
+
+### **id**
+`read-only id: string;`
+
+Unique identifier for the entry.
+
+Type: *string*
+
+### **index**
+`read-only index: number;`
+
+Index of the entry in the folder
+
+Type: *number*
+
+### **parent**
+`read-only parent: ICollectionTreeFolder;`
+
+Parent folder of the entry.
+
+Type: *ICollectionTreeFolder*
+
+### **selected**
+`read-only selected: boolean;`
+
+Selected state of the entry
+
+Type: *boolean*
+
+## Methods
+- [addDropdownItem](#adddropdownitem)
+- [addNumberItem](#addnumberitem)
+- [addStringItem](#addstringitem)
+- [getItemByIndex](#getitembyindex)
+- [setColor](#setcolor)
+- [setSelected](#setselected)
+
+### **addDropdownItem**
+`
+addDropdownItem(params: ICollectionTreeEntryDropdownItemParams): ICollectionTreeEntryDropdownItem
+`
+
+Adds a dropdown item to the entry
+
+#### **Parameters**
+- **params**: *ICollectionTreeEntryDropdownItemParams*
+
+**Returns** *ICollectionTreeEntryDropdownItem*
+
+### **addNumberItem**
+`
+addNumberItem(params: ICollectionTreeEntryNumberItemParams): ICollectionTreeEntryNumberItem
+`
+
+Adds a number item to the entry
+
+#### **Parameters**
+- **params**: *ICollectionTreeEntryNumberItemParams*
+
+**Returns** *ICollectionTreeEntryNumberItem*
+
+### **addStringItem**
+`
+addStringItem(params: ICollectionTreeEntryStringItemParams): ICollectionTreeEntryStringItem
+`
+
+Adds a string item to the entry
+
+#### **Parameters**
+- **params**: *ICollectionTreeEntryStringItemParams*
+
+**Returns** *ICollectionTreeEntryStringItem*
+
+### **getItemByIndex**
+`
+getItemByIndex(index: number): ICollectionTreeEntryItem | undefined
+`
+
+Gets the tree entry item by index
+
+#### **Parameters**
+- **index**: *number*
+  
+  Index of the entry item
+
+**Returns** *ICollectionTreeEntryItem* | *undefined*
+
+### **setColor**
+`
+setColor(color: minecraftserver.RGBA | undefined): void
+`
+
+Set color associated with the entry
+
+#### **Parameters**
+- **color**: *minecraftserver.RGBA* | *undefined*
+
+**Returns** *void*
+
+### **setSelected**
+`
+setSelected(selected: boolean): void
+`
+
+Set selected state of the entry.
+
+#### **Parameters**
+- **selected**: *boolean*
+  
+  New selected state
+
+**Returns** *void*

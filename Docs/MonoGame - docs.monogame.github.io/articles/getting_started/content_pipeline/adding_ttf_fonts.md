@@ -1,0 +1,56 @@
+---
+type: guide
+from: "MonoGame/docs.monogame.github.io"
+source: "https://github.com/MonoGame/docs.monogame.github.io/blob/HEAD/articles/getting_started/content_pipeline/adding_ttf_fonts.md"
+licence: "MS-PL"
+trust: project docs
+made: build.py
+---
+
+MonoGame supports more than one method of using fonts, the following is an explanation of how to use TrueType fonts.
+
+> [!NOTE]
+> When you build content with the Content Builder, use the `mgsf` item template to create the `.spritefont` file. See [SpriteFonts](content_builder/setup.md#spritefonts).
+
+## Using TrueType Fonts with MonoGame
+
+To be able to use a TrueType font, MonoGame requires the **TrueType font file** and a **.spritefont** file.
+
+> TrueType fonts may be installed on the system, or added manually in to the same directory as the .spritefont file.
+
+1. Create the .spritefont file by selecting "Edit -> Add -> New Item" from the MGCB Editor menu, then select **SpriteFont Description** from the list and click **Create**.
+
+   ![Adding TTF fonts step 2](images/adding_ttf_fonts.PNG)
+
+2. Open the newly created .spritefont file in your text editor of choice, find this line and change it to your selected .ttf font.
+   If the font is installed on the system, just type the name of the font.
+
+```xml
+<FontName>Arial</FontName>
+```
+
+## Usage Example
+
+Make a class variable of type <xref:Microsoft.Xna.Framework.Graphics.SpriteFont>
+
+```csharp
+SpriteFont font;
+```
+
+Load the font with <xref:Microsoft.Xna.Framework.Content.ContentManager>
+
+```csharp
+font = myGame.Content.Load<SpriteFont>("Fonts/myFont")
+```
+
+Draw text with <xref:Microsoft.Xna.Framework.Graphics.SpriteBatch>
+
+```csharp
+spriteBatch.Begin();
+// Finds the center of the string in coordinates inside the text rectangle
+Vector2 textMiddlePoint = font.MeasureString(text) / 2;
+// Places text in center of the screen
+Vector2 position = new Vector2(myGame.Window.ClientBounds.Width / 2, myGame.Window.ClientBounds.Height / 2);
+spriteBatch.DrawString(font, "MonoGame Font Test", position, Color.White, 0, textMiddlePoint, 1.0f, SpriteEffects.None, 0.5f)
+spriteBatch.End();
+```

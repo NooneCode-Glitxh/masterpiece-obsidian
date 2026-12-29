@@ -1,0 +1,150 @@
+---
+type: guide
+from: "MicrosoftDocs/minecraft-creator"
+source: "https://github.com/MicrosoftDocs/minecraft-creator/blob/HEAD/creator/ScriptAPI/minecraft/server/ItemBlockEntityStorageComponent.md"
+licence: "CC BY 4.0"
+trust: project docs
+made: build.py
+---
+# ItemBlockEntityStorageComponent Class
+
+> [!CAUTION]
+> This class is still in pre-release.  Its signature may change or it may be removed in future releases.
+
+## Extends
+- [*ItemComponent*](ItemComponent.md)
+
+Stores serialized non-player mobs on an item stack. Each calling behavior pack can only access its manifest UUID bucket, except for totalSize, which counts entities across all packs. All buckets share a four-entity limit. Stored entities can be permanently removed without spawning them. Available on item stacks even when empty. Destroying the item discards its storage without spawning entities. Data is compatible with entity-storage block carry-over and placement.
+
+## Methods
+- [getEntities](#getentities)
+- [release](#release)
+- [remove](#remove)
+- [size](#size)
+- [store](#store)
+- [totalSize](#totalsize)
+- [transfer](#transfer)
+
+### **getEntities**
+`
+getEntities(): BlockEntityStorageInfo[]
+`
+
+Inspects the serialized entities in the calling pack's manifest UUID bucket without loading or spawning them.
+
+**Returns** [*BlockEntityStorageInfo*](BlockEntityStorageInfo.md)[] - Stored entity IDs and definition IDs, or an empty array for an empty bucket.
+  
+Notes:
+- This function can throw errors.
+  - Throws *Error*, [*InvalidItemStackError*](InvalidItemStackError.md)
+
+### **release**
+`
+release(entityId: string, location: DimensionLocation): Entity
+`
+
+Releases a stored mob at the supplied dimension and world position. Does not require a block target. The serialized position is replaced before the actor is loaded. Removes the entry from this item after spawning it.
+
+#### **Parameters**
+- **entityId**: *string*
+  
+  A stored entity ID in the calling pack's bucket.
+- **location**: [*DimensionLocation*](DimensionLocation.md)
+  
+  The target DimensionLocation. Must be finite, within world bounds, and in a loaded, ticking chunk.
+
+**Returns** [*Entity*](Entity.md) - The spawned entity.
+  
+Notes:
+- This function can't be called in restricted-execution mode.
+- This function can throw errors.
+  - Throws *Error*, [*InvalidItemStackError*](InvalidItemStackError.md), [*LocationInUnloadedChunkError*](LocationInUnloadedChunkError.md), [*LocationOutOfWorldBoundariesError*](LocationOutOfWorldBoundariesError.md)
+
+### **remove**
+`
+remove(entityId: string): void
+`
+
+Permanently removes a stored entity from the calling pack's bucket without releasing it into the world. No entity, experience, or item drops are spawned. The removal is saved to the item stack.
+
+#### **Parameters**
+- **entityId**: *string*
+  
+  A stored entity ID in the calling pack's bucket.
+  
+Notes:
+- This function can't be called in restricted-execution mode.
+- This function can throw errors.
+  - Throws *Error*, [*InvalidItemStackError*](InvalidItemStackError.md)
+
+### **size**
+`
+size(): number
+`
+
+Returns the number of serialized entities in the calling pack's manifest UUID bucket.
+
+**Returns** *number* - The number of entities in this pack's bucket, or zero if empty.
+  
+Notes:
+- This function can throw errors.
+  - Throws *Error*, [*InvalidItemStackError*](InvalidItemStackError.md)
+
+### **store**
+`
+store(entity: Entity): string
+`
+
+Serializes and despawns a non-player mob into the calling pack's item storage. Mounted entities and entities with passengers cannot be stored.
+
+#### **Parameters**
+- **entity**: [*Entity*](Entity.md)
+  
+  The live mob to store.
+
+**Returns** *string* - The stored entity ID, used for inspection, release, or transfer.
+  
+Notes:
+- This function can't be called in restricted-execution mode.
+- This function can throw errors.
+  - Throws *Error*, [*InvalidItemStackError*](InvalidItemStackError.md)
+
+### **totalSize**
+`
+totalSize(): number
+`
+
+Returns the total number of entities stored on this item stack across all content packs.
+
+**Returns** *number* - The number of stored entities across all content packs.
+  
+Notes:
+- This function can throw errors.
+  - Throws *Error*, [*InvalidItemStackError*](InvalidItemStackError.md)
+
+### **transfer**
+`
+transfer(entityId: string, targetBlock: Block): void
+`
+
+Moves serialized ownership from the calling pack's item bucket into the same bucket of a block's entity-storage without loading or spawning the entity. The target can be in any dimension and must have entity storage.
+
+#### **Parameters**
+- **entityId**: *string*
+  
+  A stored entity ID in the calling pack's bucket.
+- **targetBlock**: [*Block*](Block.md)
+  
+  A loaded block with an entity-storage component and available capacity.
+  
+Notes:
+- This function can't be called in restricted-execution mode.
+- This function can throw errors.
+  - Throws *Error*, [*InvalidItemStackError*](InvalidItemStackError.md), [*LocationInUnloadedChunkError*](LocationInUnloadedChunkError.md), [*LocationOutOfWorldBoundariesError*](LocationOutOfWorldBoundariesError.md)
+
+## Constants
+
+### **componentId**
+`static read-only componentId = "minecraft:block_entity_storage";`
+
+Type: *string*

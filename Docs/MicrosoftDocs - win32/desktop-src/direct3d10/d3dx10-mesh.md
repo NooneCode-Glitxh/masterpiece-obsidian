@@ -1,0 +1,71 @@
+---
+type: guide
+from: "MicrosoftDocs/win32"
+source: "https://github.com/MicrosoftDocs/win32/blob/HEAD/desktop-src/direct3d10/d3dx10-mesh.md"
+licence: "CC BY 4.0"
+trust: project docs
+made: build.py
+---
+
+# D3DX10\_MESH enumeration
+
+Flags used to specify creation options for a mesh.
+
+## Syntax
+
+
+```C++
+typedef enum D3DX10_MESH { 
+  D3DX10_MESH_32_BIT        = 0x001,
+  D3DX10_MESH_GS_ADJACENCY  = 0x004
+} D3DX10_MESH, *LPD3DX10_MESH;
+```
+
+
+
+## Constants
+
+<dl> <dt>
+
+<span id="D3DX10_MESH_32_BIT"></span><span id="d3dx10_mesh_32_bit"></span>**D3DX10\_MESH\_32\_BIT**
+</dt> <dd>
+
+The mesh has 32-bit indices instead of 16-bit indices. See Remarks.
+
+</dd> <dt>
+
+<span id="D3DX10_MESH_GS_ADJACENCY"></span><span id="d3dx10_mesh_gs_adjacency"></span>**D3DX10\_MESH\_GS\_ADJACENCY**
+</dt> <dd>
+
+Signals that the mesh contains geometry shader adjacency data.
+
+</dd> </dl>
+
+## Remarks
+
+A 32-bit mesh (D3DXMESH\_32BIT) can theoretically support (2³²)-1 faces and vertices. However, allocating memory for a mesh that large on a 32-bit operating system is not practical.
+
+## Requirements
+
+
+
+| Requirement | Value |
+|-------------------|-----------------------------------------------------------------------------------------|
+| Header<br/> | <dl> <dt>D3DX10Mesh.h</dt> </dl> |
+
+
+
+## See also
+
+<dl> <dt>
+
+[D3DX Enumerations](d3d10-graphics-reference-d3dx10-enums.md)
+</dt> </dl>
+
+ 
+
+ 
+
+
+
+

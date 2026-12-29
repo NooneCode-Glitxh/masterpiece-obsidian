@@ -1,0 +1,69 @@
+---
+type: game
+genre:
+  - "[[Racing video game|racing video game]]"
+developer:
+  - "[[Gameloft]]"
+publisher:
+  - "[[Gameloft]]"
+platform:
+  - "Android"
+  - "Mac operating system"
+series:
+  - "Fast & Furious"
+mode:
+  - "Single player"
+  - "multiplayer"
+complete: 60
+words: 560
+sources: 6
+source: "https://en.wikipedia.org/w/index.php?oldid=1342218395"
+licence: CC BY-SA 4.0
+trust: community, cited
+checked: 2026-03-07
+made: build.py
+aliases:
+  - "Fast Five (video game)"
+---
+
+# Fast Five (video game)
+
+***Fast Five*** is a [[Racing video game|racing video game]] developed and published by [[Gameloft]] for Android, iOS, J2ME and MacOS. The game is based on the 2011 film. It was released in two versions: 3D for smartphones and 2D for functional phones.
+
+## Gameplay
+
+The game is similar to the previous *Fast & Furious* mobile games as well as the series *[[Asphalt (series)|Asphalt]]*. Tilt controls and a third-person view are used by default, but can be changed to a front view and touch controls. Acceleration is automatic and nitro boosters can be used to gain extra speed. There is also a rewind function that allows the player to go back in time to avoid accidents. Parts sets that create road hazards occasionally occur during races.
+
+The main mode of the game is the career mode that follows the story of the movie. It is made up of ten chapters each containing a new track as well as various events. Each chapter begins with a history race and once the additional race events are completed they are available. There are a few different career modes: normal races and time attacks, eliminations where the player has to push opponents off the road, drag races that have to do with displacements and drift races where the player has to drift. as much as possible. To advance to the next chapter, fame points must be earned by performing well in events.
+
+There is also a multiplayer mode that allows races with up to ten players. It can be played online as well as through Wi-Fi or bluetooth.
+
+## Reception
+
+The iOS version of *Fast Five* received generally favorable reviews and scored 81 out of 100 according to Metacritic.
+
+*Slide to Play* wrote: "*Fast Five* is both an amazing licensed movie game and one of the best racing action games on the App Store."
+
+*AppGamer* wrote: "Far from being another throwaway license, Fast Five takes the best of the movie and the best of other racing games and creates something unique and fun. Aside from a few presentation issues, this turns out to be the best Gameloft's racing game yet".
+
+Bryan Lufkin of *Gamezebo* wrote: "Minor quirks aside, *Fast Five* will be a real treat for those who like iOS racers. The fairly extensive list of unlockables and titles to achieve, as well as online multiplayer, guarantee Vin Diesel wannabes will whet their appetite for flashy drag races and high-speed gameplay."
+
+Víctor Moyano of *Vandal* wrote: "Ultimately, a noteworthy racing game that fans of the genre will enjoy. Even for those who aren't fans of the movies, this is a racing game. fun racing".
+
+Blake Grundman of *148Apps* wrote: "Although *Fast Five the Movie: Official Game* is supposed to be a compliment to the movie, it honestly feels like another attempt to exploit Gameloft's existing customer base."
+
+Tom Orry of *VideoGamer* wrote: "If you're looking for a tilt-based racing game that mimics the great titles on home consoles, *[[Need for Speed - Hot Pursuit (2010 video game)|Need for Speed: Hot Pursuit]]* is a better iOS title complete and accomplished."
+
+Tommaso Pugliese from *Multiplayer.it* wrote: "Fast Five the Movie: Official Game is a good racing game with very good graphics, a rich career mode and online multiplayer for up to ten players. controls not working as they should: tilt controls are pretty inaccurate, touch controls are definitely better, but you always struggle to perform a power swipe."
+
+## Where the facts come from
+
+- Fast Five the Movie: Official Game, MobyGames: <https://www.mobygames.com/game/fast-five-the-movie-official-game>
+- Fast Five the Movie: Official Game, MobyGames: <https://www.mobygames.com/game/fast-five-the-movie-official-game_>
+- Fast Five the Movie: Official Game, Metacritic: <https://www.metacritic.com/game/fast-five-the-movie-official-game/critic-reviews/?platform=ios-iphoneipad>
+- Fast & Furious 5, Vandal (website): <https://vandal.elespanol.com/analisis/iphone/fast-furious-5/14701#p-53>
+- Fast Five the Movie: Official Game Review, 148Apps: <https://www.148apps.com/reviews/fast-movie-official-game-review/>
+- Fast & Furious 5: Il Gioco Ufficiale, Multiplayer.it: <https://multiplayer.it/recensioni/88431-fast-furious-5-il-gioco-ufficiale-ancora-piu-veloce.html>
+
+---
+Text from Wikipedia, "Fast Five (video game)", by its authors, [this version](https://en.wikipedia.org/w/index.php?oldid=1342218395), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Changed: made into a note, pictures, tables and reference marks left out.

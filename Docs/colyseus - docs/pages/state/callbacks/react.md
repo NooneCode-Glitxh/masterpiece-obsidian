@@ -1,0 +1,20 @@
+---
+type: guide
+from: "colyseus/docs"
+source: "https://github.com/colyseus/docs/blob/HEAD/pages/state/callbacks/react.mdx"
+licence: "MIT"
+trust: project docs
+made: build.py
+---
+import { typescript } from "../../../components/icons/platforms"
+import { Cards } from "nextra/components"
+
+# React
+
+Here you will find a guide on how to use the Frontend State Sync Callbacks with React.
+
+import { Callout } from "nextra/components"
+
+<Callout type="warning">
+    React hooks for state synchronization ship today as the separate [`@colyseus/react`](https://github.com/colyseus/react-tools) package: `useRoom`, `useRoomState`, `useRoomMessage`, `useLobbyRoom`, and friends. See [Getting Started with React](/getting-started/react) for usage.
+</Callout>

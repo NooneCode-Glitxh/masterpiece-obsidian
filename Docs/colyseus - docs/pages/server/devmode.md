@@ -1,0 +1,100 @@
+---
+type: guide
+from: "colyseus/docs"
+source: "https://github.com/colyseus/docs/blob/HEAD/pages/server/devmode.mdx"
+licence: "MIT"
+trust: project docs
+made: build.py
+---
+import { Callout } from "nextra/components";
+
+# Development Mode
+
+## How Development Mode Works
+
+The `devMode` option has been introduced to speed up **local development** while updating your room implementation.
+
+<Callout type="warning">
+    **Do not use `devMode` in a production environment** - This feature is not optimized for a large amount of rooms. Use it for local development only.
+</Callout>
+
+Whenever you update your server code, all active rooms are cached locally before the server restarts. The cache includes their state and the sessionId's of previously connected clients (seat reservations). After the restart, all rooms are recreated and the cached state is restored.
+
+Clients try to reconnect as soon as the server goes down. They keep trying a few times until they succeed, or the attempt limit is reached.
+
+![devMode flow](/server/devmode_flow.png)
+
+<Callout type="info">
+    The frontend code is **not reloaded**, only the connection is re-established. If you want HMR for both your frontend and server code from a single Vite project, see the [Vite Plugin](/server/vite).
+</Callout>
+
+---
+
+## Enabling Development Mode
+
+The `devMode` is disabled by default and it can be enabled via [Server option](/server#development-mode):
+
+```ts {5} filename="app.config.ts"
+import { defineServer } from "colyseus";
+
+const server = defineServer({
+    // ...
+    devMode: true,
+    // ...
+});
+```
+
+<Callout type="warning">
+    **Attention on the frontend**
+
+    Upon re-establishing a connection on devMode, the `onAdd` schema callback will be triggered again on the frontend.
+    Be prepared to ignore additional `onAdd` calls during development.
+</Callout>
+
+---
+
+## Restoring External Data
+
+- By default, only the `state` of the room is cached and restored when the server restarts.
+- You can restore data outside the room's `state` by implementing the `onCacheRoom()` and `onRestoreRoom()` methods.
+- Only JSON-serializable data is allowed.
+
+---
+
+#### onCacheRoom
+
+The `onCacheRoom` will be executed before the room is cached and disposed.
+
+```ts filename="MyRoom.ts"
+export class MyRoom extends Room {
+  // ...
+
+  onCacheRoom() {
+    return { foo: "bar" };
+  }
+}
+```
+
+---
+
+#### onRestoreRoom
+
+The `onRestoreRoom` will be executed after the room has been restored and the restored state is available.
+
+The argument provided for the `onRestoreRoom` is the data previously returned by the `onCacheRoom` method.
+
+No clients are connected yet at this point.
+
+```ts filename="MyRoom.ts"
+export class MyRoom extends Room {
+  // ...
+
+  onRestoreRoom(cachedData: any): void {
+    console.log("restoring room", cachedData);
+
+    this.state.players.forEach((player) => {
+      player.method(cachedData["foo"]);
+    });
+  }
+}
+```

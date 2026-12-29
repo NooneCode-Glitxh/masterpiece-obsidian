@@ -1,0 +1,65 @@
+---
+type: guide
+from: "MicrosoftDocs/win32"
+source: "https://github.com/MicrosoftDocs/win32/blob/HEAD/desktop-src/dxmath/xmu565-operator-eq.md"
+licence: "CC BY 4.0"
+trust: project docs
+made: build.py
+---
+
+# XMU565 operator = operators
+
+Assigns vector component data to the current instance of `XMU565`.
+
+Assigns vector component data to the current instance of [**XMU565**](/windows/win32/api/directxpackedvector/ns-directxpackedvector-xmu565).
+
+### Overload list
+
+
+
+<table>
+<colgroup>
+<col  />
+<col  />
+</colgroup>
+<thead>
+<tr class="header">
+<th >Operator</th>
+<th >Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td ><a href="/windows/desktop/api/directxpackedvector/nf-directxpackedvector-xmu565-operator-assign(xmu565__)"><strong>XMU565::operator = (const XMU565&)</strong></a></td>
+<td >Assigns the vector component data from one instance of <code>XMU565</code> to the current instance of <code>XMU565</code>. <br/> This operator assigns the vector component data from one instance of <a href="/windows/desktop/api/directxpackedvector/ns-directxpackedvector-xmu565"><strong>XMU565</strong></a> to the current instance of <code>XMU565</code>. <br/></td>
+</tr>
+<tr class="even">
+<td ><a href="/windows/desktop/api/directxpackedvector/nf-directxpackedvector-xmu565-operator-assign(uint16_t)"><strong>XMU565::operator = (const uint16_t)</strong></a></td>
+<td >Assigns the vector component data packed in an instance of <code>uint16_t</code> to the current instance of <code>XMU565</code>. <br/> Assigns the vector component data packed in an instance of <code>uint16_t</code> to the current instance of <a href="/windows/desktop/api/directxpackedvector/ns-directxpackedvector-xmu565"><strong>XMU565</strong></a>. <br/>
+
+<strong>Note:</strong><br />
+This operator is only available under C++.
+
+<br/></td>
+</tr>
+</tbody>
+</table>
+
+
+
+## See also
+
+<dl> <dt>
+
+[XMU565 Operators](ovw-xmu565-operators.md)
+</dt> <dt>
+
+**Reference**
+</dt> <dt>
+
+[**XMU565**](/windows/win32/api/directxpackedvector/ns-directxpackedvector-xmu565)
+</dt> </dl>
+
+ 
+
+ 

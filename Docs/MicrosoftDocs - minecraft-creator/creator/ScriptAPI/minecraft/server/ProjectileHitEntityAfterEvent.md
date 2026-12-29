@@ -1,0 +1,63 @@
+---
+type: guide
+from: "MicrosoftDocs/minecraft-creator"
+source: "https://github.com/MicrosoftDocs/minecraft-creator/blob/HEAD/creator/ScriptAPI/minecraft/server/ProjectileHitEntityAfterEvent.md"
+licence: "CC BY 4.0"
+trust: project docs
+made: build.py
+---
+# ProjectileHitEntityAfterEvent Class
+
+Contains information related to a projectile hitting an entity.
+
+## Properties
+
+### **dimension**
+`read-only dimension: Dimension;`
+
+Dimension where this projectile hit took place.
+
+Type: [*Dimension*](Dimension.md)
+
+### **hitVector**
+`read-only hitVector: Vector3;`
+
+Direction vector of the projectile as it hit an entity.
+
+Type: [*Vector3*](Vector3.md)
+
+### **location**
+`read-only location: Vector3;`
+
+Location where the projectile hit occurred.
+
+Type: [*Vector3*](Vector3.md)
+
+### **projectile**
+`read-only projectile: Entity;`
+
+Entity for the projectile that hit an entity.
+
+Type: [*Entity*](Entity.md)
+
+### **source**
+`read-only source?: Entity;`
+
+Optional source entity that fired the projectile.
+
+Type: [*Entity*](Entity.md)
+
+## Methods
+- [getEntityHit](#getentityhit)
+
+### **getEntityHit**
+`
+getEntityHit(): EntityHitInformation
+`
+
+Contains additional information about an entity that was hit.
+
+**Returns** [*EntityHitInformation*](EntityHitInformation.md)
+  
+Notes:
+- This function can't be called in restricted-execution mode.

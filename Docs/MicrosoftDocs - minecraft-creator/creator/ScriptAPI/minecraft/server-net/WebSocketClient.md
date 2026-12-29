@@ -1,0 +1,60 @@
+---
+type: guide
+from: "MicrosoftDocs/minecraft-creator"
+source: "https://github.com/MicrosoftDocs/minecraft-creator/blob/HEAD/creator/ScriptAPI/minecraft/server-net/WebSocketClient.md"
+licence: "CC BY 4.0"
+trust: project docs
+made: build.py
+---
+# WebSocketClient Class
+
+An active WebSocket client.
+
+## Properties
+
+### **afterEvents**
+`read-only afterEvents: WebSocketClientAfterEvents;`
+
+Contains a set of events related to this WebSocket client.
+
+Type: [*WebSocketClientAfterEvents*](WebSocketClientAfterEvents.md)
+
+### **isOpen**
+`read-only isOpen: boolean;`
+
+Set to true if the socket is current connected to the server.
+
+Type: *boolean*
+
+## Methods
+- [close](#close)
+- [send](#send)
+
+### **close**
+`
+close(): void
+`
+
+Closes the connection with the server.
+  
+Notes:
+- This function can't be called in restricted-execution mode.
+- This function can throw errors.
+  - Throws [*WebSocketNotConnectedError*](WebSocketNotConnectedError.md)
+
+### **send**
+`
+send(payload: string): void
+`
+
+Sends the provided payload to the server.
+
+#### **Parameters**
+- **payload**: *string*
+  
+  The payload that will be included in the network packet.
+  
+Notes:
+- This function can't be called in restricted-execution mode.
+- This function can throw errors.
+  - Throws [*RequestBodyTooLargeError*](RequestBodyTooLargeError.md), [*WebSocketNotConnectedError*](WebSocketNotConnectedError.md)

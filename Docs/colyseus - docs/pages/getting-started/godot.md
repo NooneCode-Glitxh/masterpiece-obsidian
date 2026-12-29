@@ -1,0 +1,162 @@
+---
+type: guide
+from: "colyseus/docs"
+source: "https://github.com/colyseus/docs/blob/HEAD/pages/getting-started/godot.mdx"
+licence: "MIT"
+trust: project docs
+made: build.py
+---
+import { Callout } from "nextra/components";
+import { DevicesIcon } from '@primer/octicons-react'
+import { ServerRequired } from "../../components/server-required"
+
+# Godot Engine
+
+<Callout type="warning">
+    The GDExtension is in **beta**, and may not be stable. Please [report any issues you find](https://github.com/colyseus/native-sdk/issues/8).
+</Callout>
+
+<Callout type="info">
+    This extension does not support **Godot Mono**. For Godot Mono (C#), add the `Colyseus` NuGet package from your project root:
+
+    ```sh
+    dotnet add package Colyseus
+    ```
+
+    See the [Client SDK](/sdk) documentation for the C# API reference.
+</Callout>
+
+We are experimenting with our shared [Colyseus Native SDK](https://github.com/colyseus/native-sdk) for cross-platform support for Colyseus across different engines. Godot is the first engine to support this. The work on Native SDK is still in progress, so expect some breaking changes as we go.
+
+## Platforms
+
+- Desktop (Windows, macOS, Linux)
+- iOS
+- Android
+- Web (HTML5)
+
+## Installation
+
+- Download the latest Godot SDK from [GitHub Releases](https://github.com/colyseus/native-sdk/releases?q=godot+sdk&expanded=true)
+- Extract the addons folder into your Godot project root
+- **macOS only:** Remove the quarantine attribute by running in the project root:
+  ```sh
+  xattr -cr addons/colyseus
+  ```
+- Enable the plugin in **Project Settings** → **Plugins**
+
+## Web Builds
+
+When exporting your project via **Project** → **Export** → **Web (Runnable)**, make sure to enable **Extensions Support**.
+
+![Settings](/getting-started/godot-web.png)
+
+## SDK API
+
+Navigate to the [<DevicesIcon/> Client SDK](/sdk) for API Reference, and select the **Godot** tab.
+
+## Quick Example / Reference
+
+<ServerRequired />
+
+This example shows how to connect to a room, listen for state changes, send messages and leave the room.
+
+```gdscript filename="Network.gd"
+extends Node
+
+var client: Colyseus.Client
+var room: Colyseus.Room
+var callbacks: Colyseus.Callbacks
+
+func _ready():
+	# Create client with endpoint
+	client = Colyseus.Client.new("ws://localhost:2567")
+
+	print("Connecting to: ", client.get_endpoint())
+
+	# Join or create a room (options are passed as Dictionary)
+	room = client.join_or_create("my_room")
+
+	# Connect signals
+	if room:
+		room.joined.connect(_on_room_joined)
+		room.state_changed.connect(_on_state_changed)
+		room.message_received.connect(_on_message_received)
+		room.error.connect(_on_room_error)
+		room.left.connect(_on_room_left)
+
+func _on_room_joined():
+	print("Joined room: ", room.get_id())
+	print("  Session ID: ", room.get_session_id())
+	print("  Room name: ", room.get_name())
+
+	# Get callbacks container for the room
+	callbacks = Colyseus.Callbacks.of(room)
+
+	# Listen to collection additions/removals/changes
+	callbacks.on_add("players", _on_player_add)
+	callbacks.on_remove("players", _on_player_remove)
+
+	# Send a message
+	room.send_message("move", {"x": 10, "y": 20})
+
+func _on_player_add(player, key: String):
+	print("+ Player joined: ", key)
+	# Listen to nested schema properties
+	callbacks.listen(player, "x", _on_player_x_change)
+	# Listen to any property change on this player
+	callbacks.on_change(player, _on_player_changed)
+
+func _on_player_remove(player, key: String):
+	print("- Player left: ", key)
+
+func _on_players_change(key, value):
+	print("Players collection changed: ", key)
+
+func _on_player_changed():
+	print("  Player instance changed")
+
+func _on_player_x_change(current_x, previous_x):
+	print("  x changed: ", previous_x, " -> ", current_x)
+
+func _on_state_changed():
+	print("Room state changed")
+	var state = room.get_state()
+	if state:
+		print("  State: ", state)
+
+func _on_message_received(type: Variant, data: Variant):
+	print("Message received - type: ", type, " data: ", data)
+
+func _on_room_error(code: int, message: String):
+	printerr("Room error [", code, "]: ", message)
+
+func _on_room_left(code: int, reason: String):
+	print("Left room [", code, "]: ", reason)
+
+func _exit_tree():
+	if room and room.connected:
+		room.leave()
+```
+
+### Polling
+
+The SDK automatically polls for network events every frame via an internal node added to the scene tree. No manual polling is needed in most cases.
+
+For **headless or test** scenarios where there is no scene tree, call `Colyseus.poll()` manually in your loop:
+
+```gdscript
+Colyseus.poll()
+```
+
+### State Schema Codegen
+
+The State Schema Codegen is optional but recommended: it gives you type safety and autocomplete in your IDE.
+
+```sh filename="Terminal"
+npx schema-codegen src/rooms/schema/* --gdscript --bundle --output ../colyseus/schema/
+```
+
+<Callout type="info">
+    See the full [State Schema Codegen documentation](/state/callbacks#frontend-schema-generation) for more options and details.
+</Callout>

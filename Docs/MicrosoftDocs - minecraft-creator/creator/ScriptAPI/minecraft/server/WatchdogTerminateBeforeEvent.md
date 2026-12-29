@@ -1,0 +1,30 @@
+---
+type: guide
+from: "MicrosoftDocs/minecraft-creator"
+source: "https://github.com/MicrosoftDocs/minecraft-creator/blob/HEAD/creator/ScriptAPI/minecraft/server/WatchdogTerminateBeforeEvent.md"
+licence: "CC BY 4.0"
+trust: project docs
+made: build.py
+---
+# WatchdogTerminateBeforeEvent Class
+
+> [!CAUTION]
+> This class is still in pre-release.  Its signature may change or it may be removed in future releases.
+
+Contains information related to a script watchdog termination.
+
+## Properties
+
+### **cancel**
+`cancel: boolean;`
+
+If set to true, cancels the termination of the script runtime. Note that depending on server configuration settings, cancellation of the termination may not be allowed.
+
+Type: *boolean*
+
+### **terminateReason**
+`read-only terminateReason: WatchdogTerminateReason;`
+
+Contains the reason why a script runtime is to be terminated.
+
+Type: [*WatchdogTerminateReason*](WatchdogTerminateReason.md)

@@ -1,0 +1,69 @@
+---
+type: guide
+from: "MicrosoftDocs/win32"
+source: "https://github.com/MicrosoftDocs/win32/blob/HEAD/desktop-src/direct3dhlsl/dx9-graphics-reference-asm-vs-registers-position.md"
+licence: "CC BY 4.0"
+trust: project docs
+made: build.py
+---
+
+# Position Register
+
+This vertex shader output register contains per-vertex position data.
+
+
+
+| Vertex shader versions | 1\_1 | 2\_0 | 2\_sw | 2\_x | 3\_0 | 3\_sw |
+|------------------------|------|------|-------|------|------|-------|
+| Position Register      | x    | x    | x     | x    | x    | x     |
+
+
+
+ 
+
+A register consists of properties that determine how each register behaves.
+
+
+
+| Property        | Description |
+|-----------------|-------------|
+| Name            | oPos        |
+| Count           | 1 vector    |
+| I/O permissions | Write-only. |
+
+
+
+ 
+
+The value is the position in homogeneous clipping space. This value must be written by the vertex shader.
+
+Example
+
+
+```
+    dcl_position v0
+    
+    def c40, 0.0f,0.0f,0.0f,0.0f;
+    // transform into projection space
+    m4x4 r0,v0,c8
+    max r0.z,c40.z,r0.z //clamp to 0
+    max r0.w,c12.x,r0.w //clamp to near clip plane
+    mov oPos,r0   
+```
+
+
+
+## Related topics
+
+<dl> <dt>
+
+[Vertex Shader Registers](dx9-graphics-reference-asm-vs-registers.md)
+</dt> </dl>
+
+ 
+
+ 
+
+
+
+

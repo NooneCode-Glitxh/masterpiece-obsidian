@@ -1,0 +1,325 @@
+{
+ "nodes": [
+  {
+   "id": "d8d37033bf8e5328",
+   "type": "text",
+   "text": "## Final Fantasy\n- 1987 [[Games/F/Final Fantasy (video game)|Final Fantasy (video game)]]\n- 1988 [[Games/F/Final Fantasy II|Final Fantasy II]]\n- 1990 [[Games/F/Final Fantasy III|Final Fantasy III]]\n- 1991 [[Games/F/Final Fantasy IV|Final Fantasy IV]]\n- 1992 [[Games/F/Final Fantasy V|Final Fantasy V]]\n- 1992 [[Games/F/Final Fantasy Mystic Quest|Final Fantasy Mystic Quest]]\n- 1994 [[Games/F/Final Fantasy VI|Final Fantasy VI]]\n- 1997 [[Games/F/Final Fantasy VII|Final Fantasy VII]]\n- 1997 [[Games/C/Chocobo's Mysterious Dungeon|Chocobo's Mysterious Dungeon]]\n- 1999 [[Games/F/Final Fantasy VIII|Final Fantasy VIII]]\n- 2000 [[Games/F/Final Fantasy IX|Final Fantasy IX]]\n- 2001 [[Games/F/Final Fantasy Chronicles|Final Fantasy Chronicles]]\n- 2002 [[Games/F/Final Fantasy XI|Final Fantasy XI]]\n- 2004 [[Games/B/Before Crisis - Final Fantasy VII|Before Crisis: Final Fantasy VII]]",
+   "x": 0,
+   "y": 0,
+   "width": 390,
+   "height": 530,
+   "color": "5"
+  },
+  {
+   "id": "d19677765719576a",
+   "type": "text",
+   "text": "## Assassins Creed\n- 2007 [[Games/A/Assassin's Creed (video game)|Assassin's Creed (video game)]]\n- 2008 [[Games/A/Assassin's Creed - Altaïr's Chronicles|Assassin's Creed: Altaïr's Chronicles]]\n- 2009 [[Games/A/Assassin's Creed II|Assassin's Creed II]]\n- 2009 [[Games/A/Assassin's Creed II - Discovery|Assassin's Creed II: Discovery]]\n- 2009 [[Games/A/Assassin's Creed - Bloodlines|Assassin's Creed: Bloodlines]]\n- 2010 [[Games/A/Assassin's Creed - Brotherhood|Assassin's Creed: Brotherhood]]\n- 2011 [[Games/A/Assassin's Creed Revelations|Assassin's Creed Revelations]]\n- 2012 [[Games/A/Assassin's Creed III|Assassin's Creed III]]\n- 2013 [[Games/A/Assassin's Creed IV - Black Flag|Assassin's Creed IV: Black Flag]]\n- 2013 [[Games/A/Assassin's Creed Freedom Cry|Assassin's Creed Freedom Cry]]\n- 2013 [[Games/A/Assassin's Creed - Pirates|Assassin's Creed: Pirates]]\n- 2014 [[Games/A/Assassin's Creed Unity|Assassin's Creed Unity]]\n- 2014 [[Games/A/Assassin's Creed Rogue|Assassin's Creed Rogue]]\n- 2014 [[Games/A/Assassin's Creed - Memories|Assassin's Creed: Memories]]",
+   "x": 420,
+   "y": 0,
+   "width": 390,
+   "height": 530,
+   "color": "4"
+  },
+  {
+   "id": "e9f538332e395dde",
+   "type": "text",
+   "text": "## [[Series/G/Grand Theft Auto|Grand Theft Auto]]\n- 1998 [[Games/G/Grand Theft Auto (video game)|Grand Theft Auto (video game)]]\n- 1999 [[Games/G/Grand Theft Auto 2|Grand Theft Auto 2]]\n- 2001 [[Games/G/Grand Theft Auto III|Grand Theft Auto III]]\n- 2002 [[Games/G/Grand Theft Auto - Vice City|Grand Theft Auto: Vice City]]\n- 2004 [[Games/G/Grand Theft Auto - San Andreas|Grand Theft Auto: San Andreas]]\n- 2004 [[Games/G/Grand Theft Auto Advance|Grand Theft Auto Advance]]\n- 2005 [[Games/G/Grand Theft Auto - Liberty City Stories|Grand Theft Auto: Liberty City Stories]]\n- 2006 [[Games/G/Grand Theft Auto - Vice City Stories|Grand Theft Auto: Vice City Stories]]\n- 2008 [[Games/G/Grand Theft Auto IV|Grand Theft Auto IV]]\n- 2009 [[Games/G/Grand Theft Auto - Chinatown Wars|Grand Theft Auto: Chinatown Wars]]\n- 2013 [[Games/G/Grand Theft Auto Online|Grand Theft Auto Online]]\n- 2013 [[Games/G/Grand Theft Auto V|Grand Theft Auto V]]\n- 2026 [[Games/G/Grand Theft Auto VI|Grand Theft Auto VI]]",
+   "x": 840,
+   "y": 0,
+   "width": 390,
+   "height": 530,
+   "color": "2"
+  },
+  {
+   "id": "29da6e0159cb581f",
+   "type": "text",
+   "text": "## God of War\n- 2005 [[Games/G/God of War (2005 video game)|God of War (2005 video game)]]\n- 2007 [[Games/G/God of War II|God of War II]]\n- 2007 [[Games/G/God of War - Betrayal|God of War: Betrayal]]\n- 2008 [[Games/G/God of War - Chains of Olympus|God of War: Chains of Olympus]]\n- 2010 [[Games/G/God of War III|God of War III]]\n- 2010 [[Games/G/God of War - Ghost of Sparta|God of War: Ghost of Sparta]]\n- 2013 [[Games/G/God of War - Ascension|God of War: Ascension]]\n- 2018 [[Games/G/God of War (2018 video game)|God of War (2018 video game)]]\n- 2022 [[Games/G/God of War Ragnarök|God of War Ragnarök]]\n- 2026 [[Games/G/God of War Sons of Sparta|God of War Sons of Sparta]]\n- 2027 [[Games/G/God of War Laufey|God of War Laufey]]",
+   "x": 1260,
+   "y": 0,
+   "width": 390,
+   "height": 530,
+   "color": "1"
+  },
+  {
+   "id": "0742cf81f1d95a4f",
+   "type": "text",
+   "text": "## [[Series/M/Metal Gear|Metal Gear]]\n- 1987 [[Games/M/Metal Gear (video game)|Metal Gear (video game)]]\n- 1990 [[Games/M/Metal Gear 2 - Solid Snake|Metal Gear 2: Solid Snake]]\n- 1990 [[Games/S/Snake's Revenge|Snake's Revenge]]\n- 1998 [[Games/M/Metal Gear Solid (video game)|Metal Gear Solid (video game)]]\n- 2000 [[Games/M/Metal Gear - Ghost Babel|Metal Gear: Ghost Babel]]\n- 2001 [[Games/M/Metal Gear Solid 2 - Sons of Liberty|Metal Gear Solid 2: Sons of Liberty]]\n- 2004 [[Games/M/Metal Gear Acid|Metal Gear Acid]]\n- 2004 [[Games/M/Metal Gear Solid - The Twin Snakes|Metal Gear Solid: The Twin Snakes]]\n- 2005 [[Games/M/Metal Gear Acid 2|Metal Gear Acid 2]]\n- 2006 [[Games/M/Metal Gear Solid - Portable Ops|Metal Gear Solid: Portable Ops]]\n- 2008 [[Games/M/Metal Gear Solid 4 - Guns of the Patriots|Metal Gear Solid 4: Guns of the Patriots]]\n- 2008 [[Games/M/Metal Gear Online|Metal Gear Online]]\n- 2008 [[Games/M/Metal Gear Solid Mobile|Metal Gear Solid Mobile]]\n- 2009 [[Games/M/Metal Gear Solid Touch|Metal Gear Solid Touch]]",
+   "x": 1680,
+   "y": 0,
+   "width": 390,
+   "height": 530,
+   "color": "6"
+  },
+  {
+   "id": "47c3eb743efb5cef",
+   "type": "text",
+   "text": "## [[Series/T/The Legend of Zelda|The Legend of Zelda]]\n- 1986 [[Games/T/The Legend of Zelda (video game)|The Legend of Zelda (video game)]]\n- 1987 [[Games/Z/Zelda II - The Adventure of Link|Zelda II: The Adventure of Link]]\n- 1991 [[Games/T/The Legend of Zelda - A Link to the Past|The Legend of Zelda: A Link to the Past]]\n- 1993 [[Games/T/The Legend of Zelda - Link's Awakening|The Legend of Zelda: Link's Awakening]]\n- 1993 [[Games/L/Link - The Faces of Evil and Zelda - The Wand of Gamelon|Link: The Faces of Evil and Zelda: The Wand of Gamelon]]\n- 1994 [[Games/Z/Zelda's Adventure|Zelda's Adventure]]\n- 1995 [[Games/S/Satellaview games from The Legend of Zelda series|Satellaview games from The Legend of Zelda series]]\n- 1998 [[Games/T/The Legend of Zelda - Ocarina of Time|The Legend of Zelda: Ocarina of Time]]\n- 1998 [[Games/T/The Legend of Zelda - Link's Awakening DX|The Legend of Zelda: Link's Awakening DX]]\n- 2000 [[Games/T/The Legend of Zelda - Majora's Mask|The Legend of Zelda: Majora's Mask]]\n- 2002 [[Games/T/The Legend of Zelda - The Wind Waker|The Legend of Zelda: The Wind Waker]]\n- 2002 [[Games/T/The Legend of Zelda - A Link to the Past and Four Swords|The Legend of Zelda: A Link to the Past and Four Swords]]\n- 2004 [[Games/T/The Legend of Zelda - The Minish Cap|The Legend of Zelda: The Minish Cap]]\n- 2004 [[Games/T/The Legend of Zelda - Four Swords Adventures|The Legend of Zelda: Four Swords Adventures]]",
+   "x": 2100,
+   "y": 0,
+   "width": 390,
+   "height": 530,
+   "color": "5"
+  },
+  {
+   "id": "adc42b12b0965035",
+   "type": "text",
+   "text": "## Resident Evil\n- 1996 [[Games/R/Resident Evil (1996 video game)|Resident Evil (1996 video game)]]\n- 1998 [[Games/R/Resident Evil 2|Resident Evil 2]]\n- 1999 [[Games/R/Resident Evil 3 - Nemesis|Resident Evil 3: Nemesis]]\n- 2000 [[Games/R/Resident Evil – Code - Veronica|Resident Evil – Code: Veronica]]\n- 2001 [[Games/R/Resident Evil Gaiden|Resident Evil Gaiden]]\n- 2002 [[Games/R/Resident Evil (2002 video game)|Resident Evil (2002 video game)]]\n- 2002 [[Games/R/Resident Evil Zero|Resident Evil Zero]]\n- 2003 [[Games/R/Resident Evil Outbreak|Resident Evil Outbreak]]\n- 2004 [[Games/R/Resident Evil Outbreak - File 2|Resident Evil Outbreak: File 2]]\n- 2005 [[Games/R/Resident Evil 4|Resident Evil 4]]\n- 2007 [[Games/R/Resident Evil - The Umbrella Chronicles|Resident Evil: The Umbrella Chronicles]]\n- 2009 [[Games/R/Resident Evil 5|Resident Evil 5]]\n- 2009 [[Games/R/Resident Evil - The Darkside Chronicles|Resident Evil: The Darkside Chronicles]]\n- 2011 [[Games/R/Resident Evil - The Mercenaries 3D|Resident Evil: The Mercenaries 3D]]",
+   "x": 2520,
+   "y": 0,
+   "width": 390,
+   "height": 530,
+   "color": "4"
+  },
+  {
+   "id": "72dd97c1288a5541",
+   "type": "text",
+   "text": "## Halo\n- 2001 [[Games/H/Halo - Combat Evolved|Halo: Combat Evolved]]\n- 2004 [[Games/H/Halo 2|Halo 2]]\n- 2007 [[Games/H/Halo 3|Halo 3]]\n- 2009 [[Games/H/Halo Wars|Halo Wars]]\n- 2010 [[Games/H/Halo - Reach|Halo: Reach]]\n- 2011 [[Games/H/Halo - Combat Evolved Anniversary|Halo: Combat Evolved Anniversary]]\n- 2012 [[Games/H/Halo 4|Halo 4]]\n- 2013 [[Games/H/Halo - Spartan Assault|Halo: Spartan Assault]]\n- 2014 [[Games/H/Halo - The Master Chief Collection|Halo: The Master Chief Collection]]\n- 2015 [[Games/H/Halo 5 - Guardians|Halo 5: Guardians]]\n- 2015 [[Games/H/Halo - Spartan Strike|Halo: Spartan Strike]]\n- 2017 [[Games/H/Halo Wars 2|Halo Wars 2]]\n- 2021 [[Games/H/Halo Infinite|Halo Infinite]]\n- 2026 [[Games/H/Halo - Campaign Evolved|Halo: Campaign Evolved]]",
+   "x": 2940,
+   "y": 0,
+   "width": 390,
+   "height": 530,
+   "color": "2"
+  },
+  {
+   "id": "8c14b7c6f57b541f",
+   "type": "text",
+   "text": "## Persona\n- 1999 [[Games/P/Persona 2 - Innocent Sin|Persona 2: Innocent Sin]]\n- 2000 [[Games/P/Persona 2 - Eternal Punishment|Persona 2: Eternal Punishment]]\n- 2006 [[Games/P/Persona 3|Persona 3]]\n- 2006 [[Games/M/Megami Ibunroku Persona - Ikū no Tō-hen|Megami Ibunroku Persona: Ikū no Tō-hen]]\n- 2008 [[Games/P/Persona 4|Persona 4]]\n- 2008 [[Games/O/Onsen Nozokimi Daisakusen|Onsen Nozokimi Daisakusen]]\n- 2012 [[Games/P/Persona 4 Arena|Persona 4 Arena]]\n- 2013 [[Games/P/Persona 4 Arena Ultimax|Persona 4 Arena Ultimax]]\n- 2014 [[Games/P/Persona Q - Shadow of the Labyrinth|Persona Q: Shadow of the Labyrinth]]\n- 2014 [[Games/P/Persona 4 - Dancing All Night|Persona 4: Dancing All Night]]\n- 2016 [[Games/P/Persona 5|Persona 5]]\n- 2018 [[Games/P/Persona 3 - Dancing in Moonlight and Persona 5 - Dancing in Starlight|Persona 3: Dancing in Moonlight and Persona 5: Dancing in Starlight]]\n- 2018 [[Games/P/Persona Q2 - New Cinema Labyrinth|Persona Q2: New Cinema Labyrinth]]\n- 2020 [[Games/P/Persona 5 Strikers|Persona 5 Strikers]]",
+   "x": 0,
+   "y": 560,
+   "width": 390,
+   "height": 530,
+   "color": "1"
+  },
+  {
+   "id": "62825ba41ad95e40",
+   "type": "text",
+   "text": "## Call of Duty\n- 2003 [[Games/C/Call of Duty (video game)|Call of Duty (video game)]]\n- 2004 [[Games/C/Call of Duty - Finest Hour|Call of Duty: Finest Hour]]\n- 2005 [[Games/C/Call of Duty 2|Call of Duty 2]]\n- 2005 [[Games/C/Call of Duty 2 - Big Red One|Call of Duty 2: Big Red One]]\n- 2006 [[Games/C/Call of Duty 3|Call of Duty 3]]\n- 2007 [[Games/C/Call of Duty 4 - Modern Warfare|Call of Duty 4: Modern Warfare]]\n- 2007 [[Games/C/Call of Duty 4 - Modern Warfare (Nintendo DS)|Call of Duty 4: Modern Warfare (Nintendo DS)]]\n- 2007 [[Games/C/Call of Duty - Roads to Victory|Call of Duty: Roads to Victory]]\n- 2008 [[Games/C/Call of Duty - World at War|Call of Duty: World at War]]\n- 2008 [[Games/C/Call of Duty - World at War (Nintendo DS)|Call of Duty: World at War (Nintendo DS)]]\n- 2008 [[Games/C/Call of Duty - World at War – Final Fronts|Call of Duty: World at War – Final Fronts]]\n- 2009 [[Games/C/Call of Duty - Modern Warfare 2|Call of Duty: Modern Warfare 2]]\n- 2009 [[Games/C/Call of Duty - Modern Warfare - Mobilized|Call of Duty: Modern Warfare: Mobilized]]\n- 2009 [[Games/C/Call of Duty - World at War – Zombies|Call of Duty: World at War – Zombies]]",
+   "x": 420,
+   "y": 560,
+   "width": 390,
+   "height": 530,
+   "color": "6"
+  },
+  {
+   "id": "cb172f84793b55ca",
+   "type": "text",
+   "text": "## Tomb Raider\n- 1996 [[Games/T/Tomb Raider (1996 video game)|Tomb Raider (1996 video game)]]\n- 1997 [[Games/T/Tomb Raider II|Tomb Raider II]]\n- 1998 [[Games/T/Tomb Raider III|Tomb Raider III]]\n- 1999 [[Games/T/Tomb Raider - The Last Revelation|Tomb Raider: The Last Revelation]]\n- 2000 [[Games/T/Tomb Raider - Chronicles|Tomb Raider: Chronicles]]\n- 2000 [[Games/T/Tomb Raider (GBC video game)|Tomb Raider (GBC video game)]]\n- 2001 [[Games/T/Tomb Raider - Curse of the Sword|Tomb Raider: Curse of the Sword]]\n- 2002 [[Games/T/Tomb Raider - The Prophecy|Tomb Raider: The Prophecy]]\n- 2003 [[Games/T/Tomb Raider - The Angel of Darkness|Tomb Raider: The Angel of Darkness]]\n- 2006 [[Games/T/Tomb Raider - Legend|Tomb Raider: Legend]]\n- 2007 [[Games/T/Tomb Raider - Anniversary|Tomb Raider: Anniversary]]\n- 2008 [[Games/T/Tomb Raider - Underworld|Tomb Raider: Underworld]]\n- 2010 [[Games/L/Lara Croft and the Guardian of Light|Lara Croft and the Guardian of Light]]\n- 2013 [[Games/T/Tomb Raider (2013 video game)|Tomb Raider (2013 video game)]]",
+   "x": 840,
+   "y": 560,
+   "width": 390,
+   "height": 530,
+   "color": "5"
+  },
+  {
+   "id": "b884912b215f50c1",
+   "type": "text",
+   "text": "## [[Series/T/Tales (video game series)|Tales]]\n- 1995 [[Games/T/Tales of Phantasia|Tales of Phantasia]]\n- 1997 [[Games/T/Tales of Destiny|Tales of Destiny]]\n- 2000 [[Games/T/Tales of Eternia|Tales of Eternia]]\n- 2000 [[Games/T/Tales of Phantasia - Narikiri Dungeon|Tales of Phantasia: Narikiri Dungeon]]\n- 2002 [[Games/T/Tales of Destiny 2|Tales of Destiny 2]]\n- 2002 [[Games/T/Tales of the World - Narikiri Dungeon 2|Tales of the World: Narikiri Dungeon 2]]\n- 2003 [[Games/T/Tales of Symphonia|Tales of Symphonia]]\n- 2004 [[Games/T/Tales of Rebirth|Tales of Rebirth]]\n- 2005 [[Games/T/Tales of the Abyss|Tales of the Abyss]]\n- 2005 [[Games/T/Tales of Legendia|Tales of Legendia]]\n- 2005 [[Games/T/Tales of the World - Narikiri Dungeon 3|Tales of the World: Narikiri Dungeon 3]]\n- 2006 [[Games/T/Tales of the Tempest|Tales of the Tempest]]\n- 2006 [[Games/T/Tales of the World - Radiant Mythology|Tales of the World: Radiant Mythology]]\n- 2007 [[Games/T/Tales of Innocence|Tales of Innocence]]",
+   "x": 1260,
+   "y": 560,
+   "width": 390,
+   "height": 530,
+   "color": "4"
+  },
+  {
+   "id": "dd3ade80a99d5258",
+   "type": "text",
+   "text": "## [[Series/K/Kingdom Hearts|Kingdom Hearts]]\n- 2002 [[Games/K/Kingdom Hearts (video game)|Kingdom Hearts (video game)]]\n- 2004 [[Games/K/Kingdom Hearts - Chain of Memories|Kingdom Hearts: Chain of Memories]]\n- 2005 [[Games/K/Kingdom Hearts II|Kingdom Hearts II]]\n- 2008 [[Games/K/Kingdom Hearts Coded|Kingdom Hearts Coded]]\n- 2009 [[Games/K/Kingdom Hearts 358 2 Days|Kingdom Hearts 358/2 Days]]\n- 2010 [[Games/K/Kingdom Hearts Birth by Sleep|Kingdom Hearts Birth by Sleep]]\n- 2012 [[Games/K/Kingdom Hearts 3D - Dream Drop Distance|Kingdom Hearts 3D: Dream Drop Distance]]\n- 2013 [[Games/K/Kingdom Hearts HD 1.5 Remix|Kingdom Hearts HD 1.5 Remix]]\n- 2014 [[Games/K/Kingdom Hearts HD 2.5 Remix|Kingdom Hearts HD 2.5 Remix]]\n- 2015 [[Games/K/Kingdom Hearts χ|Kingdom Hearts χ]]\n- 2017 [[Games/K/Kingdom Hearts HD 2.8 Final Chapter Prologue|Kingdom Hearts HD 2.8 Final Chapter Prologue]]\n- 2019 [[Games/K/Kingdom Hearts III|Kingdom Hearts III]]\n- 2020 [[Games/K/Kingdom Hearts - Melody of Memory|Kingdom Hearts: Melody of Memory]]\n- 2020 [[Games/K/Kingdom Hearts Dark Road|Kingdom Hearts Dark Road]]",
+   "x": 1680,
+   "y": 560,
+   "width": 390,
+   "height": 530,
+   "color": "2"
+  },
+  {
+   "id": "e4c4020be3ac51b8",
+   "type": "text",
+   "text": "## [[Series/M/Mortal Kombat|Mortal Kombat]]\n- 1992 [[Games/M/Mortal Kombat (1992 video game)|Mortal Kombat (1992 video game)]]\n- 1993 [[Games/M/Mortal Kombat II|Mortal Kombat II]]\n- 1995 [[Games/M/Mortal Kombat 3|Mortal Kombat 3]]\n- 1996 [[Games/U/Ultimate Mortal Kombat 3|Ultimate Mortal Kombat 3]]\n- 1996 [[Games/M/Mortal Kombat Trilogy|Mortal Kombat Trilogy]]\n- 1997 [[Games/M/Mortal Kombat 4|Mortal Kombat 4]]\n- 1997 [[Games/M/Mortal Kombat Mythologies - Sub-Zero|Mortal Kombat Mythologies: Sub-Zero]]\n- 1999 [[Games/M/Mortal Kombat Gold|Mortal Kombat Gold]]\n- 2000 [[Games/M/Mortal Kombat - Special Forces|Mortal Kombat: Special Forces]]\n- 2001 [[Games/M/Mortal Kombat Advance|Mortal Kombat Advance]]\n- 2002 [[Games/M/Mortal Kombat - Deadly Alliance|Mortal Kombat: Deadly Alliance]]\n- 2004 [[Games/M/Mortal Kombat - Deception|Mortal Kombat: Deception]]\n- 2005 [[Games/M/Mortal Kombat - Shaolin Monks|Mortal Kombat: Shaolin Monks]]\n- 2006 [[Games/M/Mortal Kombat - Armageddon|Mortal Kombat: Armageddon]]",
+   "x": 2100,
+   "y": 560,
+   "width": 390,
+   "height": 530,
+   "color": "1"
+  },
+  {
+   "id": "9c5d7127e187512f",
+   "type": "text",
+   "text": "## [[Series/B/Batman - Arkham|Batman: Arkham]]\n- 2009 [[Games/B/Batman - Arkham Asylum|Batman: Arkham Asylum]]\n- 2011 [[Games/B/Batman - Arkham City|Batman: Arkham City]]\n- 2011 [[Games/B/Batman - Arkham City Lockdown|Batman: Arkham City Lockdown]]\n- 2013 [[Games/B/Batman - Arkham Origins|Batman: Arkham Origins]]\n- 2013 [[Games/B/Batman - Arkham Origins Blackgate|Batman: Arkham Origins Blackgate]]\n- 2013 [[Games/B/Batman - Arkham Origins (mobile)|Batman: Arkham Origins (mobile)]]\n- 2015 [[Games/B/Batman - Arkham Knight|Batman: Arkham Knight]]\n- 2016 [[Games/B/Batman - Arkham VR|Batman: Arkham VR]]\n- 2024 [[Games/S/Suicide Squad - Kill the Justice League|Suicide Squad: Kill the Justice League]]\n- 2024 [[Games/B/Batman - Arkham Shadow|Batman: Arkham Shadow]]",
+   "x": 2520,
+   "y": 560,
+   "width": 390,
+   "height": 530,
+   "color": "6"
+  },
+  {
+   "id": "c1b38502a5735928",
+   "type": "text",
+   "text": "## [[Series/T/The Settlers|The Settlers]]\n- 1993 [[Games/T/The Settlers (1993 video game)|The Settlers (1993 video game)]]\n- 1996 [[Games/T/The Settlers II|The Settlers II]]\n- 1998 [[Games/T/The Settlers III|The Settlers III]]\n- 2001 [[Games/T/The Settlers IV|The Settlers IV]]\n- 2004 [[Games/T/The Settlers - Heritage of Kings|The Settlers: Heritage of Kings]]\n- 2006 [[Games/T/The Settlers II (10th Anniversary)|The Settlers II (10th Anniversary)]]\n- 2007 [[Games/T/The Settlers - Rise of an Empire|The Settlers: Rise of an Empire]]\n- 2010 [[Games/T/The Settlers 7 - Paths to a Kingdom|The Settlers 7: Paths to a Kingdom]]\n- 2010 [[Games/T/The Settlers Online|The Settlers Online]]\n- 2023 [[Games/T/The Settlers - New Allies|The Settlers: New Allies]]",
+   "x": 2940,
+   "y": 560,
+   "width": 390,
+   "height": 530,
+   "color": "5"
+  },
+  {
+   "id": "c9d3dfad1a9a5f29",
+   "type": "text",
+   "text": "## [[Series/M/Megami Tensei|Megami Tensei]]\n- 1987 [[Games/D/Digital Devil Story - Megami Tensei|Digital Devil Story: Megami Tensei]]\n- 1990 [[Games/D/Digital Devil Story - Megami Tensei II|Digital Devil Story: Megami Tensei II]]\n- 1992 [[Games/S/Shin Megami Tensei (video game)|Shin Megami Tensei (video game)]]\n- 1994 [[Games/S/Shin Megami Tensei II|Shin Megami Tensei II]]\n- 1994 [[Games/S/Shin Megami Tensei If|Shin Megami Tensei If...]]\n- 1995 [[Games/S/Shin Megami Tensei - Devil Summoner|Shin Megami Tensei: Devil Summoner]]\n- 1995 [[Games/J/Jack Bros|Jack Bros.]]\n- 1997 [[Games/D/Devil Summoner - Soul Hackers|Devil Summoner: Soul Hackers]]\n- 2002 [[Games/S/Shin Megami Tensei - Nine|Shin Megami Tensei: Nine]]\n- 2002 [[Games/S/Shin Megami Tensei J|Shin Megami Tensei J]]\n- 2003 [[Games/S/Shin Megami Tensei III - Nocturne|Shin Megami Tensei III: Nocturne]]\n- 2004 [[Games/S/Shin Megami Tensei - Digital Devil Saga|Shin Megami Tensei: Digital Devil Saga]]\n- 2004 [[Games/S/Shin Megami Tensei - 20XX|Shin Megami Tensei: 20XX]]\n- 2007 [[Games/S/Shin Megami Tensei - Imagine|Shin Megami Tensei: Imagine]]",
+   "x": 0,
+   "y": 1120,
+   "width": 390,
+   "height": 530,
+   "color": "4"
+  },
+  {
+   "id": "0dfb623a8dcc58c7",
+   "type": "text",
+   "text": "## Sonic the Hedgehog\n- 1991 [[Games/S/Sonic the Hedgehog (1991 video game)|Sonic the Hedgehog (1991 video game)]]\n- 1991 [[Games/S/Sonic the Hedgehog (8-bit video game)|Sonic the Hedgehog (8-bit video game)]]\n- 1992 [[Games/S/Sonic the Hedgehog 2|Sonic the Hedgehog 2]]\n- 1992 [[Games/S/Sonic the Hedgehog 2 (8-bit video game)|Sonic the Hedgehog 2 (8-bit video game)]]\n- 1993 [[Games/S/Sonic CD|Sonic CD]]\n- 1993 [[Games/S/Sonic Spinball|Sonic Spinball]]\n- 1993 [[Games/S/SegaSonic the Hedgehog|SegaSonic the Hedgehog]]\n- 1993 [[Games/D/Dr. Robotnik's Mean Bean Machine|Dr. Robotnik's Mean Bean Machine]]\n- 1993 [[Games/S/Sonic Chaos|Sonic Chaos]]\n- 1994 [[Games/S/Sonic the Hedgehog 3|Sonic the Hedgehog 3]]\n- 1994 [[Games/S/Sonic & Knuckles|Sonic & Knuckles]]\n- 1994 [[Games/S/Sonic the Hedgehog - Triple Trouble|Sonic the Hedgehog: Triple Trouble]]\n- 1994 [[Games/S/Sonic Drift|Sonic Drift]]\n- 1995 [[Games/K/Knuckles' Chaotix|Knuckles' Chaotix]]",
+   "x": 420,
+   "y": 1120,
+   "width": 390,
+   "height": 530,
+   "color": "2"
+  },
+  {
+   "id": "98a4ca5e9ebf5baf",
+   "type": "text",
+   "text": "## [[Series/D/Donkey Kong|Donkey Kong]]\n- 1981 [[Games/D/Donkey Kong (1981 video game)|Donkey Kong (1981 video game)]]\n- 1982 [[Games/D/Donkey Kong Jr|Donkey Kong Jr.]]\n- 1983 [[Games/D/Donkey Kong Jr. Math|Donkey Kong Jr. Math]]\n- 1984 [[Games/D/Donkey Kong 3|Donkey Kong 3]]\n- 1994 [[Games/D/Donkey Kong Country|Donkey Kong Country]]\n- 1994 [[Games/D/Donkey Kong (1994 video game)|Donkey Kong (1994 video game)]]\n- 1995 [[Games/D/Donkey Kong Country 2|Donkey Kong Country 2]]\n- 1996 [[Games/D/Donkey Kong Country 3|Donkey Kong Country 3]]\n- 1997 [[Games/D/Diddy Kong Racing|Diddy Kong Racing]]\n- 1999 [[Games/D/Donkey Kong 64|Donkey Kong 64]]\n- 2004 [[Games/D/Donkey Kong Jungle Beat|Donkey Kong Jungle Beat]]\n- 2007 [[Games/D/Donkey Kong - Barrel Blast|Donkey Kong: Barrel Blast]]\n- 2010 [[Games/D/Donkey Kong Country Returns|Donkey Kong Country Returns]]\n- 2014 [[Games/D/Donkey Kong Country - Tropical Freeze|Donkey Kong Country: Tropical Freeze]]",
+   "x": 840,
+   "y": 1120,
+   "width": 390,
+   "height": 530,
+   "color": "1"
+  },
+  {
+   "id": "2173e5d0e6b4582e",
+   "type": "text",
+   "text": "## [[Series/F/Fire Emblem|Fire Emblem]]\n- 1990 [[Games/F/Fire Emblem - Shadow Dragon and the Blade of Light|Fire Emblem: Shadow Dragon and the Blade of Light]]\n- 1992 [[Games/F/Fire Emblem Gaiden|Fire Emblem Gaiden]]\n- 1994 [[Games/F/Fire Emblem - Mystery of the Emblem|Fire Emblem: Mystery of the Emblem]]\n- 1996 [[Games/F/Fire Emblem - Genealogy of the Holy War|Fire Emblem: Genealogy of the Holy War]]\n- 1999 [[Games/F/Fire Emblem - Thracia 776|Fire Emblem: Thracia 776]]\n- 2002 [[Games/F/Fire Emblem - The Binding Blade|Fire Emblem: The Binding Blade]]\n- 2003 [[Games/F/Fire Emblem - The Blazing Blade|Fire Emblem: The Blazing Blade]]\n- 2004 [[Games/F/Fire Emblem - The Sacred Stones|Fire Emblem: The Sacred Stones]]\n- 2005 [[Games/F/Fire Emblem - Path of Radiance|Fire Emblem: Path of Radiance]]\n- 2007 [[Games/F/Fire Emblem - Radiant Dawn|Fire Emblem: Radiant Dawn]]\n- 2008 [[Games/F/Fire Emblem - Shadow Dragon|Fire Emblem: Shadow Dragon]]\n- 2010 [[Games/F/Fire Emblem - New Mystery of the Emblem|Fire Emblem: New Mystery of the Emblem]]\n- 2012 [[Games/F/Fire Emblem Awakening|Fire Emblem Awakening]]\n- 2015 [[Games/T/Tokyo Mirage Sessions ♯FE|Tokyo Mirage Sessions ♯FE]]",
+   "x": 1260,
+   "y": 1120,
+   "width": 390,
+   "height": 530,
+   "color": "6"
+  },
+  {
+   "id": "609503cce0795516",
+   "type": "text",
+   "text": "## [[Series/D/Dragon Quest|Dragon Quest]]\n- 1986 [[Games/D/Dragon Quest (video game)|Dragon Quest (video game)]]\n- 1987 [[Games/D/Dragon Quest II|Dragon Quest II]]\n- 1988 [[Games/D/Dragon Quest III|Dragon Quest III]]\n- 1990 [[Games/D/Dragon Quest IV|Dragon Quest IV]]\n- 1992 [[Games/D/Dragon Quest V|Dragon Quest V]]\n- 1995 [[Games/D/Dragon Quest VI|Dragon Quest VI]]\n- 2000 [[Games/D/Dragon Quest VII|Dragon Quest VII]]\n- 2003 [[Games/K/Kenshin Dragon Quest|Kenshin Dragon Quest]]\n- 2004 [[Games/D/Dragon Quest VIII|Dragon Quest VIII]]\n- 2005 [[Games/D/Dragon Quest Heroes - Rocket Slime|Dragon Quest Heroes: Rocket Slime]]\n- 2006 [[Games/D/Dragon Quest Monsters - Joker|Dragon Quest Monsters: Joker]]\n- 2006 [[Games/D/Dragon Quest - Young Yangus and the Mystery Dungeon|Dragon Quest: Young Yangus and the Mystery Dungeon]]\n- 2007 [[Games/D/Dragon Quest Swords|Dragon Quest Swords]]\n- 2008 [[Games/D/Dragon Quest - Monster Battle Road|Dragon Quest: Monster Battle Road]]",
+   "x": 1680,
+   "y": 1120,
+   "width": 390,
+   "height": 530,
+   "color": "5"
+  },
+  {
+   "id": "fe289dc5c2fb5f6c",
+   "type": "text",
+   "text": "## [[Series/G/Guitar Hero|Guitar Hero]]\n- 2005 [[Games/G/Guitar Hero (video game)|Guitar Hero (video game)]]\n- 2006 [[Games/G/Guitar Hero II|Guitar Hero II]]\n- 2007 [[Games/G/Guitar Hero III - Legends of Rock|Guitar Hero III: Legends of Rock]]\n- 2007 [[Games/G/Guitar Hero Encore - Rocks the 80s|Guitar Hero Encore: Rocks the 80s]]\n- 2008 [[Games/G/Guitar Hero World Tour|Guitar Hero World Tour]]\n- 2008 [[Games/G/Guitar Hero - On Tour|Guitar Hero: On Tour]]\n- 2008 [[Games/G/Guitar Hero - Aerosmith|Guitar Hero: Aerosmith]]\n- 2009 [[Games/G/Guitar Hero 5|Guitar Hero 5]]\n- 2009 [[Games/G/Guitar Hero - Metallica|Guitar Hero: Metallica]]\n- 2009 [[Games/B/Band Hero|Band Hero]]\n- 2009 [[Games/G/Guitar Hero Smash Hits|Guitar Hero Smash Hits]]\n- 2009 [[Games/G/Guitar Hero - Van Halen|Guitar Hero: Van Halen]]\n- 2010 [[Games/G/Guitar Hero - Warriors of Rock|Guitar Hero: Warriors of Rock]]\n- 2015 [[Games/G/Guitar Hero Live|Guitar Hero Live]]",
+   "x": 2100,
+   "y": 1120,
+   "width": 390,
+   "height": 530,
+   "color": "4"
+  },
+  {
+   "id": "2d088b1af7fe5224",
+   "type": "text",
+   "text": "## [[Series/S/Street Fighter|Street Fighter]]\n- 1987 [[Games/S/Street Fighter (video game)|Street Fighter (video game)]]\n- 1990 [[Games/S/Street Fighter 2010 - The Final Fight|Street Fighter 2010: The Final Fight]]\n- 1991 [[Games/S/Street Fighter II|Street Fighter II]]\n- 1992 [[Games/S/Street Fighter II - Champion Edition|Street Fighter II: Champion Edition]]\n- 1992 [[Games/S/Street Fighter II Turbo|Street Fighter II Turbo]]\n- 1992 [[Games/S/Street Fighter II - Rainbow Edition|Street Fighter II: Rainbow Edition]]\n- 1993 [[Games/S/Super Street Fighter II|Super Street Fighter II]]\n- 1994 [[Games/S/Super Street Fighter II Turbo|Super Street Fighter II Turbo]]\n- 1995 [[Games/S/Street Fighter Alpha|Street Fighter Alpha]]\n- 1996 [[Games/S/Street Fighter EX|Street Fighter EX]]\n- 1996 [[Games/S/Street Fighter Alpha 2|Street Fighter Alpha 2]]\n- 1996 [[Games/X/X-Men vs. Street Fighter|X-Men vs. Street Fighter]]\n- 1997 [[Games/M/Marvel Super Heroes vs. Street Fighter|Marvel Super Heroes vs. Street Fighter]]\n- 1997 [[Games/S/Street Fighter III - 2nd Impact|Street Fighter III: 2nd Impact]]",
+   "x": 2520,
+   "y": 1120,
+   "width": 390,
+   "height": 530,
+   "color": "2"
+  },
+  {
+   "id": "da5571aef8cc57e0",
+   "type": "text",
+   "text": "## Yakuza\n- 2005 [[Games/Y/Yakuza (video game)|Yakuza (video game)]]\n- 2006 [[Games/Y/Yakuza 2|Yakuza 2]]\n- 2008 [[Games/R/Ryū ga Gotoku Kenzan!|Ryū ga Gotoku Kenzan!]]\n- 2009 [[Games/Y/Yakuza 3|Yakuza 3]]\n- 2010 [[Games/Y/Yakuza 4|Yakuza 4]]\n- 2010 [[Games/K/Kurohyō - Ryū ga Gotoku Shinshō|Kurohyō: Ryū ga Gotoku Shinshō]]\n- 2011 [[Games/Y/Yakuza - Dead Souls|Yakuza: Dead Souls]]\n- 2012 [[Games/Y/Yakuza 5|Yakuza 5]]\n- 2014 [[Games/L/Like a Dragon - Ishin!|Like a Dragon: Ishin!]]\n- 2015 [[Games/Y/Yakuza 0|Yakuza 0]]\n- 2016 [[Games/Y/Yakuza Kiwami|Yakuza Kiwami]]\n- 2018 [[Games/J/Judgment (video game)|Judgment (video game)]]\n- 2018 [[Games/Y/Yakuza 6 - The Song of Life|Yakuza 6: The Song of Life]]\n- 2018 [[Games/Y/Yakuza Kiwami 2|Yakuza Kiwami 2]]",
+   "x": 2940,
+   "y": 1120,
+   "width": 390,
+   "height": 530,
+   "color": "1"
+  },
+  {
+   "id": "fff05bafa80f5110",
+   "type": "text",
+   "text": "## [[Series/R/Rock Band|Rock Band]]\n- 2007 [[Games/R/Rock Band (video game)|Rock Band (video game)]]\n- 2008 [[Games/R/Rock Band 2|Rock Band 2]]\n- 2009 [[Games/T/The Beatles - Rock Band|The Beatles: Rock Band]]\n- 2009 [[Games/R/Rock Band Unplugged|Rock Band Unplugged]]\n- 2009 [[Games/R/Rock Band (iOS)|Rock Band (iOS)]]\n- 2010 [[Games/R/Rock Band 3|Rock Band 3]]\n- 2010 [[Games/G/Green Day - Rock Band|Green Day: Rock Band]]\n- 2010 [[Games/R/Rock Band Reloaded|Rock Band Reloaded]]\n- 2012 [[Games/R/Rock Band Blitz|Rock Band Blitz]]\n- 2015 [[Games/R/Rock Band 4|Rock Band 4]]",
+   "x": 0,
+   "y": 1680,
+   "width": 390,
+   "height": 530,
+   "color": "6"
+  },
+  {
+   "id": "e52ae92ce2c553d4",
+   "type": "text",
+   "text": "## [[Series/A/Ace Attorney|Ace Attorney]]\n- 2001 [[Games/P/Phoenix Wright - Ace Attorney|Phoenix Wright: Ace Attorney]]\n- 2002 [[Games/P/Phoenix Wright - Ace Attorney – Justice for All|Phoenix Wright: Ace Attorney – Justice for All]]\n- 2004 [[Games/P/Phoenix Wright - Ace Attorney – Trials and Tribulations|Phoenix Wright: Ace Attorney – Trials and Tribulations]]\n- 2007 [[Games/A/Apollo Justice - Ace Attorney|Apollo Justice: Ace Attorney]]\n- 2009 [[Games/A/Ace Attorney Investigations - Miles Edgeworth|Ace Attorney Investigations: Miles Edgeworth]]\n- 2011 [[Games/A/Ace Attorney Investigations 2 - Prosecutor's Gambit|Ace Attorney Investigations 2: Prosecutor's Gambit]]\n- 2012 [[Games/P/Phoenix Wright - Ace Attorney Trilogy|Phoenix Wright: Ace Attorney Trilogy]]\n- 2013 [[Games/P/Phoenix Wright - Ace Attorney – Dual Destinies|Phoenix Wright: Ace Attorney – Dual Destinies]]\n- 2015 [[Games/T/The Great Ace Attorney - Adventures|The Great Ace Attorney: Adventures]]\n- 2016 [[Games/P/Phoenix Wright - Ace Attorney – Spirit of Justice|Phoenix Wright: Ace Attorney – Spirit of Justice]]\n- 2017 [[Games/T/The Great Ace Attorney 2 - Resolve|The Great Ace Attorney 2: Resolve]]\n- 2024 [[Games/A/Ace Attorney Investigations Collection|Ace Attorney Investigations Collection]]",
+   "x": 420,
+   "y": 1680,
+   "width": 390,
+   "height": 530,
+   "color": "5"
+  },
+  {
+   "id": "e89bc71489c55694",
+   "type": "text",
+   "text": "## [[Series/C/Crash Bandicoot|Crash Bandicoot]]\n- 1996 [[Games/C/Crash Bandicoot (video game)|Crash Bandicoot (video game)]]\n- 1997 [[Games/C/Crash Bandicoot 2 - Cortex Strikes Back|Crash Bandicoot 2: Cortex Strikes Back]]\n- 1998 [[Games/C/Crash Bandicoot - Warped|Crash Bandicoot: Warped]]\n- 1999 [[Games/C/Crash Team Racing|Crash Team Racing]]\n- 2000 [[Games/C/Crash Bash|Crash Bash]]\n- 2001 [[Games/C/Crash Bandicoot - The Wrath of Cortex|Crash Bandicoot: The Wrath of Cortex]]\n- 2002 [[Games/C/Crash Bandicoot - The Huge Adventure|Crash Bandicoot: The Huge Adventure]]\n- 2003 [[Games/C/Crash Nitro Kart|Crash Nitro Kart]]\n- 2003 [[Games/C/Crash Nitro Kart (GBA video game)|Crash Nitro Kart (GBA video game)]]\n- 2003 [[Games/C/Crash Bandicoot 2 - N-Tranced|Crash Bandicoot 2: N-Tranced]]\n- 2004 [[Games/C/Crash Twinsanity|Crash Twinsanity]]\n- 2004 [[Games/C/Crash Bandicoot Purple and Spyro Orange|Crash Bandicoot Purple and Spyro Orange]]\n- 2005 [[Games/C/Crash Tag Team Racing|Crash Tag Team Racing]]\n- 2006 [[Games/C/Crash Boom Bang!|Crash Boom Bang!]]",
+   "x": 840,
+   "y": 1680,
+   "width": 390,
+   "height": 530,
+   "color": "4"
+  },
+  {
+   "id": "990025f48f3d5b98",
+   "type": "text",
+   "text": "## [[Series/F/Fabula Nova Crystallis Final Fantasy|Fabula Nova Crystallis Final Fantasy]]\n- 2009 [[Games/F/Final Fantasy XIII|Final Fantasy XIII]]\n- 2011 [[Games/F/Final Fantasy Type-0|Final Fantasy Type-0]]\n- 2011 [[Games/F/Final Fantasy XIII-2|Final Fantasy XIII-2]]\n- 2013 [[Games/L/Lightning Returns - Final Fantasy XIII|Lightning Returns: Final Fantasy XIII]]\n- 2014 [[Games/F/Final Fantasy Agito|Final Fantasy Agito]]\n- 2015 [[Games/F/Final Fantasy Type-0 HD|Final Fantasy Type-0 HD]]\n- 2016 [[Games/F/Final Fantasy XV|Final Fantasy XV]]\n- 2016 [[Games/F/Final Fantasy Awakening|Final Fantasy Awakening]]",
+   "x": 1260,
+   "y": 1680,
+   "width": 390,
+   "height": 530,
+   "color": "2"
+  },
+  {
+   "id": "b1037ad66d5d5fd9",
+   "type": "text",
+   "text": "## Spider-Man\n- 1982 [[Games/S/Spider-Man (1982 video game)|Spider-Man (1982 video game)]]\n- 1990 [[Games/T/The Amazing Spider-Man (handheld video game)|The Amazing Spider-Man (handheld video game)]]\n- 1992 [[Games/S/Spider-Man - Return of the Sinister Six|Spider-Man: Return of the Sinister Six]]\n- 1993 [[Games/S/Spider-Man and the X-Men in Arcade's Revenge|Spider-Man and the X-Men in Arcade's Revenge]]\n- 1994 [[Games/S/Spider-Man and Venom - Maximum Carnage|Spider-Man and Venom: Maximum Carnage]]\n- 1995 [[Games/V/Venom Spider-Man - Separation Anxiety|Venom/Spider-Man: Separation Anxiety]]\n- 1995 [[Games/T/The Amazing Spider-Man - Lethal Foes|The Amazing Spider-Man: Lethal Foes]]\n- 1996 [[Games/T/The Amazing Spider-Man - Web of Fire|The Amazing Spider-Man: Web of Fire]]\n- 2000 [[Games/S/Spider-Man (2000 video game)|Spider-Man (2000 video game)]]\n- 2001 [[Games/S/Spider-Man 2 - Enter - Electro|Spider-Man 2: Enter: Electro]]\n- 2001 [[Games/S/Spider-Man 2 - The Sinister Six|Spider-Man 2: The Sinister Six]]\n- 2001 [[Games/S/Spider-Man - Mysterio's Menace|Spider-Man: Mysterio's Menace]]\n- 2002 [[Games/S/Spider-Man (2002 video game)|Spider-Man (2002 video game)]]\n- 2004 [[Games/S/Spider-Man 2 (2004 video game)|Spider-Man 2 (2004 video game)]]",
+   "x": 1680,
+   "y": 1680,
+   "width": 390,
+   "height": 530,
+   "color": "1"
+  },
+  {
+   "id": "55e89b4776cb5414",
+   "type": "text",
+   "text": "## Far Cry\n- 2004 [[Games/F/Far Cry (video game)|Far Cry (video game)]]\n- 2005 [[Games/F/Far Cry Instincts|Far Cry Instincts]]\n- 2006 [[Games/F/Far Cry Vengeance|Far Cry Vengeance]]\n- 2008 [[Games/F/Far Cry 2|Far Cry 2]]\n- 2012 [[Games/F/Far Cry 3|Far Cry 3]]\n- 2013 [[Games/F/Far Cry 3 - Blood Dragon|Far Cry 3: Blood Dragon]]\n- 2014 [[Games/F/Far Cry 4|Far Cry 4]]\n- 2016 [[Games/F/Far Cry Primal|Far Cry Primal]]\n- 2018 [[Games/F/Far Cry 5|Far Cry 5]]\n- 2019 [[Games/F/Far Cry New Dawn|Far Cry New Dawn]]\n- 2021 [[Games/F/Far Cry 6|Far Cry 6]]",
+   "x": 2100,
+   "y": 1680,
+   "width": 390,
+   "height": 530,
+   "color": "6"
+  },
+  {
+   "id": "5c13dbde44b458bc",
+   "type": "text",
+   "text": "## Fallout\n- 1997 [[Games/F/Fallout (video game)|Fallout (video game)]]\n- 1998 [[Games/F/Fallout 2|Fallout 2]]\n- 2001 [[Games/F/Fallout Tactics - Brotherhood of Steel|Fallout Tactics: Brotherhood of Steel]]\n- 2004 [[Games/F/Fallout - Brotherhood of Steel|Fallout: Brotherhood of Steel]]\n- 2008 [[Games/F/Fallout 3|Fallout 3]]\n- 2010 [[Games/F/Fallout - New Vegas|Fallout: New Vegas]]\n- 2015 [[Games/F/Fallout 4|Fallout 4]]\n- 2015 [[Games/F/Fallout Shelter|Fallout Shelter]]\n- 2018 [[Games/F/Fallout 76|Fallout 76]]",
+   "x": 2520,
+   "y": 1680,
+   "width": 390,
+   "height": 530,
+   "color": "5"
+  },
+  {
+   "id": "0f70784cc9f45a17",
+   "type": "text",
+   "text": "## [[Series/S/Super Mario|Super Mario]]\n- 1985 [[Games/S/Super Mario Bros|Super Mario Bros.]]\n- 1986 [[Games/S/Super Mario Bros. - The Lost Levels|Super Mario Bros.: The Lost Levels]]\n- 1988 [[Games/S/Super Mario Bros. 2|Super Mario Bros. 2]]\n- 1993 [[Games/S/Super Mario All-Stars|Super Mario All-Stars]]\n- 1996 [[Games/S/Super Mario 64|Super Mario 64]]\n- 1999 [[Games/S/Super Mario Bros. Deluxe|Super Mario Bros. Deluxe]]\n- 2002 [[Games/S/Super Mario Sunshine|Super Mario Sunshine]]\n- 2004 [[Games/S/Super Mario 64 DS|Super Mario 64 DS]]\n- 2011 [[Games/S/Super Mario 3D Land|Super Mario 3D Land]]\n- 2013 [[Games/S/Super Mario 3D World|Super Mario 3D World]]\n- 2016 [[Games/S/Super Mario Run|Super Mario Run]]\n- 2020 [[Games/S/Super Mario Bros. 35|Super Mario Bros. 35]]\n- 2020 [[Games/G/Game & Watch - Super Mario Bros|Game & Watch: Super Mario Bros.]]\n- 2021 [[Games/B/Bowser's Fury|Bowser's Fury]]",
+   "x": 2940,
+   "y": 1680,
+   "width": 390,
+   "height": 530,
+   "color": "4"
+  }
+ ],
+ "edges": []
+}

@@ -1,0 +1,69 @@
+---
+type: guide
+from: "playcanvas/developer-site"
+source: "https://github.com/playcanvas/developer-site/blob/HEAD/docs/user-manual/api/project-export.md"
+licence: "MIT"
+trust: project docs
+made: build.py
+---
+
+## Route URL
+
+```none
+POST https://playcanvas.com/api/projects/:id/export
+```
+
+## Description
+
+This will allow you to download a zip export of your entire project. You can import that export from your Projects Dashboard to create a new project from it. More about importing projects [here](/user-manual/editor/projects/backup-and-export#restoring-projects).
+
+The request will start an export job and the job details will be returned in the response. You can [poll the job by id](/user-manual/api/job-get) until its status is either 'complete' or 'error'. When the job is done, its data will contain a URL to download the project export.
+
+## Example
+
+```sh
+curl -H "Authorization: Bearer {accessToken}" -H "Content-Type: application/json" -X POST -d '{"branch_id": "{branchId}"}' "https://playcanvas.com/api/projects/{projectId}/export"
+```
+
+## Parameters
+
+| Name        | Type     | Required | Default     | Description            |
+| ----------- | -------- | :------: | :---------: | ---------------------- |
+| `projectId` | `number` | ✔️       | —           | The id of the project. |
+| `branch_id` | `string` |          | Main branch | The id of the branch.  |
+
+## Response Schema
+
+```none
+Status: 201 Created
+```
+
+```json
+{
+    "id": int,
+    "created_at": date,
+    "modified_at": date,
+    "status": "running" | "complete" | "error",
+    "messages": [ list of strings ],
+    "data": {
+      "project": {
+         'id': int
+      },
+      "url": string
+    }
+}
+```
+
+## Errors
+
+| Code | Description       |
+| ---- | ----------------- |
+| 401  | Unauthorized      |
+| 403  | Forbidden         |
+| 404  | Project not found |
+| 404  | Owner not found   |
+| 429  | Too many requests |
+
+## Rate Limiting
+
+This route uses a [strict](/user-manual/api#rate-limiting) rate limit.

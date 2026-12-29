@@ -1,0 +1,43 @@
+---
+type: game
+year: 1986
+genre:
+  - "[[Metroidvania]]"
+developer:
+  - "ASCII Corporation"
+  - "Sega (SG-1000)"
+publisher:
+  - "ASCII Corporation"
+platform:
+  - "MSX"
+  - "SG-1000"
+mode:
+  - "single-player video game"
+complete: 50
+words: 256
+sources: 1
+source: "https://en.wikipedia.org/w/index.php?oldid=1377814571"
+licence: CC BY-SA 4.0
+trust: community, cited
+checked: 2026-10-01
+made: build.py
+aliases:
+  - "The Castle (video game)"
+---
+
+# The Castle (video game)
+
+***The Castle*** is a video game released by ASCII Corporation in 1985 for the FM-7 and X1 computers. It was later ported to the MSX and NEC branded personal computers, and got a single console port for the SG-1000 in 1986. The game is set within a castle containing 100 rooms, most of which contain one or more puzzles.
+
+It was followed by *[[Castlequest]]* (*Castle Excellent* in Japan). Both games are early examples of the [[Metroidvania]] genre.
+
+## Gameplay
+
+The object of the game is to navigate through the Castle to rescue the Princess. The player can push certain objects throughout the game to accomplish progress. In some rooms, the prince can only advance to the next room by aligning cement blocks, Honey Jars, Candle Cakes, and Elevator Controlling Block. Additionally, the player's progress is blocked by many doors requiring a key of the same color to unlock, and a key is removed from the player's inventory upon use. The prince must be standing on a platform next to the door to be able to unlock it, and cannot simply jump or fall and press against the door. The player can navigate the castle with the help of a map that can be obtained early in the game. The map will provide the player with a matrix of 10x10 rooms and will highlight the room in which the princess is located and the rooms that he had visited. The player must also avoid touching enemies like Knights, Bishops, Wizards, Fire Spirits, Attack Cats and Phantom Flowers.
+
+## Where the facts come from
+
+- The Castle, GameHall: <http://gamehall.uol.com.br/v10/the-castle/>
+
+---
+Text from Wikipedia, "The Castle (video game)", by its authors, [this version](https://en.wikipedia.org/w/index.php?oldid=1377814571), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Changed: made into a note, pictures, tables and reference marks left out.

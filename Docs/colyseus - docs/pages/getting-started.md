@@ -1,0 +1,72 @@
+---
+type: guide
+from: "colyseus/docs"
+source: "https://github.com/colyseus/docs/blob/HEAD/pages/getting-started.mdx"
+licence: "MIT"
+trust: project docs
+made: build.py
+---
+import { Cards, Steps } from 'nextra/components'
+import { typescript, react, unity, defold, construct3, cocos, haxe, discord, wechat, godot, gamemaker, monogame, flutter, swift, c } from '../components/icons/platforms'
+import { ServerIcon } from '@primer/octicons-react'
+import { MovedAnchors } from '../components/moved-anchors'
+
+# Getting Started
+
+<MovedAnchors map={{
+  "prerequisites": "/getting-started/server#prerequisites",
+  "backend": "/getting-started/server",
+  "create-your-colyseus-server": "/getting-started/server#create-your-colyseus-server",
+  "edit-your-room-code": "/getting-started/server#add-players-to-your-room",
+  "scaffolding-options": "/getting-started/server#scaffolding-options",
+  "presets": "/getting-started/server#presets",
+  "using-command-line-options": "/getting-started/server#using-command-line-options",
+  "frontend": "/getting-started#connect-a-client",
+}} />
+
+A Colyseus game has two parts: a server that runs your game rooms, and a client that connects to them. Set them up in this order.
+
+<Steps>
+### Create a server
+
+Scaffold a Node.js server with one command, then add a first room to it. Every client SDK below connects to this server.
+
+<Cards>
+    <Cards.Card icon={<ServerIcon />} title="Create a Server" href="/getting-started/server" />
+</Cards>
+
+### Connect a client
+
+Colyseus is unopinionated about the game engine or framework you use in the frontend. Pick the official SDK for your platform:
+
+<Cards>
+    <Cards.Card icon={typescript()} title="TypeScript" href="/getting-started/typescript" />
+    <Cards.Card icon={react()} title="React" href="/getting-started/react" />
+    <Cards.Card icon={unity()} title="Unity" href="/getting-started/unity" />
+    <Cards.Card icon={monogame()} title="MonoGame" href="/getting-started/monogame" />
+    <Cards.Card icon={godot()} title="Godot" href="/getting-started/godot" />
+    <Cards.Card icon={defold()} title="Defold Engine" href="/getting-started/defold" />
+    <Cards.Card icon={construct3()} title="Construct 3" href="/getting-started/construct3" />
+    <Cards.Card icon={gamemaker()} title="GameMaker" href="/getting-started/gamemaker" />
+    <Cards.Card icon={cocos()} title="Cocos Creator" href="/getting-started/cocos" />
+    <Cards.Card icon={haxe()} title="Haxe" href="/getting-started/haxe" />
+    <Cards.Card icon={flutter()} title="Flutter" href="/getting-started/flutter" />
+    <Cards.Card icon={swift()} title="Swift" href="/getting-started/swift" />
+    <Cards.Card icon={c()} title="Native SDK (C)" href="/getting-started/native-sdk" />
+    <Cards.Card icon={discord()} title="Discord Activity" href="/getting-started/discord-activity" />
+    <Cards.Card icon={wechat()} title="WeChat" href="/getting-started/wechat" />
+</Cards>
+</Steps>
+
+## 🤖 Using an AI coding agent
+
+Most models learned Colyseus from material older than 0.18. Without guidance, they write `colyseus.js` imports, `Room<MyState>` generics and `client.id`. The [Colyseus skill](https://github.com/colyseus/skill) keeps the agent on the current APIs and has it check your installed version before writing any Room or Schema code. Install it for Claude Code, Codex, Cursor, Gemini CLI, Copilot or any other agent that supports skills:
+
+``` bash filename="Terminal"
+npx skills add colyseus/skill            # this project
+npx skills add colyseus/skill --global   # every project
+```
+
+The skill activates on its own when a task involves Colyseus. Bundled docs cover the areas agents get wrong most (state, rooms, the client SDK, netcode), with links to the rest.
+
+Without the skill, point the agent at [llms.txt](https://docs.colyseus.io/llms.txt). Every page is also served as raw markdown: append `.md` to its URL, e.g. [`/room.md`](https://docs.colyseus.io/room.md).

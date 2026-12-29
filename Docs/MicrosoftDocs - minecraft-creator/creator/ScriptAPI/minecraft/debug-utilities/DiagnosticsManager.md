@@ -1,0 +1,113 @@
+---
+type: guide
+from: "MicrosoftDocs/minecraft-creator"
+source: "https://github.com/MicrosoftDocs/minecraft-creator/blob/HEAD/creator/ScriptAPI/minecraft/debug-utilities/DiagnosticsManager.md"
+licence: "CC BY 4.0"
+trust: project docs
+made: build.py
+---
+# DiagnosticsManager Class
+
+Manages data, display tabs and views used by the Minecraft Bedrock Debugger VS Code extension for live diagnostics.
+
+## Properties
+
+### **tabs**
+`read-only tabs: DiagnosticsTab[];`
+
+The list of currently registered diagnostic tabs (constrained to this pack).
+
+Type: [*DiagnosticsTab*](DiagnosticsTab.md)[]
+
+## Methods
+- [addTab](#addtab)
+- [containsTab](#containstab)
+- [containsView](#containsview)
+- [createTab](#createtab)
+- [createView](#createview)
+- [removeTab](#removetab)
+
+### **addTab**
+`
+addTab(tab: DiagnosticsTab): void
+`
+
+Adds an existing DiagnosticsTab instance to the live diagnostics display in the debugger
+
+#### **Parameters**
+- **tab**: [*DiagnosticsTab*](DiagnosticsTab.md)
+  
+  The DiagnosticsTab instance to add to the display.
+
+### **containsTab**
+`
+containsTab(tab: DiagnosticsTab): boolean
+`
+
+Returns whether the given tab is currently registered and used in the live diagnostics display.
+
+#### **Parameters**
+- **tab**: [*DiagnosticsTab*](DiagnosticsTab.md)
+
+**Returns** *boolean*
+
+### **containsView**
+`
+containsView(view: DiagnosticsView): boolean
+`
+
+Returns whether the given view is currently registered and used by any tab in the live diagnostics display.
+
+#### **Parameters**
+- **view**: [*DiagnosticsView*](DiagnosticsView.md)
+
+**Returns** *boolean*
+
+### **createTab**
+`
+createTab(tabName: string): DiagnosticsTab
+`
+
+Creates a new DiagnosticsTab and adds it to the live diagnostics display in the debugger
+
+#### **Parameters**
+- **tabName**: *string*
+  
+  The name of the tab for creation and display.
+
+**Returns** [*DiagnosticsTab*](DiagnosticsTab.md)
+  
+Notes:
+- This function can throw errors.
+  - Throws [*DiagnosticsError*](DiagnosticsError.md)
+
+### **createView**
+`
+createView(statName: string, options?: DiagnosticsChartViewOptions | DiagnosticsTableViewOptions): DiagnosticsView
+`
+
+Creates a new DiagnosticsView. This view will not be added to the live diagnostics display automatically, please use DiagnosticsTab.addView to do so. A tab can display multiple views, each receiving its own stats.
+
+#### **Parameters**
+- **statName**: *string*
+  
+  The name of the stats data for creation and display.
+- **options**?: [*DiagnosticsChartViewOptions*](DiagnosticsChartViewOptions.md) | [*DiagnosticsTableViewOptions*](DiagnosticsTableViewOptions.md) = `null`
+  
+  An optional set of either chart or table options to be used for modifying the display.
+
+**Returns** [*DiagnosticsView*](DiagnosticsView.md) - The newly created DiagnosticsView instance.
+  
+Notes:
+- This function can throw errors.
+  - Throws [*DiagnosticsError*](DiagnosticsError.md)
+
+### **removeTab**
+`
+removeTab(tab: DiagnosticsTab): void
+`
+
+Removes a previously registered tab from the live diagnostics display in the debugger
+
+#### **Parameters**
+- **tab**: [*DiagnosticsTab*](DiagnosticsTab.md)

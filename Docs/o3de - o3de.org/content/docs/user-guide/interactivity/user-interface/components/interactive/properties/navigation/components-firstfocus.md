@@ -1,0 +1,12 @@
+---
+type: guide
+from: "o3de/o3de.org"
+source: "https://github.com/o3de/o3de.org/blob/HEAD/content/docs/user-guide/interactivity/user-interface/components/interactive/properties/navigation/components-firstfocus.md"
+licence: "Apache 2.0 / CC BY 4.0"
+trust: project docs
+made: build.py
+---
+
+To determine which element receives first focus when a canvas is first loaded, set the **First Focus Element** in the [Canvas Properties](/docs/user-guide/interactivity/user-interface/canvases/canvas-properties). The **First Focus Element** receives focus upon canvas load when no mouse is detected. If you do not set a **First Focus Element**, or if a mouse is detected, no element has focus until the user provides direction input from a keyboard or mouse. At that point, the element closest to the top left corner of the canvas receives focus.
+
+Once an element has focus, navigation to other elements is controlled by the [navigation properties](./) defined for each interactive component.

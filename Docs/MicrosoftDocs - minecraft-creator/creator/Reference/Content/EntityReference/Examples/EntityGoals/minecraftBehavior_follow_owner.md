@@ -1,0 +1,52 @@
+---
+type: guide
+from: "MicrosoftDocs/minecraft-creator"
+source: "https://github.com/MicrosoftDocs/minecraft-creator/blob/HEAD/creator/Reference/Content/EntityReference/Examples/EntityGoals/minecraftBehavior_follow_owner.md"
+licence: "CC BY 4.0"
+trust: project docs
+made: build.py
+---
+
+# Entity Documentation - minecraft:behavior.follow_owner
+
+Allows a mob to follow the player that owns it.
+
+> [!Note]
+> Requires the entity to be marked as an owner through taming.
+
+
+## Entity Follow Owner Behavior Properties
+
+|Name       |Default Value |Type |Description |Example Values |
+|:----------|:-------------|:----|:-----------|:------------- |
+| can_teleport | true | Boolean true/false | Defines if the mob will teleport to its owner when too far away. |  | 
+| control_flags | [] | [Control Flags](#control-flags-choices) choices |  |  | 
+| ignore_vibration | false | Boolean true/false | Defines if the mob should disregard following its owner after detecting a recent vibration. |  | 
+| max_distance | 60 | Decimal number | The maximum distance the mob can be from its owner to start following it. Applicable only when "can_teleport" is set to false. |  | 
+| post_teleport_distance | 3 | Integer number | Defines how far (in blocks) the entity will be from its owner after teleporting. If not specified, it defaults to "stop_distance" + 1, allowing the entity to seamlessly resume navigation. |  | 
+| priority | 0 | Integer number | As priority approaches 0, the priority is increased. The higher the priority, the sooner this behavior will be executed as a goal. | Parrot: `3` | 
+| speed_multiplier | 1 | Decimal number | Movement speed multiplier of the mob when using this AI Goal | Parrot: `1` | 
+| start_distance | 10 | Decimal number | The minimum distance the mob must be from its owner to start following it. | Parrot: `5` | 
+| stop_distance | 2 | Decimal number | The distance at which the mob will stop following its owner. | Parrot: `1` | 
+
+### Control Flags choices
+
+|Value       |Title |Description |
+|:-----------|:-----|:-----------|
+| jump | Jump | |
+| look | Look | |
+| move | Move | |
+
+## Samples
+
+#### [Parrot](https://github.com/Mojang/bedrock-samples/tree/preview/behavior_pack/entities/parrot.json)
+
+
+```json
+"minecraft:behavior.follow_owner": {
+  "priority": 3,
+  "speed_multiplier": 1,
+  "start_distance": 5,
+  "stop_distance": 1
+}
+```

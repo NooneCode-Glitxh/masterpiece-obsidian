@@ -1,0 +1,30 @@
+---
+type: guide
+from: "MicrosoftDocs/win32"
+source: "https://github.com/MicrosoftDocs/win32/blob/HEAD/desktop-src/direct3dhlsl/dx9-graphics-reference-asm-ps-registers.md"
+licence: "CC BY 4.0"
+trust: project docs
+made: build.py
+---
+
+# Registers
+
+-   [ps\_1\_1\_\_ps\_1\_2\_\_ps\_1\_3\_\_ps\_1\_4 Registers](dx9-graphics-reference-asm-ps-registers-ps-1-x.md)
+-   [ps\_2\_0 Registers](dx9-graphics-reference-asm-ps-registers-ps-2-0.md)
+-   [ps\_2\_x Registers](dx9-graphics-reference-asm-ps-registers-ps-2-x.md)
+-   [ps\_3\_0 Registers](dx9-graphics-reference-asm-ps-registers-ps-3-0.md)
+
+## Related topics
+
+<dl> <dt>
+
+[Pixel Shaders](dx9-graphics-reference-asm-ps.md)
+</dt> </dl>
+
+ 
+
+ 
+
+
+
+

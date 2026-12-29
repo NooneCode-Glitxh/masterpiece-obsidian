@@ -1,0 +1,126 @@
+---
+type: guide
+from: "MicrosoftDocs/minecraft-creator"
+source: "https://github.com/MicrosoftDocs/minecraft-creator/blob/HEAD/creator/ScriptAPI/minecraft/debug-utilities/minecraft-debug-utilities.md"
+licence: "CC BY 4.0"
+trust: project docs
+made: build.py
+---
+# `@minecraft/debug-utilities` Module
+
+Contains debug utility functions.
+
+> [!CAUTION]
+> This module is still in pre-release.  It may change or it may be removed in future releases.
+
+## [Changelog](changelog.md)
+
+## Manifest Details
+```json
+{
+    "module_name": "@minecraft/debug-utilities",
+    "version": "1.0.0-beta.1.27.0-preview.22"
+}
+```
+This is version 1.x.x of this module, which is the latest as of version 1.27.0-beta.22 of Minecraft.
+
+## Available Versions
+- `1.0.0-beta.1.27.0-preview.22`
+
+## Enumerations
+- [DiagnosticsChartDisplayType](DiagnosticsChartDisplayType.md)
+- [DiagnosticsErrorReason](DiagnosticsErrorReason.md)
+- [DiagnosticsTableDisplayType](DiagnosticsTableDisplayType.md)
+- [ProfilerErrorReason](ProfilerErrorReason.md)
+
+## Classes
+- [DebugArrow](DebugArrow.md)
+- [DebugBox](DebugBox.md)
+- [DebugCircle](DebugCircle.md)
+- [DebugCone](DebugCone.md)
+- [DebugCylinder](DebugCylinder.md)
+- [DebugDrawer](DebugDrawer.md)
+- [DebugEllipsoid](DebugEllipsoid.md)
+- [DebugLine](DebugLine.md)
+- [DebugPyramid](DebugPyramid.md)
+- [DebugShape](DebugShape.md)
+- [DebugSphere](DebugSphere.md)
+- [DebugText](DebugText.md)
+- [DiagnosticsManager](DiagnosticsManager.md)
+- [DiagnosticsTab](DiagnosticsTab.md)
+- [DiagnosticsView](DiagnosticsView.md)
+- [ProfilerManager](ProfilerManager.md)
+
+## Interfaces
+- [DiagnosticsChartViewOptions](DiagnosticsChartViewOptions.md)
+- [DiagnosticsStat](DiagnosticsStat.md)
+- [DiagnosticsTableViewOptions](DiagnosticsTableViewOptions.md)
+- [HandleCounts](HandleCounts.md)
+- [PluginStats](PluginStats.md)
+- [RuntimeStats](RuntimeStats.md)
+
+## Errors
+- [DiagnosticsError](DiagnosticsError.md)
+- [ProfilerError](ProfilerError.md)
+
+## Functions
+
+### **collectPluginStats**
+`
+collectPluginStats(): PluginStats
+`
+
+Collect type usage stats for each active script plugin/add-on.
+
+**Returns** [*PluginStats*](PluginStats.md) - PluginStats object.
+
+### **collectRuntimeStats**
+`
+collectRuntimeStats(): RuntimeStats
+`
+
+Collect memory stats for script runtimes.
+
+**Returns** [*RuntimeStats*](RuntimeStats.md) - RuntimeStats object.
+
+### **disableWatchdogTimingWarnings**
+`
+disableWatchdogTimingWarnings(disable: boolean): void
+`
+
+Disable watchdog slow and spike warnings per plugin.
+
+#### **Parameters**
+- **disable**: *boolean*
+  
+  Flag to disable or re-enable warnings.
+  
+Notes:
+- This function can throw errors.
+
+## Objects
+  
+### **debugDrawer**
+`static read-only debugDrawer: DebugDrawer;`
+
+Debug Drawing class used to allow adding and removing wireframe shapes in world space.
+
+Type: [*DebugDrawer*](DebugDrawer.md)
+  
+### **diagnosticsManager**
+`static read-only diagnosticsManager: DiagnosticsManager;`
+
+Manages data, display tabs and views used by the Minecraft Bedrock Debugger VS Code extension for live diagnostics.
+
+Type: [*DiagnosticsManager*](DiagnosticsManager.md)
+  
+### **profilerManager**
+`static read-only profilerManager: ProfilerManager;`
+
+Manager for the profiler. Use the profilerManager object to emit messages and callback scopes into both engine profiler captures and active script CPU-profile captures. Native annotations use the engine profiler at the Dev annotation level..
+
+Type: [*ProfilerManager*](ProfilerManager.md)
+
+## Peer Dependencies
+- [`@minecraft/common`](../../../scriptapi/minecraft/common/minecraft-common.md)
+- [`@minecraft/server`](../../../scriptapi/minecraft/server/minecraft-server.md)

@@ -1,0 +1,33 @@
+---
+type: guide
+from: "stride3d/stride-docs"
+source: "https://github.com/stride3d/stride-docs/blob/HEAD/en/manual/get-started/next-steps.md"
+licence: "MIT"
+trust: project docs
+made: build.py
+---
+# Next steps
+
+Congratulations, by this point you should have everything to get yourself started with Stride!
+
+The best way of learning more about the engine is to **just start making something**. Alternatively, you can check out one of the [built-in examples](create-a-project.md) or those provided [by the community](../../community-resources/example-projects.md).
+
+In case you **get confused by certain terminology**, you can check out the [glossary](../glossary/index.md), which contains a list of all terms used in the documentation and the engine. 
+
+## Learn more about Game Studio
+
+If you want to learn more about how to use Game Studio, check out the [Game Studio](../game-studio/index.md) section of the manual.
+
+## Get started with scripting
+
+If you want to learn more about how to write scripts for Stride, check out the [Scripts](../scripts/index.md) section of the manual.
+
+For API reference, refer to the [API](../../api/index.md).
+
+## Get started with graphics
+
+For general information about how graphics work in Stride, check out the [Graphics](../graphics/index.md) section of the manual.
+
+Other sections that might be useful are [Animation](../animation/index.md) and [Particles](../particles/index.md).
+
+For 2D, it's also a good idea to check out [Sprites](../sprites/index.md).

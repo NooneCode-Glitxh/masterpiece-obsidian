@@ -1,0 +1,70 @@
+---
+type: game
+year: 1983
+genre:
+  - "[[Puzzle video game|puzzle video game]]"
+developer:
+  - "[[Electronic Arts]]"
+publisher:
+  - "[[Electronic Arts]]"
+platform:
+  - "Commodore 64"
+designer:
+  - "David Maynard"
+mode:
+  - "Single-player"
+complete: 80
+words: 563
+sources: 12
+source: "https://en.wikipedia.org/w/index.php?oldid=1365069007"
+licence: CC BY-SA 4.0
+trust: community, cited
+checked: 2026-07-20
+made: build.py
+aliases:
+  - "Worms?"
+---
+
+# Worms?
+
+***Worms?*** is a [[Puzzle video game|puzzle video game]] written by David Maynard for Atari 8-bit computers and ported to the Commodore 64. It was released in 1983 as one of the first publications from [[Electronic Arts]]. *Worms?* is an interactive version of *Paterson's Worms*.
+
+Maynard later worked on the 8-bit word processor from Electronic Arts, Cut & Paste. On March 17, 2021, the source code of *Worms?* was published with the MIT License.
+
+## Gameplay
+
+The game is abstract, like *Conway's Game of Life.* However, the player's ostensible goal is to optimally program one or more worms (each a sort of cellular automaton) to grow and survive as long as possible. The game area is divided up into hexagonal cells, and the worms are programmed to move in a particular direction for each combination of filled-in and empty frame segments in their immediate vicinity. The player needs to give the worm progressively less input, and more moves by the worm results in a familiar situation for which the worm has already been trained. As the worms move, they generate aleatoric music.
+
+## Development
+
+David Maynard developed the game for his Atari 800 in the fig-Forth variant of the Forth programming language and using the book *De Re Atari* to understand the hardware. When he finished the game, in late 1982, it was titled *Sumo Worms*. After [[Epyx]] declined to publish it, *Worms?* was accepted by Electronic Arts, who also hired him as one of the company's first two engineers and eleventh employee overall.
+
+## Reception
+
+Allen Doum reviewed the game for *Computer Gaming World*, stating that "*Worms?* can be played competitively, either by teams or individuals or can be used solitaire as a pattern drawing puzzle. Its sound and graphics are excellent, and some of the graphics elements and the speed of the game can be varied." Orson Scott Card in *Compute!* gave complimentary reviews to the EA games *Worms?*, *[[M.U.L.E|M.U.L.E.]]*, and *[[Archon - The Light and the Dark|Archon: The Light and the Dark]]*. He said of the trio that "they are original; they do what they set out to do very, very well; they allow the player to take part in the creativity; they do things that only computers can do". William Michael Brown for *Electronic Fun with Computers & Games* praised its originality and rated it 3 out of 4, because he said it is not for everyone.
+
+Leo Laporte wrote in *Hi-Res* said that *Worms?* was "Very nice, very pretty, very boring [...] I've been playing with this program for two weeks. It hasn't gotten any more interesting". *Compute!'s Gazette*'s reviewer called *Worms?* for the Commodore 64 "one of the most fascinating games I've played in a long time. It's so different from anything else that it quickly captivated me. *Worms?* tournaments become popular among the staff of *Compute!* ... [It] is as much fun to watch as it is to play". He added that part of its appeal was that "The game is hard to master. It's easy to play, but seems almost impossible to play well time after time".
+
+In May 1988, *Compute!* listed it as one of "Our Favorite Games", writing that four years after its introduction "*Worms?* is still in a class by itself [requiring] a sense of strategy as well as proficiency at joystick maneuvers".
+
+## Legacy
+
+In August 2019, Maynard launched a variant of the *Worms?* concept as the [[Browser game|browser game]] *DARWORMS*.
+
+## Where the facts come from
+
+- Mails here: <https://twitter.com/KaySavetz/status/1368969548880171008>
+- Availability Update, Computer Entertainer: <https://archive.gamehistory.org/item/d106b023-bc44-4b0f-bd50-24264c8b010a>
+- Worms?, Atari Compendium: <https://www.ataricompendium.com/archives/reviews/800/worms/worms.html>
+- Software Artist 1982 vs Today: <https://davidsmaynard.com/software-artist-1982-vs-today/>
+- Home Computer Games Grow Up, Compute!: <https://www.atarimagazines.com/compute/issue42/gamesgrowup.php>
+- Game Reviews: Worms?, Electronic Fun with Computers & Games: <https://archive.org/details/electronic-fun-with-computers-and-games-volume-1-number-11-september-1983/page/n61/mode/2up?view=theater>
+- M.U.L.E., Hi-Res: <https://www.atarimagazines.com/hi-res/v1n4/reviews.php>
+- Worms? For The 64, Compute!s Gazette: <https://archive.org/stream/1984-06-computegazette/Compute_Gazette_Issue_12_1984_Jun#page/n69/mode/2up>
+- Our Favorite Games, Compute!: <https://archive.org/stream/1988-05-compute-magazine/Compute_Issue_096_1988_May#page/n13/mode/2up>
+- Announcing the Official Launch of Darworm: <https://davidsmaynard.com/darworms/>
+- 30 years ago Electronic Arts shipped its first batch of five games, Polygon (website): <https://www.polygon.com/2013/5/21/4351144/30-years-ago-electronic-arts-shipped-its-first-batch-of-five-games/>
+- The Giant List of Classic Game Programmers: <https://dadgum.com/giantlist/>
+
+---
+Text from Wikipedia, "Worms?", by its authors, [this version](https://en.wikipedia.org/w/index.php?oldid=1365069007), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Changed: made into a note, pictures, tables and reference marks left out.

@@ -1,0 +1,59 @@
+---
+type: guide
+from: "colyseus/docs"
+source: "https://github.com/colyseus/docs/blob/HEAD/pages/learn/examples/defold.mdx"
+licence: "MIT"
+trust: project docs
+made: build.py
+---
+import { Callout, Table, Td, Th, Tr } from 'nextra/components';
+
+# Defold Engine Examples
+
+<Callout type="warning">
+    Submit your own examples! Click "Edit this page" on the sidebar and create a pull-request..
+</Callout>
+
+<Table>
+  <thead>
+    <Tr>
+      <Th>Preview</Th>
+      <Th>Name + Description</Th>
+    </Tr>
+  </thead>
+  <tbody>
+    <Tr>
+      <Td>![Multiplayer Platformer](/examples/defold/platformer.webp)</Td>
+      <Td>
+        **Multiplayer Platformer** - Colyseus 0.18: 3D platformer with client-side physics and predicted coin pickups, on a server authoritative over rounds and falling platforms.
+
+        - [Play →](https://colyseus.io/defold-platformer-game/)
+        - [GitHub →](https://github.com/colyseus/defold-platformer-game)
+      </Td>
+    </Tr>
+    <Tr>
+      <Td>![Tic-Tac-Toe](/examples/pixijs/tic-tac-toe.webp)</Td>
+      <Td>
+        **Tic-Tac-Toe** - Colyseus 0.16: Turn-based Multiplayer Example
+
+        [GitHub →](https://github.com/colyseus/demo-tic-tac-toe/tree/master/defold)
+      </Td>
+    </Tr>
+    <Tr>
+      <Td>![Realtime Multiplayer Example preview](https://cdn.jsdelivr.net/gh/paweljarosz/defold-realtime-colyseus@master/media/example.gif)</Td>
+      <Td>
+        **Realtime Multiplayer Example** - Defold Realtime Multiplayer example using Colyseus
+
+        [GitHub →](https://github.com/paweljarosz/defold-realtime-colyseus)
+      </Td>
+    </Tr>
+    <Tr>
+      <Td>![Card Game Template](/examples/defold/sominator.jpg)</Td>
+      <Td>
+        **Card Game Template** - 2D multiplayer card game templates in Unity, Phaser, Defold, and Godot, using Colyseus for the server backend.
+
+        [GitHub →](https://github.com/sominator/colyseus-2d-multiplayer-card-game-templates)
+      </Td>
+    </Tr>
+  </tbody>
+</Table>

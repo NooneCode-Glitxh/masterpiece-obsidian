@@ -1,0 +1,68 @@
+---
+type: guide
+from: "MicrosoftDocs/playfab-docs"
+source: "https://github.com/MicrosoftDocs/playfab-docs/blob/HEAD/playfab-docs/multiplayer/networking/xblreference/structs/partyxblgetentityidsfromxboxliveuseridscompletedstatechange.md"
+licence: "CC BY 4.0"
+trust: project docs
+made: build.py
+---
+
+# PartyXblGetEntityIdsFromXboxLiveUserIdsCompletedStateChange  
+
+Information specific to the *GetEntityIdsFromXboxLiveUserIdsCompleted* type of state change.  
+
+## Syntax  
+  
+```cpp
+struct PartyXblGetEntityIdsFromXboxLiveUserIdsCompletedStateChange : PartyXblStateChange {  
+    PartyXblStateChangeResult result;  
+    PartyError errorDetail;  
+    PartyString xboxLiveSandbox;  
+    PartyXblLocalChatUser* localChatUser;  
+    void* asyncIdentifier;  
+    uint32_t entityIdMappingCount;  
+    const PartyXblXboxUserIdToPlayFabEntityIdMapping* entityIdMappings;  
+}  
+```
+  
+### Members  
+  
+**`result`** &nbsp; [PartyXblStateChangeResult](../enums/partyxblstatechangeresult.md)  
+  
+Indicates that the operation succeeded or the reason that it failed.
+  
+**`errorDetail`** &nbsp; [PartyError](../../reference/typedefs.md)  
+  
+A diagnostic value providing additional troubleshooting information regarding any potential error condition.
+  
+**`xboxLiveSandbox`** &nbsp; [PartyString](../../reference/typedefs.md)  
+  
+The device's Xbox Live sandbox which was used for this operation.
+  
+**`localChatUser`** &nbsp; [PartyXblLocalChatUser](../classes/PartyXblLocalChatUser/partyxbllocalchatuser.md)*  
+  
+The local chat user that was used to communicate with PlayFab.
+  
+**`asyncIdentifier`** &nbsp; void*  
+  
+The async identifier provided to the call associated with this state change.
+  
+**`entityIdMappingCount`** &nbsp; uint32_t  
+  
+The number of Xbox Live User Id to PlayFab Entity Id mappings.
+  
+**`entityIdMappings`** &nbsp; const [PartyXblXboxUserIdToPlayFabEntityIdMapping](partyxblxboxuseridtoplayfabentityidmapping.md)*  
+*array of size `entityIdMappingCount`*  
+  
+A list of Xbox Live User Id to PlayFab Entity Id mappings.
+  
+  
+## Requirements  
+  
+**Header:** PartyXboxLive.h
+  
+## See also  
+[PartyXboxLive members](../partyxboxlive_members.md)  
+
+  
+  

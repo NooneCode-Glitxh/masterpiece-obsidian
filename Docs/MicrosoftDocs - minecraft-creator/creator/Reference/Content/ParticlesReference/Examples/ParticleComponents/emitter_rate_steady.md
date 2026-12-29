@@ -1,0 +1,35 @@
+---
+type: guide
+from: "MicrosoftDocs/minecraft-creator"
+source: "https://github.com/MicrosoftDocs/minecraft-creator/blob/HEAD/creator/Reference/Content/ParticlesReference/Examples/ParticleComponents/emitter_rate_steady.md"
+licence: "CC BY 4.0"
+trust: project docs
+made: build.py
+---
+
+# Particles Documentation - minecraft:emitter_rate_steady
+
+Continuously spawns particles at a consistent rate over time. The spawn_rate controls how many particles appear per second, while max_particles limits the total active count. This is the most common emission mode, used for ongoing effects like torch flames, mob auras, weather effects, potion bubbles, and ambient environmental particles.
+
+
+## Client Particles Emitter Rate Steady Properties
+
+|Name       |Default Value |Type |Description |
+|:----------|:-------------|:----|:-----------|
+| max_particles | *not set* | Molang | The maximum number of particles that can exist at once. Can be a number or Molang expression. | 
+| max_particles (as Named set of objects) | *not set* | Key/item pairs of [Max Particles (Legacy Molang Expression)](#legacy-molang-expression) items |  | 
+| max_particles (as Decimal number) | *not set* | Decimal number |  | 
+| spawn_rate | *not set* | Molang | The number of particles to spawn per second. Can be a number or Molang expression. | 
+| spawn_rate (as Named set of objects) | *not set* | Key/item pairs of [Spawn Rate (Legacy Molang Expression)](#legacy-molang-expression) items |  | 
+| spawn_rate (as Decimal number) | *not set* | Decimal number |  | 
+
+### Legacy Molang Expression
+
+#### Legacy Molang Expression Properties
+
+**JSON path:** `max_particles`
+
+|Name       |Default Value |Type |Description |
+|:----------|:-------------|:----|:-----------|
+| expression | *not set* | String |  | 
+| version | *not set* | Integer number |  | 

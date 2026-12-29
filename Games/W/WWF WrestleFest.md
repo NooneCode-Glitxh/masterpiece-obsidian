@@ -1,0 +1,71 @@
+---
+type: game
+year: 2012
+genre:
+  - "[[Sports video game|sports video game]]"
+developer:
+  - "[[THQ]]"
+  - "[[Technōs Japan]]"
+publisher:
+  - "WWE"
+platform:
+  - "PlayStation Portable"
+  - "arcade video game machine"
+mode:
+  - "single-player video game"
+  - "multiplayer video game"
+complete: 80
+words: 636
+sources: 16
+source: "https://en.wikipedia.org/w/index.php?oldid=1385488439"
+licence: CC BY-SA 4.0
+trust: community, cited
+checked: 2026-11-13
+made: build.py
+aliases:
+  - "WWF WrestleFest"
+---
+
+# WWF WrestleFest
+
+***WWF WrestleFest*** is a professional wrestling video game developed and released by [[Technōs Japan]] for arcades in 1991, featuring stars of the World Wrestling Federation (WWF). The game was distributed by Technōs in Japan and North America, and by Tecmo in Japan, Europe and Australasia. It is the sequel to Technōs' previous WWF game, *[[WWF Superstars]]*. Compared to *Superstars*, *WrestleFest* adds a variety of different wrestlers to the roster as well as enhanced graphics and sound. There are more voice samples, including commentary and pre-match introductions by WWF ring announcer Mike McGuirk. The voiced cut scenes featuring Gene Okerlund from *Superstars* returned as well.
+
+In February 2012, THQ released a [[Video game remake|remake]] of the game for iOS featuring both current and former wrestlers, retitled ***WWE WrestleFest***.
+
+## Gameplay
+
+Just like its predecessor, *WrestleFest* simulates professional wrestling matches. The game adds support for up to four simultaneous players and the ability to insert more credits into the machine to buy energy. Two modes of play are available. In the new Royal Rumble mode, the player picks one superstar and takes him through a Royal Rumble match. In Saturday Night's Main Event mode, the player must pick two wrestlers to form a tag team and take them through a series of matches, including a title match with the Legion of Doom. In this mode, players can perform numerous double team moves. Additionally, after a team member has been on the apron for a certain length of time, they will "power up", temporarily giving them the ability to win all grapples and inflict more damage than usual.
+
+The game features ten selectable wrestlers. Hulk Hogan, Ultimate Warrior, Ted DiBiase and Big Boss Man return from *WWF Superstars*. Jake "The Snake" Roberts, Earthquake, Mr. Perfect, Sgt. Slaughter, Demolition Smash, and Demolition Crush, are available as new superstars, with The Legion of Doom (Hawk and Animal) making an appearance as a non-selectable boss tag team champions. Each wrestler has their own signature maneuvers.
+
+## Reception
+
+In North America, *RePlay* reported *WWF WrestleFest* to be the second most-popular arcade game of the month in October 1991. It went on to be the highest-grossing arcade conversion kit of 1992 in the United States, according to the Amusement & Music Operators Association (AMOA). In Japan, *Game Machine* listed *WWF WrestleFest* on their December 1, 1991 issue as being the third most-popular arcade at the time.
+
+*Zero* gave the game a 3 out of 5. While critical to the graphics being cartoony, they praised its gameplay. *Sinclair User* rated the game with an 88% score, citing the game's variety of characters and high [[Replay value|replay value]]. *Computer and Video Games* also gave the game a positive review, describing the gameplay as enjoyable.
+
+*Sinclair User* magazine awarded it "Best Beat'Em Up Game" in 1991, along with [[Konami]]'s *[[Vendetta (1991 video game)|Vendetta]]*.
+
+## Follow-up titles
+
+THQ released a [[Video game remake|remake]] of the game for iOS under the title *WWE WrestleFest* in February 2012. The remake introduced a roster composed of more contemporary WWE stars such as The Undertaker, John Cena, Randy Orton and Rey Mysterio, along with former performers including The Rock, Stone Cold Steve Austin, Jake Roberts and Randy Savage. In addition to the return of the Saturday Night's Main Event and Royal Rumble game modes, the remake also featured standard one-on-one, tag team, steel cage and gauntlet match types, along with online multiplayer. The game also included "Road to WrestleMania" mode, where the players could go through a series of matches to try to win various WWE titles. A series of [[Downloadable content|downloadable content]] packs were released for the game, featuring additional wrestlers and arenas. Versions for the PlayStation 3, Xbox 360 and Android were also announced, but never released.
+
+The 2021 title *[[RetroMania Wrestling]]* was heavily inspired by *WrestleFest* and was also promoted as a successor to the original arcade game.
+
+## Where the facts come from
+
+- アーケードTVゲームリスト国内•海外編(1971–2005), Amusement News Agency: <https://archive.org/details/ArcadeGameList1971-2005/page/n50/mode/1up>
+- Rasslin Goes Mobile Next Week With WWE WrestleFest, Kotaku: <http://www.kotaku.com.au/2012/02/rasslin-goes-mobile-next-week-with-wwe-wrestlefest/>
+- Bring It Back!: "WWE WrestleFest"", WWE: <http://www.wwe.com/inside/wwefeaturepage/bring-it-back-wwe-wrestlefest>
+- WWF Wrestlefest operators manual, p.6: <http://arcadeconnection.serverbox.org/schema/wrestlefest.pdf>
+- WWF WrestleFest - Review, AllGame: <http://www.allgame.com/game.php?id=11594&tab=review>
+- Kill Zone - WWF Wrestlefest, Game Zone: <https://archive.org/stream/game-zone-02#page/74/mode/1up>
+- Coin Ops - WWF WrestleFest (Technos), Sinclair User: <https://archive.org/stream/sinclair-user-magazine-119#page/n53/mode/1up>
+- Dosh Eaters: WWF WrestleFest (Data East/50p a go/£1 for 3 creds), Zero (video game magazine): <https://archive.org/stream/zero-magazine-26#page/n91/mode/1up>
+- Coin Ops, Sinclair User: <https://archive.org/details/sinclair-user-magazine-117/page/n61>
+- Banquet Hoedown! Game Awards, RePlay: <https://archive.org/details/re-play-volume-18-issue-no.-2-november-1992-600DPI/RePlay%20-%20Volume%2018%2C%20Issue%20No.%202%20-%20November%201992/page/78/mode/2up>
+- Arcade Action - WWF, Computer and Video Games: <https://archive.org/stream/Computer_Video_Games_Issue_122_1992-01_EMAP_Publishing_GB#page/n97/mode/1up>
+- Its back! THQs WWE WrestleFest arrives in Apples app store, WWE: <http://www.wwe.com/inside/thq/wwe-wrestlefest-thq-game-iphone-ipad>
+
+---
+Text from Wikipedia, "WWF WrestleFest", by its authors, [this version](https://en.wikipedia.org/w/index.php?oldid=1385488439), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Changed: made into a note, pictures, tables and reference marks left out.

@@ -1,0 +1,116 @@
+---
+type: guide
+from: "playcanvas/developer-site"
+source: "https://github.com/playcanvas/developer-site/blob/HEAD/docs/user-manual/react/index.mdx"
+licence: "MIT"
+trust: project docs
+made: build.py
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import PlayCanvasReactExample from '@site/src/components/playcanvas-react/PlayCanvasReactExample';
+
+[@playcanvas/react](https://github.com/playcanvas/react) brings PlayCanvas to the React ecosystem. It provides a declarative, component-based approach to building interactive 3D applications using familiar React patterns and a powerful ECS architecture. It's a thin wrapper around PlayCanvas - a batteries-included library for building interactive 3D content in React.
+
+<PlayCanvasReactExample />
+
+<div className='flex py-1 font-bold mb-2'>
+  <a href="./getting-started">
+    <div className='tablet'>
+      <span>Getting Started →</span>
+    </div>
+  </a>  
+  <a href="https://github.com/playcanvas/react" className='foreground underline' target="_blank">View on GitHub ↗</a>
+</div>
+
+## How does it Work?
+
+PlayCanvas has a powerful ECS architecture that aligns perfectly with React's declarative nature. You create Entities, add Components to them, and load assets. That's it. No more worrying about the underlying engine, just build your scene.
+
+Here's how you load and render a 3D model and create an orbit camera.
+
+```tsx
+export const Lambo = () => {
+  // Load an asset
+  const { asset: model } = useModel('/assets/lambo.glb');
+
+  // If the asset is not loaded, return null
+  if (!model) return null;
+
+  return <>    
+    {/* create and position a camera entity */}
+    <Entity name='camera' position={[4, 1, 4]}>
+      {/* Add a camera component */}
+      <Camera clearColor='#090707' fov={28} />
+      {/* Add an orbit controls component */}
+      <OrbitControls zoomRange={[3, 6]} pitchRange={[-90, -5]}/>
+    </Entity>
+
+    {/* render the asset */}
+    <Render type='asset' asset={model}/>
+  </>
+}
+```
+
+## Full Engine Power, React Simplicity
+
+PlayCanvas React gives you access to the **entire** PlayCanvas Engine - no third-party libraries required. If it's possible in PlayCanvas, it's possible in PlayCanvas React.
+
+On top of that, PlayCanvas React adds a set of **React-first features** to make development faster and more ergonomic:
+
+- **Asset Loading** – React-style asset loading with Suspense. Fine-grained control over when and how assets are fetched.
+- **Pointer Events** – Familiar event bubbling for clicks, drags and gestures. Attach listeners to any entity and handle events naturally.
+- **Physics** – Lazy-loaded physics engine that integrates cleanly with React's lifecycle.
+- **Hooks** – Convenient hooks for engine events, materials, asset state and more.
+
+## Getting Started
+
+Follow our [Getting Started](./getting-started/) guide which will walk you through your first PlayCanvas React project.
+
+Alternatively, you can spin up a new project in seconds with our [StackBlitz template](https://playcanvas-react.vercel.app/new)
+
+## Examples
+
+But less talking, more doing. Here are a couple of examples you can try with PlayCanvas React:
+
+<div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '20px', marginBottom: '40px' }}>
+  <a
+    href="/user-manual/react/examples/physics"
+    style={{ display: 'block', color: 'inherit', textDecoration: 'none' }}
+  >
+    <img
+      src="/img/user-manual/react/physics.webp"
+      alt="Physics Example"
+      style={{ width: '100%', height: '200px', objectFit: 'cover', borderRadius: '8px' }}
+    />
+    <div style={{ marginTop: '12px' }}>
+      <div style={{ fontWeight: 700 }}>Physics</div>
+      <div style={{ opacity: 0.8 }}>Disturb rigid bodies in zero gravity.</div>
+    </div>
+  </a>
+  <a
+    href="https://stackblitz.com/edit/pc-react-tick-tock?file=src%2FScene.tsx"
+    style={{ display: 'block', color: 'inherit', textDecoration: 'none' }}
+  >
+    <img
+      src="/img/user-manual/react/clock.webp"
+      alt="Clock Example"
+      style={{ width: '100%', height: '200px', objectFit: 'cover', borderRadius: '8px' }}
+    />
+    <div style={{ marginTop: '12px' }}>
+      <div style={{ fontWeight: 700 }}>Clock</div>
+      <div style={{ opacity: 0.8 }}>Open a simple PlayCanvas React template in StackBlitz.</div>
+    </div>
+  </a>
+</div>
+
+## Learn More
+
+- [Getting Started Guide](./getting-started/) - Set up your first project
+- [Building a Scene](./building-a-scene) - Learn the fundamentals of scene composition
+- [Features Showcase](https://playcanvas-react.vercel.app/docs#features) - Explore all capabilities
+- [Interactive Playground](https://playcanvas-react.vercel.app/examples) - Learn by doing
+- [API Reference](https://playcanvas-react.vercel.app/docs/api) - Complete component documentation
+
+Explore the [official documentation](https://playcanvas-react.vercel.app/docs) or browse the [GitHub repository](https://github.com/playcanvas/react) for more.

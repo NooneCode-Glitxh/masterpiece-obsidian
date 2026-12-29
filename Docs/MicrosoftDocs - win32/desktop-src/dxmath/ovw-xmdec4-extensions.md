@@ -1,0 +1,44 @@
+---
+type: guide
+from: "MicrosoftDocs/win32"
+source: "https://github.com/MicrosoftDocs/win32/blob/HEAD/desktop-src/dxmath/ovw-xmdec4-extensions.md"
+licence: "CC BY 4.0"
+trust: project docs
+made: build.py
+---
+
+# XMDEC4 Extensions
+
+[**XMDEC4**](/windows/win32/api/directxpackedvector/ns-directxpackedvector-xmdec4)describes a 4D vector with x-,y-, and z- components represented as 10 bit signed integer values, and the w-component as a 2 bit signed integer value.
+
+> [!Note]  
+> The features listed here are only available when developing with C++.
+
+ 
+
+## In this section
+
+
+
+| Topic                                                   | Description                                  |
+|---------------------------------------------------------|----------------------------------------------|
+| [**XMDEC4 Constructors**](xmdec4-ctor.md)<br/>   | Constructors exposed by `XMDEC4`.<br/> |
+| [XMDEC4 Operators](ovw-xmdec4-operators.md)<br/> | Operators exposed by `XMDEC4`.<br/>    |
+
+
+
+ 
+
+## Related topics
+
+<dl> <dt>
+
+**Reference**
+</dt> <dt>
+
+[**XMDEC4**](/windows/win32/api/directxpackedvector/ns-directxpackedvector-xmdec4)
+</dt> </dl>
+
+ 
+
+ 

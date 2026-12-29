@@ -1,0 +1,192 @@
+---
+type: idea
+words: 1377
+sources: 3
+source: "https://en.wikipedia.org/w/index.php?oldid=1392637713"
+licence: CC BY-SA 4.0
+trust: community, cited
+checked: 2026-12-21
+made: build.py
+aliases:
+  - "Specular highlight"
+image: "https://upload.wikimedia.org/wikipedia/commons/c/cd/Specular_highlight.jpg"
+---
+
+# Specular highlight
+
+![Specular highlight|360](https://upload.wikimedia.org/wikipedia/commons/c/cd/Specular_highlight.jpg)
+*Picture and its licence: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Specular_highlight.jpg)*
+
+A **specular highlight** is the bright spot of light that appears on shiny objects when illuminated (for example, see image on right). Specular highlights are important in 3D computer graphics, as they provide a strong visual cue for the shape of an object and its location with respect to light sources in the scene.
+
+## Microfacets
+
+The term *specular* means that light is perfectly reflected in a mirror-like way from the light source to the viewer. Specular reflection is visible only where the surface normal is oriented precisely halfway between the direction of incoming light and the direction of the viewer; this is called the **half-angle** direction because it bisects (divides into halves) the angle between the incoming light and the viewer. Thus, a specularly reflecting surface would show a specular highlight as the perfectly sharp reflected image of a light source. However, many shiny objects show blurred specular highlights.
+
+This can be explained by the existence of **microfacets**. We assume that surfaces that are not perfectly smooth are composed of many very tiny facets, each of which is a perfect specular reflector. These microfacets have normals that are distributed about the normal of the approximating smooth surface. The degree to which microfacet normals differ from the smooth surface normal is determined by the roughness of the surface. At points on the object where the smooth normal is close to the half-angle direction, many of the microfacets point in the half-angle direction and so the specular highlight is bright. As one moves away from the center of the highlight, the smooth normal and the half-angle direction get farther apart; the number of microfacets oriented in the half-angle direction falls, and so the intensity of the highlight falls off to zero.
+
+The specular highlight often reflects the color of the light source, not the color of the reflecting object. This is because many materials have a thin layer of clear material above the surface of the pigmented material. For example, plastic is made up of tiny beads of color suspended in a clear polymer and human skin often has a thin layer of oil or sweat above the pigmented cells. Such materials will show specular highlights in which all parts of the color spectrum are reflected equally. On metallic materials such as gold the color of the specular highlight will reflect the color of the material.
+
+## Models
+
+A number of different models exist to predict the distribution of microfacets. Most assume that the microfacet normals are distributed evenly around the normal; these models are called **isotropic**. If microfacets are distributed with a preference for a certain direction along the surface, the distribution is **anisotropic**.
+
+NOTE: In most equations, when it says it means
+
+### Phong distribution
+
+In the [[Phong reflection model]], the intensity of the specular highlight is calculated as:
+
+Where *R* is the mirror reflection of the light vector off the surface, and *V* is the viewpoint vector.
+
+In the Blinn–Phong shading model, the intensity of a specular highlight is calculated as:
+
+Where *N* is the smooth surface normal and *H* is the half-angle direction (the direction vector midway between *L*, the vector to the light, and *V*, the viewpoint vector).
+
+The number *n* is called the Phong exponent, and is a user-chosen value that controls the apparent smoothness of the surface. These equations imply that the distribution of microfacet normals is an approximately Gaussian distribution (for large ), or approximately Pearson type II distribution, of the corresponding angle. While this is a useful heuristic and produces believable results, it is not a physically based model.
+
+Another similar formula, but only calculated differently:
+
+where **R** is an eye reflection vector, **E** is an eye vector (view vector), **N** is surface normal vector. All vectors are normalized . **L** is a light vector. For example, then:
+
+Approximate formula is this:
+
+If vector **H** is normalized then
+
+### Gaussian distribution
+
+A slightly better model of microfacet distribution can be created using a Gaussian distribution. The usual function calculates specular highlight intensity as:
+
+where *m* is a constant between 0 and 1 that controls the apparent smoothness of the surface.
+
+### Beckmann distribution
+
+A physically based model of microfacet distribution is the Beckmann distribution:
+
+where  is the rms slope of the surface microfacets (the roughness of the material). Compared to the empirical models above, this function "gives the absolute magnitude of the reflectance without introducing arbitrary constants; the disadvantage is that it requires more computation".
+
+However, this model can be simplified since .
+
+Also note that the product of and a surface distribution function is normalized over the half-sphere which
+
+is obeyed by this function.
+
+### Heidrich–Seidel anisotropic distribution
+
+The Heidrich–Seidel. distribution is a simple anisotropic distribution, based on the Phong model. It can be used to model surfaces that have small parallel grooves or fibers, such as brushed metal, satin, and hair.
+
+#### Parameters
+
+Input parameters:
+- *D* = Thread direction ( In original papers this appears as *T* )
+- *s* = Shininess exponent. Values are between 0 and infinity
+- *N* = Real surface normal
+- *L* = Vector from point to light
+- *V* = Vector from point to viewer
+- *T* = Thread direction based on real surface normal.
+- *P* = Projection of vector L onto plane with normal T ( in original paper this appears as *N*' ).
+- *R* = Reflected incoming light ray against *T*. Incoming light ray is equal to negative *L*.
+
+All vectors are unit.
+
+#### Conditions
+
+If some of the conditions are not satisfied from the list then the color is zero
+
+-
+-
+-
+
+Note: This list is not optimized.
+
+#### Formula
+
+First we need to correct the original direction of the fiber *D* to be perpendicular to the real surface normal *N*.
+
+This can be done by projecting the fiber direction on to a plane with normal *N*:
+
+It is assumed that the fiber is cylindrical. Note the fact that the normal of the fiber depends on the light position.
+
+The normal of the fiber at given point is:
+
+The reflected ray needed for specular calculation:
+
+#### Optimization
+
+Calculation of *R* and *P* are expensive operations. To avoid their calculation, the original formula can be rewritten in the following form:
+
+##### Specular
+
+#### Comments
+
+*T* can be observed as a bump normal, and after that it is possible to apply other BRDFs than Phong.
+
+The anisotropic should be used in conjunction with an isotropic distribution like a Phong distribution to produce the correct specular highlight
+
+### Ward anisotropic distribution
+
+The Ward anisotropic distribution uses two user-controllable parameters *αx* and *αy* to control the anisotropy. If the two parameters are equal, then an isotropic highlight results. The specular term in the distribution is:
+
+The specular term is zero if *N*·*L* &lt; 0 or *N*·*V* &lt; 0. All vectors are unit vectors. The vector *V* is the viewing direction, *L* is the direction from the surface point to the light, *H* is the half-angle direction between *V* and *L*, *N* is the surface normal, and *X* and *Y* are two orthogonal vectors in the normal plane which specify the anisotropic directions.
+
+### Cook–Torrance model
+
+The Cook–Torrance model uses a specular term of the form
+
+.
+
+Here D is the [[Specular highlight#Beckmann distribution|Beckmann distribution] factor as above and F is the Fresnel term. For performance reasons, in real-time 3D graphics Schlick's approximation is often used to approximate the Fresnel term.
+
+G is the geometric attenuation term, describing selfshadowing due to the microfacets, and is of the form
+
+.
+
+In these formulas V is the vector to the camera or eye, H is the half-angle vector, L is the vector to the light source and N is the normal vector, and α is the angle between H and N.
+
+### Using multiple distributions
+
+If desired, different distributions (usually, using the same distribution function with different values of *m* or *n*) can be combined using a weighted average. This is useful for modelling, for example, surfaces that have small smooth and rough patches rather than uniform roughness.
+
+## See also
+
+- [[List of common shading algorithms]]
+- [[Bidirectional reflectance distribution function]]
+- Specular reflection
+- [[Diffuse reflection]]
+- Gamma correction
+- Fresnel equations
+- Retroreflector
+- Reflection (physics)
+- Refraction
+- Specularity
+
+## Games linked to this
+
+```base
+filters:
+  and:
+    - note.type == "game"
+    - file.hasLink(this.file)
+views:
+  - type: table
+    name: Games
+    limit: 200
+    order:
+      - file.name
+      - note.year
+      - note.genre
+      - note.developer
+      - note.words
+    sort:
+      - property: note.words
+        direction: DESC
+```
+
+## Where the facts come from
+
+- Definition: Specular Highlights (non computer example), Photokonnexion: <https://www.photokonnexion.com/definition-specular-highlights/>
+- Gaussian, cseweb.ucsd.edu/~ravir/glints.pdf: <https://cseweb.ucsd.edu/~ravir/glints.pdf>
+- Efficient rendering of anisotropic surfaces using computer graphics hardware, Computer Graphics Group, University of Erlangen: <https://www.cs.ubc.ca/~heidrich/Papers/IMDSP.98.pdf>
+
+---
+Text from Wikipedia, "Specular highlight", by its authors, [this version](https://en.wikipedia.org/w/index.php?oldid=1392637713), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Changed: made into a note, pictures, tables and reference marks left out.

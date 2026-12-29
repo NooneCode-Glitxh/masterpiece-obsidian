@@ -1,0 +1,51 @@
+---
+type: guide
+from: "MicrosoftDocs/minecraft-creator"
+source: "https://github.com/MicrosoftDocs/minecraft-creator/blob/HEAD/creator/ScriptAPI/minecraft/server/BlockComponentTypeMap.md"
+licence: "CC BY 4.0"
+trust: project docs
+made: build.py
+---
+# BlockComponentTypeMap Type Alias
+
+## Declaration
+```ts
+type BlockComponentTypeMap = {
+  'climbable': BlockClimbablePropertiesComponent;
+  'dynamic_properties': BlockDynamicPropertiesComponent;
+  'entity_storage': BlockEntityStorageComponent;
+  'flammable': BlockFlammableComponent;
+  'fluid_container': BlockFluidContainerComponent;
+  'instrument_sound': BlockInstrumentComponent;
+  'inventory': BlockInventoryComponent;
+  'item_frame': BlockItemFrameComponent;
+  'map_color': BlockMapColorComponent;
+  'minecraft:climbable': BlockClimbablePropertiesComponent;
+  'minecraft:dynamic_properties': BlockDynamicPropertiesComponent;
+  'minecraft:entity_storage': BlockEntityStorageComponent;
+  'minecraft:flammable': BlockFlammableComponent;
+  'minecraft:fluid_container': BlockFluidContainerComponent;
+  'minecraft:instrument_sound': BlockInstrumentComponent;
+  'minecraft:inventory': BlockInventoryComponent;
+  'minecraft:item_frame': BlockItemFrameComponent;
+  'minecraft:map_color': BlockMapColorComponent;
+  'minecraft:movable': BlockMovableComponent;
+  'minecraft:piston': BlockPistonComponent;
+  'minecraft:precipitation_interactions': BlockPrecipitationInteractionsComponent;
+  'minecraft:recipe_crafting': BlockRecipeCraftingComponent;
+  'minecraft:recipe_processing': BlockRecipeProcessingComponent;
+  'minecraft:record_player': BlockRecordPlayerComponent;
+  'minecraft:redstone_producer': BlockRedstoneProducerComponent;
+  'minecraft:sign': BlockSignComponent;
+  'minecraft:vibration_properties': BlockVibrationPropertiesComponent;
+  'movable': BlockMovableComponent;
+  'piston': BlockPistonComponent;
+  'precipitation_interactions': BlockPrecipitationInteractionsComponent;
+  'recipe_crafting': BlockRecipeCraftingComponent;
+  'recipe_processing': BlockRecipeProcessingComponent;
+  'record_player': BlockRecordPlayerComponent;
+  'redstone_producer': BlockRedstoneProducerComponent;
+  'sign': BlockSignComponent;
+  'vibration_properties': BlockVibrationPropertiesComponent;
+};
+```

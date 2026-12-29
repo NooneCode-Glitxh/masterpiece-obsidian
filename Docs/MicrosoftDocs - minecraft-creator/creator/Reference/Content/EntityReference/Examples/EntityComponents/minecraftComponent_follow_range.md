@@ -1,0 +1,61 @@
+---
+type: guide
+from: "MicrosoftDocs/minecraft-creator"
+source: "https://github.com/MicrosoftDocs/minecraft-creator/blob/HEAD/creator/Reference/Content/EntityReference/Examples/EntityComponents/minecraftComponent_follow_range.md"
+licence: "CC BY 4.0"
+trust: project docs
+made: build.py
+---
+
+# Entity Documentation - minecraft:follow_range
+
+Defines the maximum range, in blocks, that a mob will pursue a target. This affects AI behaviors like chasing players or attacking.
+
+
+## Follow Range Properties
+
+|Name       |Default Value |Type |Description |Example Values |
+|:----------|:-------------|:----|:-----------|:------------- |
+| max | *not set* | Integer number | Maximum follow distance in blocks. The entity will not pursue targets beyond this range. | Blaze: `48`, Elder Guardian: `16` | 
+| value | *not set* | Integer number | The default follow range in blocks. Entities will attempt to stay within this radius of their target. | Blaze: `48`, Breeze: `32`, Elder Guardian: `16` | 
+
+## Samples
+
+#### [Blaze](https://github.com/Mojang/bedrock-samples/tree/preview/behavior_pack/entities/blaze.json)
+
+
+```json
+"minecraft:follow_range": {
+  "max": 48,
+  "value": 48
+}
+```
+
+#### [Breeze](https://github.com/Mojang/bedrock-samples/tree/preview/behavior_pack/entities/breeze.json)
+
+
+```json
+"minecraft:follow_range": {
+  "value": 32
+}
+```
+
+#### [Dolphin](https://github.com/Mojang/bedrock-samples/tree/preview/behavior_pack/entities/dolphin.json)
+
+
+```json
+"minecraft:follow_range": {
+  "value": 48,
+  "max": 48
+}
+```
+
+#### [Elder Guardian](https://github.com/Mojang/bedrock-samples/tree/preview/behavior_pack/entities/elder_guardian.json)
+
+
+```json
+"minecraft:follow_range": {
+  "max": 16,
+  "value": 16
+}
+```

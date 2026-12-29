@@ -1,0 +1,35 @@
+---
+type: guide
+from: "MicrosoftDocs/win32"
+source: "https://github.com/MicrosoftDocs/win32/blob/HEAD/desktop-src/direct3dhlsl/dx9-graphics-reference-asm-vs-instructions.md"
+licence: "CC BY 4.0"
+trust: project docs
+made: build.py
+---
+
+# Vertex Shader Instructions
+
+-   [Instructions - vs\_1\_1](dx9-graphics-reference-asm-vs-instructions-vs-1-1.md)
+-   [Instructions - vs\_2\_0](dx9-graphics-reference-asm-vs-instructions-vs-2-0.md)
+-   [Instructions - vs\_2\_x](dx9-graphics-reference-asm-vs-instructions-vs-2-x.md)
+-   [Instructions - vs\_3\_0](dx9-graphics-reference-asm-vs-instructions-vs-3-0.md)
+
+<!-- -->
+
+-   [Vertex Shader Register Modifiers](dx9-graphics-reference-asm-vs-registers-modifiers.md)
+-   [Flow Control Nesting Limits](dx9-graphics-reference-asm-vs-instructions-flow-control.md)
+
+## Related topics
+
+<dl> <dt>
+
+[Vertex Shaders](dx9-graphics-reference-asm-vs.md)
+</dt> </dl>
+
+ 
+
+ 
+
+
+
+

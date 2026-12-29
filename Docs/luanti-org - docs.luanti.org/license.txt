@@ -1,0 +1,14 @@
+anything in /content, /static/images
+* minetest/luanti authors and contributors
+* CC-BY-SA-3.0
+
+/static/luanti.svg
+* erle (Luanti logo)
+* CC-BY-SA-3.0
+
+/static/favicon.svg
+* erle (Luanti logo, CC-BY-SA-3.0), Lucide contributors (book icon, ISC)
+
+anything else
+* wsor4035, minetest/luanti authors and contributors
+* dual licensed CC-BY-SA-3.0, MIT

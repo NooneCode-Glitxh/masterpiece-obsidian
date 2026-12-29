@@ -1,0 +1,30 @@
+---
+type: guide
+from: "MicrosoftDocs/win32"
+source: "https://github.com/MicrosoftDocs/win32/blob/HEAD/desktop-src/direct3d12/raytracingaccelerationstructure.md"
+licence: "CC BY 4.0"
+trust: project docs
+made: build.py
+---
+
+# RaytracingAccelerationStructure
+
+A resource type that can be declared in HLSL and passed into [**TraceRay**](traceray-function.md) to indicate the top-level acceleration resource built using **BuildRaytracingAccelerationStructure**. It is bound as a raw buffer SRV in a descriptor table or root descriptor SRV.  The declaration in HLSL is as follows:
+
+
+```
+RaytracingAccelerationStructure MyScene[] : register(t3,space1);
+```
+
+This example shows an unbounded size array of acceleration structures, which implies coming from a descriptor heap since root descriptors can’t be indexed.
+
+**RaytracingAccelerationStructure** is an opaque resource with no methods available to shaders.
+
+
+ 
+
+ 
+
+
+
+

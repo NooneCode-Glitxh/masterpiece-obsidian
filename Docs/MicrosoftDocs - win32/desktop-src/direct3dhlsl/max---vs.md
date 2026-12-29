@@ -1,0 +1,68 @@
+---
+type: guide
+from: "MicrosoftDocs/win32"
+source: "https://github.com/MicrosoftDocs/win32/blob/HEAD/desktop-src/direct3dhlsl/max---vs.md"
+licence: "CC BY 4.0"
+trust: project docs
+made: build.py
+---
+
+# max - vs
+
+Calculates the maximum of the sources.
+
+## Syntax
+
+
+
+| max dst, src0, src1 |
+|---------------------|
+
+
+
+ 
+
+where
+
+-   dst is the destination register.
+-   src0 is a source register.
+-   src1 is a source register.
+
+## Remarks
+
+
+
+| Vertex shader versions | 1\_1 | 2\_0 | 2\_x | 2\_sw | 3\_0 | 3\_sw |
+|------------------------|------|------|------|-------|------|-------|
+| max                    | x    | x    | x    | x     | x    | x     |
+
+
+
+ 
+
+The following code fragment shows the operations performed.
+
+
+```
+dest.x=(src0.x >= src1.x) ? src0.x : src1.x;
+dest.y=(src0.y >= src1.y) ? src0.y : src1.y;
+dest.z=(src0.z >= src1.z) ? src0.z : src1.z;
+dest.w=(src0.w >= src1.w) ? src0.w : src1.w;
+```
+
+
+
+## Related topics
+
+<dl> <dt>
+
+[Vertex Shader Instructions](dx9-graphics-reference-asm-vs-instructions.md)
+</dt> </dl>
+
+ 
+
+ 
+
+
+
+

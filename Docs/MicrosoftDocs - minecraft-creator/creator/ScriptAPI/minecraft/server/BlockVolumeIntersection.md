@@ -1,0 +1,25 @@
+---
+type: guide
+from: "MicrosoftDocs/minecraft-creator"
+source: "https://github.com/MicrosoftDocs/minecraft-creator/blob/HEAD/creator/ScriptAPI/minecraft/server/BlockVolumeIntersection.md"
+licence: "CC BY 4.0"
+trust: project docs
+made: build.py
+---
+# BlockVolumeIntersection Enumeration
+
+Description of the resulting intersection test on two BlockVolume objects
+
+## Constants
+### **Disjoint**
+`Disjoint = 0`
+
+Volume B has no intersection points with Volume A
+### **Contains**
+`Contains = 1`
+
+Volume B resides completely inside Volume A
+### **Intersects**
+`Intersects = 2`
+
+Volume B partially intersects Volume A

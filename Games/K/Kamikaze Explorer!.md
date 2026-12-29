@@ -1,0 +1,89 @@
+---
+type: game
+genre:
+  - "[[Visual novel|visual novel]]"
+  - "harem"
+  - "[[Eroge|eroge]]"
+platform:
+  - "Microsoft Windows"
+mode:
+  - "single-player video game"
+complete: 80
+words: 1095
+sources: 24
+source: "https://en.wikipedia.org/w/index.php?oldid=1350611219"
+licence: CC BY-SA 4.0
+trust: community, cited
+checked: 2026-04-22
+made: build.py
+aliases:
+  - "Kamikaze Explorer!"
+---
+
+# Kamikaze Explorer!
+
+***Kamikaze Explorer!*** is a Japanese [[Eroge|adult]] [[Visual novel|visual novel]] developed by Clochette. It was first released for Windows PCs on May 27, 2011. *Kamikaze Explorer!*'s story follows the main character Keiji Hayase, and takes place in the future, where the younger generation use a special power called Metis. The [[Gameplay|gameplay]] follows a [[Nonlinear gameplay|branching plot line]] which offers pre-determined scenarios with courses of interaction, and focuses on the appeal of the five female main characters by the [[Player character|player character]].
+
+*Kamikaze Explorer!* had overall very good sales, charting as the best-selling visual novel at the time of its release, and the fourth best-selling visual novel of 2011 according to Getchu.com. Various media based on the game has been produced, such as two manga adaptations which serialized in ASCII Media Works' *Dengeki Hime* magazine, an art book, music CD, and merchandise.
+
+## Gameplay
+
+*Kamikaze Explorer!* is a romance [[Visual novel|visual novel]] in which the player assumes the role of Keiji Hayase. Much of its [[Gameplay|gameplay]] is spent reading the text that appears on the screen, which represents the story's narrative and dialogue. The text is accompanied by character [[Sprite (computer graphics)|sprites]], which represent who Keiji is talking to, over background art. Throughout the game, the player encounters CG artwork at certain points in the story, which take the place of the background art and character sprites. *Kamikaze Explorer!* follows a [[Nonlinear gameplay|branching plot line]] with multiple endings, and depending on the decisions that the player makes during the game, the plot will progress in a specific direction.
+
+There are five main plot lines that the player will have the chance to experience, one for each of the heroines in the story. Throughout gameplay, the player is given multiple options to choose from, and text progression pauses at these points until a choice is made. Some decisions can lead the game to end prematurely and offer an alternative ending to the plot. To view all plot lines in their entirety, the player will have to replay the game multiple times and choose different choices to further the plot to an alternate direction. Throughout gameplay, there are scenes depicting Keiji and a given heroine having sex.
+
+## Plot and characters
+
+In the near future, the living areas for humans reduce due to climate and terrain changes. As if in unison, some of the younger generation develop special powers called "Metis". There are many types of Metis, from magic barriers to being able to breathe under water. Suminoe Academy was constructed to train and develop those students with Metis. Keiji Hayase, the protagonist of *Kamikaze Explorer!*, doesn't have any powers, but he was scouted by an agent from the school and ends up attending the school. He is then recruited into Argonaut, a club for helping people with their problems.
+
+Keiji befriends many people during his stay at Suminoe Academy, one of them being his classmate Fuuka Himekawa, a popular and friendly female student whose Metis is Aegis. Her parents died in a car accident during her childhood, resulting in her going to an orphanage, before being enrolled at Suminoe Academy. He also meets Mishio Yuutenji, the granddaughter of an important figure involved in the establishment of Suminoe. Mishio is very confident and refined, and is somewhat arrogant. Her Metis is Prominence.
+
+Keiji has a younger sister who enrolls at Suminoe, called Manami Hayase. Manami, who is sometimes nicknamed "Mana", is very energetic and outgoing, but possessive of her brother. Her Metis is Penetrator. Keiji has a childhood friend called Kotoha Okihara, whose Metis is Mermaid, and is also Fūka's best friend and roommate. Unlike Fuuka, Kotoha does not care for studying, as she tends to be quite mischievous and carefree. The last heroine is Saori Usami, the discipline committee leader who means well, but it overly strict, especially to Keiji. Her Metis is Umbla.
+
+## Development and release
+
+*Kamikaze Explorer!* is Clochette's fourth work, after *Amatsu Misora ni!*. Hitoshi Oshiki designed the characters in *Kamikaze Explorer!*, whilst background art was drawn by Sasanqua, Katsuhiko Hino, and Studio Tulip. Three people worked together to write the scenario: Aku Himenogi, Toujaku, and J-Sairo; Himenogi also planned and drafted *Kamikaze Explorer!*.
+
+The trial version of the game was first made available for [[Downloadable content|download]] on the *Kamikaze Explorer!* official website on April 7, 2011. Adult content was still included in the trial. A limited edition of *Kamikaze Explorer!* was released for a Windows XP/Vista/7 PC as one DVD on May 27, 2011. *Kamikaze Explorer!* was again released on August 26, 2011, but as a regular edition.
+
+## Adaptations
+
+### Print
+
+A manga one-shot by Ooi Masakazu was published in the January 2011 issue of ASCII Media Works' *Dengeki Hime* magazine. Another manga illustrated by Achumuchi has serialized in *Dengeki Hime* starting from the November 2013 issue. Kadokawa Shoten has released the compiled chapters into a tankōbon volume which went to sale on June 13, 2014, under ASCII Media Works' publishing imprint Dengeki Comics.
+
+A 119-page art book under the title *Kamikaze Explorer! Visual Fan Book* was released by Enterbrain on November 4, 2011. The book contains story and character explanations, staff interviews, a glossary for the terms in the visual novel, pinups, and more.
+
+### Other media
+
+There are three main pieces of music used in *Kamikaze Explorer!*. The opening theme is "Explorer World" sung by NANA, two ending themes; "Believe in You" sung by Hiromi Satō, and a grand ending theme called "Ai Kou Mono" which is sung by AiRI. A *Kamikaze Explorer!* original soundtrack CD was released by Bell on January 27, 2011, containing all songs and BGM used in the game.
+
+A character sleeve collection has been released by Broccoli notably depicting *Kamikaze Explorer!* heroines Fuuka and Saori. A *Kamikaze Explorer!* character card box collection was released by Broccoli on July 20, 2012.
+
+## Reception
+
+In 2011, *Kamikaze Explorer!* has ranked four times in the top ten in national PC game pre-orders in Japan. The rankings were at No. 6 from January to March, and No. 2 in April. *Kamikaze Explorer!* premiered as the No. 1 game sold on Getchu.com, a major redistributor of visual and domestic anime products, during the month of its release, and No. 26 in June. On the website, *Kamikaze Explorer!* would go on to chart as the fourth best selling visual novel of 2011. The 2011 Moe Game Awards gave *Kamikaze Explorer!* gold prizes for graphics, character design, and eroge (pink). *Kamikaze Explorer!* also won silver prizes for the grand prize, and for BGM.
+
+MangaGamer has shown interest in localizing the visual novel in English.
+
+## See also
+
+- *[[Suzunone Seven!]]*
+
+## Where the facts come from
+
+- Kamikaze Explorer! official website gallery, Clochette: <http://www.clochette-soft.jp/kamikaze/gallery.htm>
+- Kamikaze Explorer! official website story, Clochette: <http://www.clochette-soft.jp/kamikaze/story.htm>
+- Kamikaze Explorer! official website character profiles, Clochette: <http://www.clochette-soft.jp/kamikaze/character.htm>
+- Clochette official website, Clochette: <http://clochette-soft.jp/top.html>
+- Kamikaze Explorer! staff information, ErogameScape: <http://erogamescape.dyndns.org/~ap2/ero/toukei_kaiseki/game.php?game=14112>
+- Kamikaze Explorer! official website download, Clochette: <http://www.clochette-soft.jp/kamikaze/download.htm>
+- Kamikaze Explorer! Limited Edition, Amazon.co.jp: <https://www.amazon.co.jp/gp/product/B004FPHRHK>
+- Kamikaze Explorer! Regular Edition, Amazon.co.jp: <https://www.amazon.co.jp/dp/B005G6ZUP8/>
+- Dengeki Hime January 2011 issue, HobbyLink Japan: <http://www.hlj.com/product/mdwhm1101/Boo>
+- Dengeki Hime November 2013 issue, AmiAmi: <http://www.amiami.com/top/detail/detail?gcode=MED-BOOK-000785>
+- Kamikaze Explorer!, ASCII Media Works: <http://asciimw.jp/search/mode/item/cd/312083500000>
+- Kamikaze Explorer! Soundtrack, VGMdb: <http://vgmdb.net/album/30617>
+
+---
+Text from Wikipedia, "Kamikaze Explorer!", by its authors, [this version](https://en.wikipedia.org/w/index.php?oldid=1350611219), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Changed: made into a note, pictures, tables and reference marks left out.

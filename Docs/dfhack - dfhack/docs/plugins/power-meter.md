@@ -1,0 +1,17 @@
+---
+type: guide
+from: "dfhack/dfhack"
+source: "https://github.com/dfhack/dfhack/blob/HEAD/docs/plugins/power-meter.rst"
+licence: "Zlib, see licence file"
+trust: project docs
+made: build.py
+---
+# power-meter
+.. dfhack-tool::
+    :summary: Allow pressure plates to measure power.
+    :tags: unavailable
+    :no-command:
+
+If you run `gui/power-meter` while building a pressure plate, the pressure
+plate can be modified to detect power being supplied to gear boxes built in the
+four adjacent N/S/W/E tiles.

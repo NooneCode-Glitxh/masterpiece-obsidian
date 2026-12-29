@@ -1,0 +1,63 @@
+---
+type: guide
+from: "MicrosoftDocs/minecraft-creator"
+source: "https://github.com/MicrosoftDocs/minecraft-creator/blob/HEAD/creator/ScriptAPI/minecraft/server-editor/IRootPropertyPane.md"
+licence: "CC BY 4.0"
+trust: project docs
+made: build.py
+---
+# IRootPropertyPane Interface
+
+## Extends
+- *IPropertyPane*
+
+A root pane that can store property items.
+
+## Properties
+
+### **drawerPane**
+`read-only drawerPane: IPropertyPane;`
+
+Property pane that is displayed over the root pane content
+
+Type: *IPropertyPane*
+
+## Methods
+- [createModalOverlayPane](#createmodaloverlaypane)
+- [getActiveModalOverlayId](#getactivemodaloverlayid)
+- [setActiveModalOverlay](#setactivemodaloverlay)
+
+### **createModalOverlayPane**
+`
+createModalOverlayPane(options?: IModalOverlayPaneOptions): IModalOverlayPane
+`
+
+Register a modal overlay to the root pane. It will be hidden by default, when shown it will display over the root pane content. Only one modal overlay can be shown at a time.
+
+#### **Parameters**
+- **options**?: *IModalOverlayPaneOptions*
+  
+  Creation parameters for modal overlay pane.
+
+**Returns** *IModalOverlayPane*
+
+### **getActiveModalOverlayId**
+`
+getActiveModalOverlayId(): string | undefined
+`
+
+**Returns** *string* | *undefined* - Unique identifier of the active modal overlay
+
+### **setActiveModalOverlay**
+`
+setActiveModalOverlay(id: string | undefined): void
+`
+
+Sets registered modal overlay as active, if not found it will hide the current.
+
+#### **Parameters**
+- **id**: *string* | *undefined*
+  
+  Unique id for modal overlay pane.
+
+**Returns** *void*

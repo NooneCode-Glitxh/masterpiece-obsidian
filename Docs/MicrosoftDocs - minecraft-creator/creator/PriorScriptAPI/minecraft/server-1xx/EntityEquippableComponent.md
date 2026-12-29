@@ -1,0 +1,103 @@
+---
+type: guide
+from: "MicrosoftDocs/minecraft-creator"
+source: "https://github.com/MicrosoftDocs/minecraft-creator/blob/HEAD/creator/PriorScriptAPI/minecraft/server-1xx/EntityEquippableComponent.md"
+licence: "CC BY 4.0"
+trust: project docs
+made: build.py
+---
+# EntityEquippableComponent Class (Version 1.x.x)
+
+> [!IMPORTANT]
+> This documentation is for an older version of this module. Go to the latest documentation [*here*](../../../scriptapi/minecraft/server/EntityEquippableComponent.md).
+
+## Extends
+- [*EntityComponent*](EntityComponent.md)
+
+Provides access to a mob's equipment slots. This component exists on player entities.
+
+## Methods
+- [getEquipment](#getequipment)
+- [getEquipmentSlot](#getequipmentslot)
+- [setEquipment](#setequipment)
+
+### **getEquipment**
+`
+getEquipment(equipmentSlot: EquipmentSlot): ItemStack | undefined
+`
+
+Gets the equipped item for the given EquipmentSlot.
+
+#### **Parameters**
+- **equipmentSlot**: [*EquipmentSlot*](EquipmentSlot.md)
+  
+  The equipment slot. e.g. "head", "chest", "offhand"
+
+**Returns** [*ItemStack*](ItemStack.md) | *undefined* - Returns the item equipped to the given EquipmentSlot. If empty, returns undefined.
+  
+Notes:
+- This function can throw errors.
+
+### **getEquipmentSlot**
+`
+getEquipmentSlot(equipmentSlot: EquipmentSlot): ContainerSlot
+`
+
+Gets the ContainerSlot corresponding to the given EquipmentSlot.
+
+#### **Parameters**
+- **equipmentSlot**: [*EquipmentSlot*](EquipmentSlot.md)
+  
+  The equipment slot. e.g. "head", "chest", "offhand".
+
+**Returns** [*ContainerSlot*](ContainerSlot.md) - Returns the ContainerSlot corresponding to the given EquipmentSlot.
+  
+Notes:
+- This function can throw errors.
+
+### **setEquipment**
+`
+setEquipment(equipmentSlot: EquipmentSlot, itemStack?: ItemStack): boolean
+`
+
+Replaces the item in the given EquipmentSlot.
+
+#### **Parameters**
+- **equipmentSlot**: [*EquipmentSlot*](EquipmentSlot.md)
+  
+  The equipment slot. e.g. "head", "chest", "offhand".
+- **itemStack**?: [*ItemStack*](ItemStack.md) = `null`
+  
+  The item to equip. If undefined, clears the slot.
+
+**Returns** *boolean*
+  
+Notes:
+- This function can't be called in restricted-execution mode.
+- This function can throw errors.
+
+## Constants
+
+### **componentId**
+`static read-only componentId = "minecraft:equippable";`
+
+Type: *string*
+
+#### Examples
+
+##### ***givePlayerElytra.ts***
+
+```typescript
+// Gives the player Elytra
+import { EquipmentSlot, ItemStack, Player, EntityComponentTypes } from '@minecraft/server';
+import { MinecraftItemTypes } from '@minecraft/vanilla-data';
+
+function giveEquipment(player: Player) {
+  const equipmentCompPlayer = player.getComponent(EntityComponentTypes.Equippable);
+  if (equipmentCompPlayer) {
+    equipmentCompPlayer.setEquipment(EquipmentSlot.Chest, new ItemStack(MinecraftItemTypes.Elytra));
+  }
+}
+```
+
+(preview) Work with this sample on the [MCTools.dev](https://mctools.dev/?open=gp/givePlayerElytra.ts) code sandbox.

@@ -1,0 +1,8 @@
+{
+  "theme": "obsidian",
+  "accentColor": "#e0a458",
+  "enabledCssSnippets": [
+    "masterpiece"
+  ],
+  "showRibbon": true
+}

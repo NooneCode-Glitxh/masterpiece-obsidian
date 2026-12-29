@@ -1,0 +1,83 @@
+---
+type: idea
+words: 883
+sources: 3
+source: "https://en.wikipedia.org/w/index.php?oldid=1382111348"
+licence: CC BY-SA 4.0
+trust: community, cited
+checked: 2026-10-26
+made: build.py
+aliases:
+  - "Ragdoll physics"
+image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Animatsragdollphysics.jpg/500px-Animatsragdollphysics.jpg"
+---
+
+# Ragdoll physics
+
+![Ragdoll physics|360](https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Animatsragdollphysics.jpg/500px-Animatsragdollphysics.jpg)
+*Picture and its licence: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Animatsragdollphysics.jpg)*
+
+**Ragdoll physics** is a type of procedural animation used by [[Physics engine|physics engine]]s, which is often used as a replacement for traditional static death animations in video games and animated films. As computers increased in power, it became possible to do limited real-time physical simulations, which made death animations more realistic.
+
+Early video games used manually created animations for a character’s death sequences. This had the advantage of low CPU utilization, as the data needed to animate a "dying" character was chosen from a set number of pre-drawn frames. In contrast, a ragdoll is a collection of multiple rigid bodies (each of which is ordinarily tied to a [[Skeletal animation|bone]] in the graphics engine's [[Skeletal animation|skeletal animation]] system) tied together by a system of constraints that restrict how the bones may move relative to each other. When the character dies, their body begins to collapse to the ground, honouring these restrictions on each of the joints' motion, which often looks more realistic.
+
+The term *ragdoll* comes from the problem that the articulated systems, due to the limits of the solvers used, tend to have little or zero joint/skeletal muscle stiffness, leading to a character collapsing much like a toy rag doll, often into comically improbable or compromising positions. Modern use of ragdoll physics goes beyond death sequences.
+
+## History
+
+The *Jurassic Park* licensed game *Jurassic Park: Trespasser* exhibited ragdoll physics in 1998 but received very polarised opinions; most were negative, as the game had a large number of bugs. It was remembered, however, for being a pioneer in [[Game physics|video game physics]].
+
+There are [[Fighting game|fighting game]]s where the player controls one part of the body of the fighter and the rest follows along, such as *[[Rag Doll Kung Fu]]*, as well as racing games such as the *FlatOut* series.
+
+Recent procedural animation technologies, such as those found in [[NaturalMotion]]'s [[Euphoria (software)|Euphoria]] software, have allowed the development of games that rely heavily on the suspension of disbelief facilitated by realistic whole-body muscle/nervous ragdoll physics as an integral part of the immersive gaming experience, as opposed to the antiquated use of canned-animation techniques. This is seen in *[[Grand Theft Auto IV]]*, *[[Grand Theft Auto V]]*, *[[Red Dead Redemption]]*, *[[Max Payne 3]]* and *[[Red Dead Redemption 2]]* as well as titles such as LucasArts' *[[Star Wars - The Force Unleashed|Star Wars: The Force Unleashed]]* and *Puppet Army Faction's Kontrol*, which feature 2D powered ragdoll locomotion on uneven or moving surfaces.
+
+## Approaches
+
+Ragdolls have been implemented using Featherstone's algorithm and spring-damper contacts. An alternative approach uses constraint solvers and idealized contacts.
+
+While the constrained-rigid-body approach to ragdolls is the most common, other "pseudo-ragdoll" techniques have been used:
+
+- Verlet integration: used by *[[Hitman - Codename 47|Hitman: Codename 47]]* and popularized by Thomas Jakobsen, this technique models each character bone as a point connected to an arbitrary number of other points via simple constraints. Verlet constraints are much simpler and faster to solve than most of those in a fully modelled rigid body system, resulting in much less CPU consumption for characters.
+- Inverse kinematics post-processing: used in *[[Halo - Combat Evolved|Halo: Combat Evolved]]*, this technique relies on playing a pre-set death animation and then using inverse kinematics to force the character into a possible position after the animation has completed. This means that, during an animation, a character could wind up clipping through world geometry, but after it has come to rest, all of its bones will be in valid space. Limitations can force body parts to move through each other in unnatural ways; for instance, a character's hand may lay on top of their chest in a death animation, but the hand is then moved through the chest to the ground underneath by inverse kinematics.
+- Blended ragdoll: this technique was used in *[[Halo 2]]*, *[[Halo 3]]*, *[[Call of Duty 4 - Modern Warfare|Call of Duty 4: Modern Warfare]]*, *[[Left 4 Dead]]*, *[[Medal of Honor - Airborne|Medal of Honor: Airborne]]*, *[[Team Fortress 2]]*, and *[[Uncharted - Drake's Fortune|Uncharted: Drake's Fortune]].* It works by playing a pre-made animation, then binding the ragdoll to the last frame of the animation. Occasionally the ragdolling player model will appear to stretch out and spin around in multiple directions, as though the character were made of rubber. This erratic behavior has been observed to occur in games that use certain versions of the Havok engine, such as *Halo 2* and *[[Fable II]]*.
+- Active ragdoll: used primarily in *[[Unreal Engine]]* games such as *[[Unreal Tournament 3]]* and *[[Killing Floor 2]]*. It works by playing a pre-made animation, but constraining the output of that animation to what a physical system would allow. This helps alleviate the ragdoll feeling of characters suddenly going limp, offering correct environmental interaction as well. This requires both animation processing and physics processing, thus making it even slower than a traditional ragdoll alone, though the benefits of the extra visuals seem to overshadow the reduction in processing speed. See also: *[[Euphoria (software)]]*
+- Procedural animation: traditionally used in non-realtime media (film/TV/etc), this technique (used in the [[Medal of Honor (video game series)|Medal of Honor]] series starting from [[Medal of Honor - European Assault|European Assault]] onward) employs the use of multi-layered physical models in non-playing characters (bones / muscle / nervous systems), and deformable scenic elements from "simulated materials" in vehicles, etc. By removing the use of pre-made animation, each reaction seen by the player is unique, whilst still deterministic.
+
+## See also
+
+- Cartoon physics
+- Joint constraints
+- *[[Stair Dismount]]*
+- *[[Turbo Dismount]]*
+- *[[Lugaru]]*
+
+## Games linked to this
+
+```base
+filters:
+  and:
+    - note.type == "game"
+    - file.hasLink(this.file)
+views:
+  - type: table
+    name: Games
+    limit: 200
+    order:
+      - file.name
+      - note.year
+      - note.genre
+      - note.developer
+      - note.words
+    sort:
+      - property: note.words
+        direction: DESC
+```
+
+## Where the facts come from
+
+- Postmortem: DreamWorks Interactives Trespasser, Game Developer: <http://www.gamasutra.com/view/feature/3339/postmortem_dreamworks_.php>
+- Physically Based Modeling: Principles and Practice, Association for Computing Machinery Special Intere: <https://www.cs.cmu.edu/~baraff/sigcourse/>
+- Advanced Character Physics, Teknikus.dk: <http://www.teknikus.dk/tj/gdc2001.htm>
+
+---
+Text from Wikipedia, "Ragdoll physics", by its authors, [this version](https://en.wikipedia.org/w/index.php?oldid=1382111348), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Changed: made into a note, pictures, tables and reference marks left out.

@@ -1,0 +1,72 @@
+---
+type: guide
+from: "MicrosoftDocs/win32"
+source: "https://github.com/MicrosoftDocs/win32/blob/HEAD/desktop-src/direct3dhlsl/waveactivecountbits.md"
+licence: "CC BY 4.0"
+trust: project docs
+made: build.py
+---
+
+# WaveActiveCountBits function
+
+Counts the number of boolean variables which evaluate to true across all active lanes in the current wave, and replicates the result to all lanes in the wave.
+
+## Syntax
+
+
+``` syntax
+uint WaveActiveCountBits(
+   bool bBit
+);
+```
+
+
+
+## Parameters
+
+<dl> <dt>
+
+*bBit* 
+</dt> <dd>
+
+The boolean variables to evaluate. Providing an explicit true Boolean value returns the number of active lanes.
+
+</dd> </dl>
+
+## Return value
+
+The number of lanes for which the boolean variable evaluates to true, across all active lanes in the current wave.
+
+## Remarks
+
+This function is supported from shader model 6.0 in all shader stages. 
+
+
+
+ 
+
+## Examples
+
+This can be implemented more efficiently than a full WaveActiveSum, as described in the following example:
+
+``` syntax
+result = WaveActiveCountBits( WaveActiveBallot( bBit ) );
+```
+
+## See also
+
+<dl> <dt>
+
+[Overview of Shader Model 6](hlsl-shader-model-6-0-features-for-direct3d-12.md)
+</dt> <dt>
+
+[Shader Model 6](shader-model-6-0.md)
+</dt> </dl>
+
+ 
+
+ 
+
+
+
+

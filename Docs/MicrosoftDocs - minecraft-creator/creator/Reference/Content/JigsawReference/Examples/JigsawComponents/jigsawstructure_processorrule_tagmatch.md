@@ -1,0 +1,20 @@
+---
+type: guide
+from: "MicrosoftDocs/minecraft-creator"
+source: "https://github.com/MicrosoftDocs/minecraft-creator/blob/HEAD/creator/Reference/Content/JigsawReference/Examples/JigsawComponents/jigsawstructure_processorrule_tagmatch.md"
+licence: "CC BY 4.0"
+trust: project docs
+made: build.py
+---
+
+# Jigsaw Structures Documentation - minecraft:jigsawstructure_processorrule_tagmatch
+
+Predicate that evaluates to true if the block at the specified location contains the tag.
+
+
+## JigsawStructure ProcessorRule TagMatch Properties
+
+|Name       |Default Value |Type |Description |
+|:----------|:-------------|:----|:-----------|
+| predicate_type | *not set* | String | PositionalBlockRuleAxis | 
+| tag | *not set* | String | The tag to be matched. | 

@@ -1,0 +1,26 @@
+---
+type: guide
+from: "playcanvas/developer-site"
+source: "https://github.com/playcanvas/developer-site/blob/HEAD/docs/user-manual/react/examples/text.mdx"
+licence: "MIT"
+trust: project docs
+made: build.py
+---
+
+import { CodeExample } from '@site/src/components/playcanvas-react/CodeExample';
+import TextExample from '@site/src/components/playcanvas-react/examples/TextExample';
+import TextExampleSource from '!!raw-loader!@site/src/components/playcanvas-react/examples/TextExample.jsx';
+
+Render screen-space UI text by attaching a `Screen` to one entity and a text `Element` to a child entity. Both come from `@playcanvas/react/components`, and the font is an MSDF asset created with [font-tools](/user-manual/user-interface/fonts) and loaded with [`useFont`](/user-manual/react/api/hooks/use-asset#usefont).
+
+<CodeExample
+  label="Screen-space text"
+  filename="TextExample.jsx"
+  code={TextExampleSource}
+  showControls={false}
+  showDemo
+>
+  <TextExample />
+</CodeExample>
+
+The demo renders [Source Sans 3](https://github.com/adobe-fonts/source-sans) (SIL Open Font License).

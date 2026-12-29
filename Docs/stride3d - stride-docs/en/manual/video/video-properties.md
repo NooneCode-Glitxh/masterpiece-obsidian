@@ -1,0 +1,35 @@
+---
+type: guide
+from: "stride3d/stride-docs"
+source: "https://github.com/stride3d/stride-docs/blob/HEAD/en/manual/video/video-properties.md"
+licence: "MIT"
+trust: project docs
+made: build.py
+---
+# Video properties
+
+<span class="badge text-bg-primary">Beginner</span>
+<span class="badge text-bg-success">Designer</span>
+
+To view the properties of a video asset, select it in the **Asset view** and use the **Property grid**.
+
+![Video asset properties](media/video-asset-properties.png)
+
+|Property   | Description
+|-----------| -----------
+| Width   | Resize the video width. The value is in a percentage or actual pixel size depending on whether you select **Use percentages**.
+| Height  | Resize the video height. The value is in a percentage or actual pixel size depending on whether you select **Use percentages**. 
+| Use percentages | Use percentages for the video height and width. If enabled, and the height is set to 100%, Stride displays 100% of the video's actual width. If disabled, the height and width values use pixels, so you can stretch them beyond the video's actual size.
+| Trimming | Display only the part of the video you define using the **Start** and **End** times
+| Start time | The time to start playing the video from (in seconds, eg `100.500`)
+| End time | The time to stop playing the video (in seconds, eg `100.500`)
+| Force mono channel | Convert video audio to mono. This is useful when you want the video to use [spatialized audio](../audio/spatialized-audio.md).
+
+
+> [!NOTE]
+> Currently, you can't preview videos in the Asset preview.
+
+## See also
+
+* [Set up a video](set-up-a-video.md)
+* [Use a video as a skybox](use-a-video-as-a-skybox.md)

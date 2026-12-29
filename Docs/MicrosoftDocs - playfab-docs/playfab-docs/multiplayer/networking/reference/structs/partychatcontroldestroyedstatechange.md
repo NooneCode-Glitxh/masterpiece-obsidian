@@ -1,0 +1,51 @@
+---
+type: guide
+from: "MicrosoftDocs/playfab-docs"
+source: "https://github.com/MicrosoftDocs/playfab-docs/blob/HEAD/playfab-docs/multiplayer/networking/reference/structs/partychatcontroldestroyedstatechange.md"
+licence: "CC BY 4.0"
+trust: project docs
+made: build.py
+---
+
+# PartyChatControlDestroyedStateChange  
+
+Information specific to the *ChatControlDestroyed* type of state change.  
+
+## Syntax  
+  
+```cpp
+struct PartyChatControlDestroyedStateChange : PartyStateChange {  
+    PartyChatControl* chatControl;  
+    PartyDestroyedReason reason;  
+    PartyError errorDetail;  
+}  
+```
+  
+### Members  
+  
+**`chatControl`** &nbsp; [PartyChatControl](../classes/PartyChatControl/partychatcontrol.md)*  
+  
+The chat control that was destroyed.
+  
+The memory remains valid until this state change is returned.
+  
+**`reason`** &nbsp; [PartyDestroyedReason](../enums/partydestroyedreason.md)  
+  
+The reason the chat control was destroyed.
+  
+**`errorDetail`** &nbsp; PartyError  
+  
+A diagnostic value providing additional troubleshooting information regarding any potential error condition.
+  
+The human-readable form of this error detail can be retrieved via [PartyManager::GetErrorMessage()](../classes/PartyManager/methods/partymanager_geterrormessage.md).
+  
+  
+## Requirements  
+  
+**Header:** Party.h
+  
+## See also  
+[Party members](../party_members.md)  
+[PartyLocalDevice::DestroyChatControl](../classes/PartyLocalDevice/methods/partylocaldevice_destroychatcontrol.md)
+  
+  

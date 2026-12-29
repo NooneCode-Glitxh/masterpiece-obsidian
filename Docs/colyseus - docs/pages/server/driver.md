@@ -1,0 +1,296 @@
+---
+type: guide
+from: "colyseus/docs"
+source: "https://github.com/colyseus/docs/blob/HEAD/pages/server/driver.mdx"
+licence: "MIT"
+trust: project docs
+made: build.py
+---
+import { Callout, Cards, Tabs } from "nextra/components";
+import { HeartIcon } from "@primer/octicons-react";
+
+# Driver
+
+The driver is responsible for storing and querying room data used by the matchmaker.
+
+When a room is created, deleted, or has its metadata updated, the driver persists this information. The matchmaker then uses it to find available rooms for players to join.
+
+For single-process deployments, the default in-memory driver is sufficient. For multi-process or distributed deployments, you need an external driver (like Redis or PostgreSQL) so all server instances share the same room data.
+
+## Available Drivers
+
+- [In-Memory Driver (default)](#in-memory-driver)
+- [Redis Driver](#redis-driver)
+- [Database Driver (`@colyseus/database`)](#database-driver)
+- [Drizzle Driver (PostgreSQL)](#drizzle-driver-postgresql)
+- [MongoDB Driver](#mongodb-driver)
+
+### In-Memory Driver
+
+The default driver used by Colyseus is the `LocalDriver`, which stores all room data in memory. This driver is suitable for development and small-scale single-process applications.
+
+---
+
+### Redis Driver
+
+The `RedisDriver` stores room data in a Redis database using [ioredis](https://github.com/redis/ioredis). This driver is suitable for large-scale multi-process applications and is recommended for production environments.
+
+```sh npm2yarn
+npm install --save @colyseus/redis-driver
+```
+
+#### Basic Usage
+
+```ts {2,5} filename="app.config.ts"
+import { defineServer } from "colyseus";
+import { RedisDriver } from "@colyseus/redis-driver";
+
+const server = defineServer({
+    driver: new RedisDriver(),
+    // ...
+});
+```
+
+#### Connection Options
+
+The driver accepts multiple connection formats:
+
+```ts
+// Using a connection URL
+new RedisDriver("redis://username:password@localhost:6379/0")
+
+// Using a port number (connects to localhost)
+new RedisDriver(6379)
+
+// Using RedisOptions object
+new RedisDriver({
+    host: "localhost",
+    port: 6379,
+    password: "your-password",
+    db: 0,
+    // ... any ioredis options
+})
+```
+
+See [ioredis connection options](https://redis.github.io/ioredis/index.html#RedisOptions) for the full list of available options.
+
+#### Redis Cluster
+
+For high-availability setups, the driver supports Redis Cluster mode:
+
+```ts {2,5-12} filename="app.config.ts"
+import { defineServer } from "colyseus";
+import { RedisDriver } from "@colyseus/redis-driver";
+
+const server = defineServer({
+    driver: new RedisDriver([
+        { host: "node1.redis.example.com", port: 6379 },
+        { host: "node2.redis.example.com", port: 6379 },
+        { host: "node3.redis.example.com", port: 6379 },
+    ], {
+        // ClusterOptions (optional)
+        redisOptions: { password: "your-password" }
+    }),
+    // ...
+});
+```
+
+See [ioredis Cluster documentation](https://redis.github.io/ioredis/classes/Cluster.html) for all available cluster options.
+
+---
+
+### Database Driver
+
+The `DatabaseDriver` from [`@colyseus/database`](/database) stores room data on the same connection your `GameDatabase` already uses for players, cloud saves, and configs. One pool, one dialect (SQLite, PostgreSQL, or PGlite), no second service to run. Use it when your server has a `database:` option. This driver is a different package from the [Drizzle driver](#drizzle-driver-postgresql) below, which manages its own PostgreSQL connection and `roomcaches_v1` table.
+
+```ts {2,8} filename="app.config.ts"
+import { defineServer } from "colyseus";
+import { GameDatabase, DatabaseDriver } from "@colyseus/database";
+
+export const db = new GameDatabase({ connectionString: process.env.DATABASE_URL });
+
+export default defineServer({
+    database: db,
+    driver: new DatabaseDriver(), // adopts the GameDatabase connection
+});
+```
+
+Without options, the driver binds to the most recently constructed `GameDatabase`. With more than one instance in the process, pass it explicitly: `new DatabaseDriver({ database: db })`. The class is also exported from the `@colyseus/database/driver` subpath.
+
+The driver creates its `colyseus_room_caches` table at boot (`CREATE TABLE IF NOT EXISTS`) on whichever dialect the database uses. The table is driver-owned: a server that uses `@colyseus/database` with the in-memory or Redis driver never gets it. Room fields that are not columns (`metadata` and any custom option) are stored in the `metadata` JSON column and remain queryable by `join()` / `joinOrCreate()` filters.
+
+#### Custom Table
+
+To add columns or change the physical name, build the table with the `roomCaches` factory (see [Customizing schemas](/database/schemas)) and pass it as `schema`. Extra columns persist with the room and work as matchmaking filters. `schema` is the only option needed: the driver still binds to the `GameDatabase` constructed above.
+
+<Tabs items={["SQLite", "PostgreSQL"]} storageKey="database-dialect">
+    <Tabs.Tab>
+    ```ts {3,7-9,13} filename="app.config.ts"
+    import { defineServer } from "colyseus";
+    import { GameDatabase, DatabaseDriver, tables } from "@colyseus/database";
+    import { text } from "drizzle-orm/sqlite-core";
+
+    export const db = new GameDatabase({ connectionString: "./game.db" });
+
+    const roomCaches = tables.sqlite.roomCaches("colyseus_room_caches", {
+        region: text("region"),
+    });
+
+    export default defineServer({
+        database: db,
+        driver: new DatabaseDriver({ schema: roomCaches }),
+    });
+    ```
+    </Tabs.Tab>
+    <Tabs.Tab>
+    ```ts {3,7-9,13} filename="app.config.ts"
+    import { defineServer } from "colyseus";
+    import { GameDatabase, DatabaseDriver, tables } from "@colyseus/database";
+    import { text } from "drizzle-orm/pg-core";
+
+    export const db = new GameDatabase({ connectionString: process.env.DATABASE_URL });
+
+    const roomCaches = tables.pg.roomCaches("colyseus_room_caches", {
+        region: text("region"),
+    });
+
+    export default defineServer({
+        database: db,
+        driver: new DatabaseDriver({ schema: roomCaches }),
+    });
+    ```
+    </Tabs.Tab>
+</Tabs>
+
+#### Without a `GameDatabase`
+
+The driver also works on a Drizzle instance you manage yourself (node-sqlite, postgres-js, or PGlite). Pass the SQL flavor, since it cannot be detected from the instance. In this mode the driver closes the connection on server shutdown; set `closeOnShutdown: false` if you share the instance elsewhere:
+
+```ts filename="app.config.ts"
+import { defineServer } from "colyseus";
+import { DatabaseDriver } from "@colyseus/database";
+import { drizzle } from "drizzle-orm/node-sqlite";
+
+const sdb = drizzle({ connection: { path: "game.db" } });
+
+export default defineServer({
+    driver: new DatabaseDriver({ drizzle: sdb, dialect: "sqlite" }),
+});
+```
+
+---
+
+### Drizzle Driver (PostgreSQL)
+
+<Callout type="info">
+    The Drizzle/PostgreSQL driver is experimental. Use at your own risk. Please report any issues you may find.
+</Callout>
+
+The `PostgresDriver` stores room data in a PostgreSQL database using [Drizzle ORM](https://orm.drizzle.team/). This driver is suitable for large-scale multi-process applications and is recommended for production environments.
+
+```sh npm2yarn
+npm install --save @colyseus/drizzle-driver
+```
+
+#### Basic Usage
+
+The simplest way to use the driver is to set the `DATABASE_URL` environment variable:
+
+```ts {2,5} filename="app.config.ts"
+import { defineServer } from "colyseus";
+import { PostgresDriver } from "@colyseus/drizzle-driver";
+
+const server = defineServer({
+    driver: new PostgresDriver(),
+    // ...
+});
+```
+
+The driver will automatically connect using the `DATABASE_URL` environment variable, or fall back to `postgresql://postgres:postgres@localhost:5432/postgres`.
+
+#### Using an Existing Database Instance
+
+If you already have a Drizzle database instance in your application, you can pass it to the driver:
+
+```ts {2,3,6,9} filename="app.config.ts"
+import { defineServer } from "colyseus";
+import { drizzle } from "drizzle-orm/postgres-js";
+import { PostgresDriver } from "@colyseus/drizzle-driver";
+
+// Your existing database instance
+const db = drizzle(process.env.DATABASE_URL);
+
+const server = defineServer({
+    driver: new PostgresDriver({ db }),
+    // ...
+});
+```
+
+<Callout type="warning">
+    When providing your own database instance, you are responsible for managing the schema initialization. The `roomcaches_v1` table must exist before the driver is used.
+</Callout>
+
+#### Custom Schema
+
+You can provide a custom schema if you need to modify the table structure:
+
+```ts filename="app.config.ts"
+import { defineServer } from "colyseus";
+import { PostgresDriver, roomcaches } from "@colyseus/drizzle-driver";
+import { pgTable, integer, boolean, timestamp, jsonb, varchar } from "drizzle-orm/pg-core";
+
+// Custom schema with additional fields or different table name
+const customRoomCaches = pgTable('my_room_caches', {
+    roomId: varchar({ length: 9 }).primaryKey(),
+    processId: varchar({ length: 9 }),
+    name: varchar({ length: 64 }).notNull(),
+    clients: integer().notNull(),
+    maxClients: integer().notNull(),
+    locked: boolean(),
+    private: boolean(),
+    metadata: jsonb(),
+    publicAddress: varchar({ length: 255 }),
+    createdAt: timestamp().notNull().defaultNow(),
+    unlisted: boolean(),
+    // Add your custom fields here
+});
+
+const server = defineServer({
+    driver: new PostgresDriver({ schema: customRoomCaches }),
+    // ...
+});
+```
+
+#### Default Table Schema
+
+The driver creates a `roomcaches_v1` table with the following structure:
+
+| Column | Type | Description |
+|--------|------|-------------|
+| `roomId` | `varchar(9)` | Primary key, unique room identifier |
+| `processId` | `varchar(9)` | ID of the process hosting the room |
+| `name` | `varchar(64)` | Room type name |
+| `clients` | `integer` | Current number of connected clients |
+| `maxClients` | `integer` | Maximum allowed clients |
+| `locked` | `boolean` | Whether the room is locked |
+| `private` | `boolean` | Whether the room is private |
+| `metadata` | `jsonb` | Custom room metadata |
+| `publicAddress` | `varchar(255)` | Public address for the room |
+| `createdAt` | `timestamp` | Room creation timestamp |
+| `unlisted` | `boolean` | Whether the room is hidden from lobby/listing queries (still matched by `join()`/`joinOrCreate()`) |
+
+---
+
+### MongoDB Driver
+
+The `MongooseDriver` stores room data in a MongoDB database. This driver is not actively maintained and is not recommended for production environments.
+
+```ts {2,5} filename="app.config.ts"
+import { defineServer } from "colyseus";
+import { MongooseDriver } from "@colyseus/mongoose-driver";
+
+const server = defineServer({
+    driver: new MongooseDriver(/* connection URI (falls back to MONGO_URI env, then mongodb://127.0.0.1:27017/colyseus) */),
+    // ...
+});
+```

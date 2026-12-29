@@ -1,0 +1,94 @@
+---
+type: guide
+from: "MicrosoftDocs/minecraft-creator"
+source: "https://github.com/MicrosoftDocs/minecraft-creator/blob/HEAD/creator/ScriptAPI/minecraft/server/TextPrimitive.md"
+licence: "CC BY 4.0"
+trust: project docs
+made: build.py
+---
+# TextPrimitive Class
+
+## Extends
+- [*PrimitiveShape*](PrimitiveShape.md)
+
+A primitive shape class that represents a text label in the world with a background.
+
+## Properties
+
+### **backfaceVisible**
+`backfaceVisible: boolean;`
+
+If set to true, the text primitive will render the back-face of the background. Defaults to true but will always be false if 'useRotation' is set to false.
+
+Type: *boolean*
+
+### **backgroundColorOverride**
+`backgroundColorOverride?: RGBA;`
+
+The color of the background plate of the text. If set to undefined, it will use the default color.
+
+Type: [*RGBA*](RGBA.md)
+
+### **depthTest**
+`depthTest: boolean;`
+
+If set to true, the text will be hidden behind blocks or entities. By default this is set to false (will always render).
+
+Type: *boolean*
+
+### **lineGapHeight**
+`lineGapHeight: number;`
+
+This value determines the gap between lines for the TextPrimitive. By default the line gap height is 0.
+
+Type: *number*
+
+### **text**
+`read-only text: RawMessage | string;`
+
+Get the text of the debug text shape. Returns the RawText of the debug text if `setText` was called with a RawMessage or a RawText object, otherwise returns a string.
+
+Type: [*RawMessage*](RawMessage.md) | *string*
+
+### **textBackfaceVisible**
+`textBackfaceVisible: boolean;`
+
+If set to true, the text primitive will render the back-face of the text. Defaults to true but will always be false if 'useRotation' is set to false.
+
+Type: *boolean*
+
+### **useRotation**
+`useRotation: boolean;`
+
+If set to true, the text will not face the camera and instead will use the rotation from the shape.
+
+Type: *boolean*
+
+## Methods
+- [constructor](#constructor)
+- [setText](#settext)
+
+### **constructor**
+`
+new TextPrimitive(location: DimensionLocation | Vector3, text: RawMessage | string)
+`
+
+#### **Parameters**
+- **location**: [*DimensionLocation*](DimensionLocation.md) | [*Vector3*](Vector3.md)
+- **text**: [*RawMessage*](RawMessage.md) | *string*
+
+**Returns** [*TextPrimitive*](TextPrimitive.md)
+
+### **setText**
+`
+setText(text: RawMessage | string): void
+`
+
+Sets the text to display.
+
+#### **Parameters**
+- **text**: [*RawMessage*](RawMessage.md) | *string*
+  
+Notes:
+- This function can throw errors.
+  - Throws [*@minecraft/common.ArgumentOutOfBoundsError*](../../../scriptapi/minecraft/common/ArgumentOutOfBoundsError.md), [*RawMessageError*](RawMessageError.md)

@@ -1,0 +1,29 @@
+---
+type: guide
+from: "MicrosoftDocs/minecraft-creator"
+source: "https://github.com/MicrosoftDocs/minecraft-creator/blob/HEAD/creator/ScriptAPI/minecraft/server/BlockPistonState.md"
+licence: "CC BY 4.0"
+trust: project docs
+made: build.py
+---
+# BlockPistonState Enumeration
+
+An enumeration describing the state of a block piston.
+
+## Constants
+### **Expanded**
+`Expanded = "Expanded"`
+
+Whether the piston is fully expanded.
+### **Expanding**
+`Expanding = "Expanding"`
+
+Whether the piston is in the process of expanding.
+### **Retracted**
+`Retracted = "Retracted"`
+
+Whether the piston is fully retracted.
+### **Retracting**
+`Retracting = "Retracting"`
+
+Whether the piston is in the process of retracting.

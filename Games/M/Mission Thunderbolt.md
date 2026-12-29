@@ -1,0 +1,61 @@
+---
+type: game
+year: 1992
+genre:
+  - "[[Roguelike|roguelike]]"
+developer:
+  - "Dave Scheifler"
+publisher:
+  - "Casady & Greene"
+platform:
+  - "Microsoft Windows"
+  - "mainframe computer"
+  - "Classic Mac OS"
+series:
+  - "Jaunt Trooper"
+designer:
+  - "Dave Scheifler"
+mode:
+  - "single-player video game"
+complete: 70
+words: 404
+sources: 0
+source: "https://en.wikipedia.org/w/index.php?oldid=1382941012"
+licence: CC BY-SA 4.0
+trust: community, cited
+checked: 2026-10-31
+made: build.py
+aliases:
+  - "Mission Thunderbolt"
+---
+
+# Mission Thunderbolt
+
+***Mission: Thunderbolt*** is a [[Roguelike|roguelike]] video game developed in 1986 commercially released in 1992. Developed by Dave Scheifler for Digital Equipment Corporation mainframe computers, it was later released as *Doomsday 2000* on Mac OS and Windows.
+
+## Gameplay
+
+Players control a character in 16 randomly generated levels from a top-down view. Players are able to discover and interact with items of varying value and purpose. The chances for the generation of these items, alongside for enemy encounter rates are randomly generated at the start of each game.
+
+The player's statistics are based on character values from *Dungeons & Dragons*: Players can have different values for strength, dexterity, and constitution. Players who complete *Mission: Thunderbolt* can import character data into the Mac OS exclusive sequel, *Mission: Firestorm*.
+
+## Plot
+
+A resistance force has developed in an alien-occupied Earth, and the player protagonist is sent to retrieve an anti-matter bomb in a military installation under the Appalachian Mountains. Alien forces arrive there force, and attempt to destroy the human invaders.
+
+## Release
+
+*Doomsday 2000* was initially conceived of as a four-part game with interlinked stories, each part being a special "mission" for the heroic character (Captain Hazard) whose role people assumed within the game. *Mission: Thunderbolt* was the first of the missions, and it was the only mission in the 1987 release. This initial game was later expanded over time to also include *Mission: Firestorm*. The third mission (*Quicksilver*) and the fourth mission (*Tsunami*) never left the concept stage.
+
+Casady & Greene published a version of the game's first mission as *Mission: Thunderbolt* for Mac OS in 1991, and later Windows. John Calhoun provided enhanced creature artwork for that commercial release. Few copies were sold and so was not a commercial success for its author.
+
+The second mission was subsequently released by the author himself for Mac OS as *JauntTrooper, Mission: Firestorm* by way of a hobby, rather than a commercial venture, as was a Windows version of the first mission, *JauntTrooper, Mission: Thunderbolt*.
+
+## Reception
+
+*Mission: Thunderbolt* was awarded "4 Mice" by *MacUser* magazine, which called it a complex, sometimes frustrating game that requires forethought and cunning. *Macworld* inducted the game into its 1992 Game Hall of Fame in the Best Role-playing Game category.
+
+*Mission: Thunderbolt* was reviewed in 1993 in *Dragon* #189 by Hartley, Patricia, and Kirk Lesser in "The Role of Computers" column. The reviewers gave the game 3 out of 5 stars.
+
+---
+Text from Wikipedia, "Mission Thunderbolt", by its authors, [this version](https://en.wikipedia.org/w/index.php?oldid=1382941012), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Changed: made into a note, pictures, tables and reference marks left out.

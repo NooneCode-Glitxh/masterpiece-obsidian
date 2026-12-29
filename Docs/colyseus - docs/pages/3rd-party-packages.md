@@ -1,0 +1,73 @@
+---
+type: guide
+from: "colyseus/docs"
+source: "https://github.com/colyseus/docs/blob/HEAD/pages/3rd-party-packages.mdx"
+licence: "MIT"
+trust: project docs
+made: build.py
+---
+import { Cards, Callout } from 'nextra/components'
+import { PackageIcon } from '@primer/octicons-react'
+
+# <PackageIcon size="medium"/> 3rd Party Packages
+
+<Callout type="info">
+    **Contribute** - Click on the "Edit this page" link at the sidebar to add more packages.
+</Callout>
+
+This page contains a curated list of third-party npm modules that can help you with specific tasks on the backend, frontend, or both.
+
+## Random Number Generator
+
+When building procedurally generated content, use a predictable random number generator. This way, you can reproduce the same content across clients without having to synchronize the generated output.
+
+- [<PackageIcon/> seedrandom ↗](https://www.npmjs.com/package/seedrandom)
+
+## Entity-Component System (ECS)
+
+An Entity-Component System is a design pattern used mostly in game development. This pattern can help you build complex systems in a more modular way.
+
+- [<PackageIcon/> miniplex ↗](https://www.npmjs.com/package/miniplex)
+
+## Spatial Partitioning
+
+Spatial partitioning is a technique used in game development to optimize collision detection and other spatial queries.
+
+Use a quadtree for 2D queries. For triangle meshes, a bounding volume hierarchy (BVH) accelerates raycasts and shape queries against level geometry. `three-mesh-bvh` requires no DOM or WebGL, so the same collision code runs on the backend and in the browser.
+
+- [<PackageIcon/> @timohausmann/quadtree-ts ↗](https://www.npmjs.com/package/@timohausmann/quadtree-ts)
+- [<PackageIcon/> three-mesh-bvh ↗](https://www.npmjs.com/package/three-mesh-bvh)
+
+## Physics
+
+Avoid running an entire physics engine on the backend. You can use a physics engine to calculate collisions and other physics-related computations.
+
+### 3D Physics
+
+- [<PackageIcon/> @perplexdotgg/bounce ↗](https://www.npmjs.com/package/@perplexdotgg/bounce)
+- [<PackageIcon/> crashcat ↗](http://npmjs.com/package/crashcat)
+
+### 2D Physics
+
+- [<PackageIcon/> Planck.js ↗](https://www.npmjs.com/package/planck)
+- [<PackageIcon/> matter.js ↗](https://www.npmjs.com/package/matter-js)
+- [<PackageIcon/> kinetics.ts ↗](https://www.npmjs.com/package/kinetics.ts)
+- [<PackageIcon/> grid-engine ↗](https://www.npmjs.com/package/grid-engine)
+
+### Navigation Mesh
+
+- [<PackageIcon/> navcat ↗](https://www.npmjs.com/package/navcat)
+
+## Loading 3D Models in Node
+
+An authoritative server often needs the same geometry the client renders, for collision or raycasts. The `GLTFLoader` from three.js expects browser APIs, so it does not run under Node.
+
+- [<PackageIcon/> node-three-gltf ↗](https://www.npmjs.com/package/node-three-gltf)
+
+Convert the model at build time instead of at server boot. Read the `.glb` once, write the triangles you need into a compact binary, then load that file from both the backend and the frontend.
+
+## Profanity Filter
+
+When allowing user-generated content, you may want to filter out profanity from the messages.
+
+- [<PackageIcon/> obscenity ↗](https://npmjs.com/package/obscenity)

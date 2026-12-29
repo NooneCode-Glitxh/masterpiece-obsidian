@@ -1,0 +1,53 @@
+---
+type: guide
+from: "stride3d/stride-docs"
+source: "https://github.com/stride3d/stride-docs/blob/HEAD/en/manual/get-started/launch-a-game.md"
+licence: "MIT"
+trust: project docs
+made: build.py
+---
+# Launch a game
+
+<span class="badge text-bg-primary">Beginner</span>
+
+This page explains how to launch your game using Game Studio or Visual Studio.
+
+## Launch a game from Game Studio
+
+  1. In the **Solution explorer**, right-click in your target platform, then choice **Set as current project**.
+
+      ![Platform selection](media/launch-your-game-game-studio-profiles.webp)
+
+      > [!NOTE]
+      > You can only select platforms you selected in the **Create a new game** dialog when you created the project. To add additional platforms to the project, see [Add or remove a platform](../platforms/add-or-remove-a-platform.md).
+
+  2. To run the game, click ![Play icon](media/launch-your-game-play-icon.webp) in the toolbar or press **F5**.
+
+      ![Game Studio play button](media/game-studio-toolbar-build-button.webp)
+
+  The **Output window** shows the build progress. 
+
+  ![Output window](media/output-window.webp)
+
+  When the build is complete, your game starts on the selected platform.
+
+## Launch a game from Visual Studio
+
+1. In Game Studio, in the toolbar, click ![Open in IDE](media/launch-your-game-IDE-icon.webp) (**Open in IDE**) to launch Visual Studio.
+
+2. In the Visual Studio toolbar, set the appropriate project as the startup project.
+         
+    ![Select build profile in Visual Studio](media/launch-your-game-visual-studio-profiles.webp)
+   
+   The startup project configuration is updated automatically.
+ 
+   > [!TIP]
+   > You can see your projects in the Solution Explorer on the right. The project filename extensions identify the platform (eg *.Android*, *.iOS*, etc).
+
+3. Check that the configuration and platform properly matches what you are expected.
+  
+4. * To start the game without debugging, press **Ctrl + F5**.
+   
+   * To start the game with debugging, click **Start** or press **F5**.
+
+      ![Visual Studio Start button](media/visual-studio-start-button.webp)

@@ -1,0 +1,25 @@
+---
+type: guide
+from: "BabylonJS/Documentation"
+source: "https://github.com/BabylonJS/Documentation/blob/HEAD/content/features/featuresDeepDive/mesh.md"
+licence: "Apache 2.0"
+trust: project docs
+made: build.py
+---
+---
+title: Meshes
+image: 
+description: Dive into the rich world of understanding meshes in Babylon.js.
+keywords: diving deeper, meshes
+further-reading:
+video-overview:
+video-content:
+---
+
+## Meshes
+
+In the 3D virtual world, shapes are built from meshes: lots of triangular facets joined together, each made from three vertices.
+
+![A mesh](/img/features/scene/custom1.webp)
+
+Babylon.js provides predefined meshes, supports your own custom meshes, and can import meshes created by 3D design software. For all meshes, the underlying data structure is exposed and can be updated.

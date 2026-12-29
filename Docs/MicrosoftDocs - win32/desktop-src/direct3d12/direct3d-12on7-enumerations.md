@@ -1,0 +1,21 @@
+---
+type: guide
+from: "MicrosoftDocs/win32"
+source: "https://github.com/MicrosoftDocs/win32/blob/HEAD/desktop-src/direct3d12/direct3d-12on7-enumerations.md"
+licence: "CC BY 4.0"
+trust: project docs
+made: build.py
+---
+
+# Direct3D 12 On Windows 7 enumerations
+
+The following enumerations are declared in d3d12downlevel.h.
+
+## In this section
+
+| Topic | Description |
+|-------|-------------|
+| [**D3D12\_DOWNLEVEL\_PRESENT\_FLAGS**](d3d12_downlevel_present_flags.md) | Used with [**ID3D12CommandQueueDownlevel::Present**](id3d12commandqueuedownlevel-present.md). |
+
+## Related topics
+* [Direct3D 12 on Windows 7 reference (d3d12downlevel.h)](direct3d-12on7-reference.md)

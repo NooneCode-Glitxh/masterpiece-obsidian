@@ -1,0 +1,42 @@
+---
+type: guide
+from: "colyseus/docs"
+source: "https://github.com/colyseus/docs/blob/HEAD/pages/learn/examples/kaplay.mdx"
+licence: "MIT"
+trust: project docs
+made: build.py
+---
+import { Callout, Table, Td, Th, Tr } from 'nextra/components';
+
+# KAPLAY Examples
+
+<Callout type="warning">
+    Submit your own examples! Click "Edit this page" on the sidebar and create a pull-request..
+</Callout>
+
+<Table>
+  <thead>
+    <Tr>
+      <Th>Preview</Th>
+      <Th>Name + Description</Th>
+    </Tr>
+  </thead>
+  <tbody>
+    <Tr>
+      <Td>![KAPLAY + Colyseus](/examples/kaplay/colyseus-kaplay.png)</Td>
+      <Td>
+        **KAPLAY + Colyseus** - KAPLAY + Colyseus Sample App
+
+        [GitHub →](https://github.com/colyseus/kaplay)
+      </Td>
+    </Tr>
+    <Tr>
+      <Td>![Air Hockey Multiplayer](/examples/kaplay/air-hockey.webp)</Td>
+      <Td>
+        **Air Hockey Multiplayer** - Example game made by @imaginarny
+
+        [GitHub →](https://github.com/imaginarny/kaplay-colyseus)
+      </Td>
+    </Tr>
+  </tbody>
+</Table>

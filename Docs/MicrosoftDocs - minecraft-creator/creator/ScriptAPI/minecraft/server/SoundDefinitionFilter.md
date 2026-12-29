@@ -1,0 +1,86 @@
+---
+type: guide
+from: "MicrosoftDocs/minecraft-creator"
+source: "https://github.com/MicrosoftDocs/minecraft-creator/blob/HEAD/creator/ScriptAPI/minecraft/server/SoundDefinitionFilter.md"
+licence: "CC BY 4.0"
+trust: project docs
+made: build.py
+---
+# SoundDefinitionFilter Interface
+
+Criteria used to narrow a set of sound definitions. Each field is optional and applies its constraint only when defined; a definition must satisfy every defined field to pass.
+
+## Properties
+
+### **artists**
+`artists?: string[];`
+
+Artist names to match against the definition's music_info.artist. Comparison is case-insensitive. When defined as a non-empty array, a definition passes only when its declared artist matches one of the supplied values. When undefined, no constraint on artist is applied.
+
+Type: *string*[]
+
+::: moniker range="=minecraft-bedrock-experimental"
+### **excludeNamespaces**
+`excludeNamespaces?: string[];`
+
+Namespaces to be excluded. If a sound definition has a namespace that is listed, it will be rejected by the filter. Excluded namespaces take priority over included namespaces.
+
+Type: *string*[]
+
+> [!CAUTION]
+> This property is still in pre-release.  Its signature may change or it may be removed in future releases.
+::: moniker-end
+
+### **genres**
+`genres?: string[];`
+
+Genres to match against the definition's music_info.genres. Comparison is case-insensitive. When defined as a non-empty array, a definition passes only when at least one of its declared genres matches one of the supplied values. When undefined, no constraint on genres is applied.
+
+Type: *string*[]
+
+::: moniker range="=minecraft-bedrock-experimental"
+### **includeNamespaces**
+`includeNamespaces?: string[];`
+
+Namespaces to be included. If a sound definition has a namespace that is listed, it will be accepted by the filter. Excluded namespaces takes priority over included namespaces.
+
+Type: *string*[]
+
+> [!CAUTION]
+> This property is still in pre-release.  Its signature may change or it may be removed in future releases.
+::: moniker-end
+
+### **maxDuration**
+`maxDuration?: number;`
+
+Upper bound in seconds, inclusive. When defined, definitions with a longer duration and definitions without a declared duration are excluded. When undefined, no upper bound is applied.
+
+Type: *number*
+
+### **minDuration**
+`minDuration?: number;`
+
+Lower bound in seconds, inclusive. When defined, definitions with a shorter duration and definitions without a declared duration are excluded. When undefined, no lower bound is applied.
+
+Type: *number*
+
+### **moods**
+`moods?: string[];`
+
+Moods to match against the definition's music_info.moods. Comparison is case-insensitive. When defined as a non-empty array, a definition passes only when at least one of its declared moods matches one of the supplied values. When undefined, no constraint on moods is applied.
+
+Type: *string*[]
+
+### **tags**
+`tags?: Record<string, string[]>;`
+
+Tag constraints to match against the definition's tags. Comparisons of tag names and values are case-insensitive. When defined as a non-empty record, a definition passes only when, for each entry with a non-empty value array, the tag name is present on the definition with at least one matching value. When undefined, no constraint on tags is applied.
+
+Type: Record<*string*, *string*[]>
+
+### **titles**
+`titles?: string[];`
+
+Titles to match against the definition's music_info.title. Comparison is case-insensitive. When defined as a non-empty array, a definition passes only when its declared title matches one of the supplied values. When undefined, no constraint on title is applied.
+
+Type: *string*[]

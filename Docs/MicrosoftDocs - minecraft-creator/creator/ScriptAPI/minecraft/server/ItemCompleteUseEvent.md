@@ -1,0 +1,30 @@
+---
+type: guide
+from: "MicrosoftDocs/minecraft-creator"
+source: "https://github.com/MicrosoftDocs/minecraft-creator/blob/HEAD/creator/ScriptAPI/minecraft/server/ItemCompleteUseEvent.md"
+licence: "CC BY 4.0"
+trust: project docs
+made: build.py
+---
+# ItemCompleteUseEvent Class
+
+## Classes that extend ItemCompleteUseEvent
+- [*ItemComponentCompleteUseEvent*](ItemComponentCompleteUseEvent.md)
+
+Contains information related to a chargeable item completing being charged.
+
+## Properties
+
+### **itemStack**
+`read-only itemStack: ItemStack;`
+
+Returns the item stack that has completed charging.
+
+Type: [*ItemStack*](ItemStack.md)
+
+### **source**
+`read-only source: Player;`
+
+Returns the source entity that triggered this item event.
+
+Type: [*Player*](Player.md)

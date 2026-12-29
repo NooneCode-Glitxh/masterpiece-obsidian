@@ -1,0 +1,209 @@
+---
+type: guide
+from: "colyseus/docs"
+source: "https://github.com/colyseus/docs/blob/HEAD/pages/getting-started/typescript.mdx"
+licence: "MIT"
+trust: project docs
+made: build.py
+---
+import _js_ts_header from "./_js_ts_header.mdx"
+import { Callout, Tabs } from 'nextra/components'
+import Image from 'next/image'
+import { ServerRequired } from "../../components/server-required"
+
+# JavaScript / TypeScript SDK
+
+<_js_ts_header />
+
+---
+
+## Installation
+
+<Tabs items={['Package Manager', 'CDN', 'Download']}>
+<Tabs.Tab>
+
+```sh npm2yarn
+npm install --save @colyseus/sdk
+```
+
+The SDK includes TypeScript definitions out of the box.
+
+</Tabs.Tab>
+
+<Tabs.Tab>
+Include directly from unpkg:
+
+```html
+<script src="https://unpkg.com/@colyseus/sdk/dist/colyseus.js"></script>
+```
+
+This URL always loads the latest release. In production, pin the version your server uses by adding it after the package name: `@colyseus/sdk@<version>`.
+</Tabs.Tab>
+
+<Tabs.Tab>
+Download the release binaries from [GitHub Releases](https://github.com/colyseus/colyseus/releases?q=%22%40colyseus%2Fsdk%22&expanded=true) and include them in your project:
+
+```html
+<script src="colyseus.js"></script>
+```
+</Tabs.Tab>
+</Tabs>
+
+## Quick Example
+
+<ServerRequired />
+
+Connect to a server, join a room, and listen for state changes:
+
+```ts
+import { Client, Callbacks } from "@colyseus/sdk";
+
+const client = new Client("http://localhost:2567");
+
+// Join or create a room
+const room = await client.joinOrCreate("my_room");
+
+// Get state callbacks handler
+const callbacks = Callbacks.get(room);
+
+// Listen for entities being added to a collection
+callbacks.onAdd("players", (player, sessionId) => {
+    console.log("Player joined:", sessionId);
+
+    // Listen for changes on nested properties
+    callbacks.listen(player, "x", (currentX, previousX) => {
+        console.log("Player", sessionId, "x:", currentX);
+    });
+});
+
+// Listen for entities being removed from a collection
+callbacks.onRemove("players", (player, sessionId) => {
+    console.log("Player left:", sessionId);
+});
+
+// Send a message to the server
+room.send("move", { x: 10, y: 20 });
+
+// Listen for messages from the server
+room.onMessage("chat", (message) => {
+    console.log("Chat:", message);
+});
+```
+
+<Callout type="info">
+Use `https://` (or `wss://`) for secure connections in production.
+</Callout>
+
+## Type Safety (TypeScript)
+
+### Full Type Safety: Room State and Messages
+
+Provide the `typeof server` type as a generic to the client. This generic allows the client to infer both the state type and the message types for the room.
+
+```ts
+import { Client } from "@colyseus/sdk";
+import type { server } from "../../server/src/app.config.ts";
+
+const client = new Client<typeof server>("http://localhost:2567");
+```
+
+<Callout type="info">
+`import type` only imports type information at compile time, so no server code is included in your client bundle.
+</Callout>
+
+### Providing Room State Types
+
+There are two ways to get type safety for your room's state:
+
+#### Option 1: Importing the Room **State** Type Only
+
+Use `import type` to import the state type and pass it as a generic to `joinOrCreate<T>()`. This generic gives you **type inference** for `room.state` and state callbacks.
+
+This way, you don't get type inference for the message name or the payload type.
+
+```ts {2,5}
+import { Client } from "@colyseus/sdk";
+import type { MyState } from "../server/rooms/schema/MyState";
+
+const client = new Client("http://localhost:2567");
+const room = await client.joinOrCreate<MyState>("my_room");
+
+room.state.players  // ✓ Auto-complete works
+room.state.invalid  // ✗ Compile error
+
+room.onMessage("...", (client, payload) => {}); // ?? Missing type here!
+```
+
+#### Option 2: Importing the **Room** Type Only
+
+Use `import type` and pass the type as a generic to `joinOrCreate<T>()`. This generic gives you **type inference** for `room.state` and state callbacks.
+
+```ts {2,5}
+import { Client } from "@colyseus/sdk";
+import type { MyRoom } from "../server/rooms/MyRoom";
+
+const client = new Client("http://localhost:2567");
+const room = await client.joinOrCreate<MyRoom>("my_room");
+
+room.state.players  // ✓ Auto-complete works
+room.state.invalid  // ✗ Compile error
+
+room.onMessage("...", () => {}); // ✓ Type-safe
+```
+
+### Sharing Schema Classes with the Client
+
+If you import the actual schema class (not just its type) and pass it as the **third argument** to `joinOrCreate()`, you get two benefits:
+
+1. **Custom methods available**: Any custom methods you've defined on your schema classes become accessible on the client.
+2. **Reduced bandwidth**: The server skips sending the state structure definition when the client joins, since the client already knows the schema shape.
+
+```ts {2,5}
+import { Client } from "@colyseus/sdk";
+import { MyState } from "../server/rooms/MyState";
+
+const client = new Client("http://localhost:2567");
+const room = await client.joinOrCreate("my_room", {}, MyState);
+
+room.state.players  // ✓ Auto-complete works
+room.state.players.get("abc")?.customMethod()  // ✓ Custom methods available
+```
+
+---
+
+## Room Debug Panel
+
+The debug panel allows you to inspect the room state and messages in real-time during development, simulate high latency conditions, connection drops, and more.
+
+You can enable the Room Debug Panel in development mode by:
+
+```ts {1}
+import "@colyseus/sdk/debug";
+```
+
+![](/getting-started/ts-sdk-debug.png)
+
+---
+
+## Troubleshooting: `tsconfig.json` Configuration
+
+If you define your state with the [`@type()` decorator style](/state/schema/decorators) and target ES2022 or ESNext, ensure your `tsconfig.json` includes:
+
+```json filename="tsconfig.json"
+{
+    "compilerOptions": {
+        "useDefineForClassFields": false,
+        "experimentalDecorators": true,
+        "strict": true
+    }
+}
+```
+
+These flags are required only for `@type()` decorators. The recommended [`schema()` builder](/state/schema) works without them.
+
+## Next Steps
+
+- [Client SDK API Reference](/sdk) - Full API documentation for all methods, events, and room operations
+- [State Synchronization](/state) - Understanding Schema definitions
+- [State Sync Callbacks](/state/callbacks) - Listen for state changes
+- [Phaser Tutorial](/learn/tutorial/phaser) - Complete game example

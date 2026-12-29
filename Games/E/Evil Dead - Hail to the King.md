@@ -1,0 +1,77 @@
+---
+type: game
+year: 2000
+genre:
+  - "[[Survival horror|survival horror]]"
+developer:
+  - "[[Heavy Iron Studios]]"
+publisher:
+  - "[[THQ]]"
+platform:
+  - "Microsoft Windows"
+designer:
+  - "Matt Coohill"
+composer:
+  - "Todd Dennis"
+  - "Chris Rickwood"
+  - "Tommy Tallarico"
+  - "Jack Wall"
+mode:
+  - "single-player video game"
+complete: 90
+words: 730
+sources: 27
+source: "https://en.wikipedia.org/w/index.php?oldid=1349826542"
+licence: CC BY-SA 4.0
+trust: community, cited
+checked: 2026-04-19
+made: build.py
+aliases:
+  - "Evil Dead: Hail to the King"
+---
+
+# Evil Dead: Hail to the King
+
+***Evil Dead: Hail to the King*** is a 2000 [[Survival horror|survival horror]] video game developed by [[Heavy Iron Studios]] and published by [[THQ]]. Released for the PlayStation, Dreamcast, and Microsoft Windows, the game acts as a sequel to the 1992 film *Army of Darkness*. It was the second video game released to be based on the *Evil Dead* film franchise, following the 1984 title *[[The Evil Dead (video game)|The Evil Dead]]*, and the first to be developed by Heavy Iron Studios.
+
+## Gameplay
+
+*Evil Dead: Hail to the King* functions much like a *Resident Evil* game, containing similar features such as pre-rendered backgrounds and semi-fixed camera angles, as well as limited ammunition and fuel for the chainsaw. The player controls the character by pushing the d-pad or analog stick left or right to rotate the character and then move the character forward or backwards by the pushing the d-pad up or down.
+
+Enemies the player faces include the Deadites, animated skeletons, and possessed "Hellbillies" and Wolverine scouts.
+
+## Plot
+
+The game takes place eight years after the events of *Army of Darkness*. After regaining his job at S-Mart and beginning a new relationship with fellow employee Jenny, [[Ash Williams|Ashley "Ash" Williams]] begins suffering from recurring nightmares about the Necronomicon and the Deadites, which haunt him for years. Wanting to help him, Jenny decides to take Ash back to Professor Knowby's old cabin to help him face his demons.
+
+However, shortly after arriving, Ash's possessed severed hand appears and plays Knowby's old cassette containing the Necronomicon's incantation once again. Despite Ash's attempts to stop it, the evil once again awakens in the woods, smashing through the window and kidnapping Jenny. When Ash goes to grab an axe above the mirror, his evil twin, Bad Ash exits the mirror and knocks him unconscious. After awakening, Ash quickly goes out to the workshed and reassembles his chainsaw-hand before going out to stop the Necronomicon and save Jenny.
+
+After reading some of Professor Knowby's notes, Ash learns of a priest named Father Allard, whom Knowby was working with to decipher the Necronomicon and send the evil back to where it came. Upon consulting Father Allard at his church, Ash departs to gather the five missing pages from the Necronomicon and the Kandarian Dagger, the latter of which he obtains from a possessed Annie Knowby in the cabin's fruit cellar. After the two come across a possessed Jenny, Father Allard uses the pages and the dagger to create a portal and exorcise the demon from Jenny's body. However, Allard then reveals himself to be Bad Ash in disguise, who promptly kidnaps Jenny and jumps into the portal with Ash in hot pursuit, the two arriving in an Arabian village in the 9th century.
+
+Ash finally catches up with Bad Ash, who intends to let Jenny be consumed by the Dark Ones and cross over into this world while Bad Ash will kill Ash and use him as a 'calling card'. The two fight, with Bad Ash transforming into a giant scorpion-like deadite. Nonetheless, Ash still defeats him and manages to use the pages of the Necronomicon to pull Bad Ash into the portal.
+
+With Jenny now free from possession, Ash uses another of the spells to open a portal and send them back home.
+
+Upon arriving, Ash and Jenny discover to their horror that they've arrived in a version of Dearborn, Michigan that is ruled by the Dark Ones. Seeing several various necronomicon books in a shop window, Ash screams as the game ends.
+
+## Critical reception
+
+The PlayStation version of *Evil Dead: Hail to the King* received "mixed" reviews, while the Dreamcast and PC versions received "generally unfavorable reviews", according to the review aggregation website Metacritic. *AllGame* said that the Dreamcast version's graphics were "stagnant, still, lifeless" and that it needed "better control, better combat, a better look and feel." Greg Orlando of *NextGen* quoted Carl Sandburg's poem "Yes, the Dead Speak to Us" in saying that the same console version "belongs to the Dead, to the Dead and to the Wilderness." Atomic Dawg of *GamePro* said of the same console version, "Fans may find solace in the story line, but most gamers will cringe at the horror"; and of the PlayStation version, "Hardcore *Dead*-heads may be driven by morbid curiosity to tackle this evil game, as they hold out hope that a better version will show up some day."
+
+## Where the facts come from
+
+- THQ SHIPS EVIL DEAD: HAIL TO THE KING FOR PLAYSTATION, THQ: <http://www.thq.com/Corporate/PressReleases/press-250.asp>
+- THQ SHIPS EVIL DEAD: HAIL TO THE KING FOR POPULAR SEGA SYSTEM, THQ: <http://www.thq.com/Corporate/PressReleases/press-254.asp>
+- THQ SHIPS EVIL DEAD: HAIL TO THE KING FOR PC, THQ: <http://www.thq.com/Corporate/PressReleases/press-283.asp>
+- Evil Dead: Hail to the King critic reviews (DC), Metacritic: <https://www.metacritic.com/game/evil-dead-hail-to-the-king/critic-reviews/?platform=dreamcast>
+- Evil Dead: Hail to the King critic reviews (PC), Metacritic: <https://www.metacritic.com/game/evil-dead-hail-to-the-king/critic-reviews/?platform=pc>
+- Evil Dead: Hail to the King critic reviews (PS), Metacritic: <https://www.metacritic.com/game/evil-dead-hail-to-the-king/critic-reviews/?platform=playstation>
+- Evil Dead: Hail to the King (DC) - Review, AllGame: <http://www.allgame.com/game.php?id=21093&tab=review>
+- Evil Dead: Hail to the King (PS) - Review, AllGame: <http://www.allgame.com/game.php?id=21092&tab=review>
+- Evil Dead: Hail to the King - Dreamcast Review, Gamecenter: <http://www.gamecenter.com/Dreamcast/Reviews/Evildead/>
+- Evil Dead: Hail to the King - PlayStation Review, Gamecenter: <http://www.gamecenter.com/Psx/Reviews/Ed/>
+- Evil Dead: Hail to the King, Computer Games Magazine: <http://www.cdmag.com/articles/032/126/evildead-01.html>
+- Evil Dead: Hail to the King, Computer Gaming World: <https://www.cgwmuseum.org/galleries/issues/cgw_205.pdf>
+
+---
+Text from Wikipedia, "Evil Dead: Hail to the King", by its authors, [this version](https://en.wikipedia.org/w/index.php?oldid=1349826542), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Changed: made into a note, pictures, tables and reference marks left out.

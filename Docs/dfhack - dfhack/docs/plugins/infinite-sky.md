@@ -1,0 +1,32 @@
+---
+type: guide
+from: "dfhack/dfhack"
+source: "https://github.com/dfhack/dfhack/blob/HEAD/docs/plugins/infinite-sky.rst"
+licence: "Zlib, see licence file"
+trust: project docs
+made: build.py
+---
+
+# infinite-sky
+.. dfhack-tool::
+    :summary: Automatically allocate new z-levels of sky.
+    :tags: fort auto design map
+
+If enabled, this plugin will automatically allocate new z-levels of sky at the
+top of the map as you build up. Or it can allocate one or many additional levels
+at your command.
+
+## Usage
+``enable infinite-sky``
+    Enables monitoring of constructions. If you build anything in the second
+    highest z-level, it will allocate one more sky level. You can build stairs
+    up as high as you like!
+``infinite-sky``
+    Print current status.
+``infinite-sky <n>``
+    Raise the sky by n z-levels.
+
+.. warning::
+
+    `Sometimes` new z-levels disappear and cause cave-ins.
+    Saving and loading after creating new z-levels should fix the problem.

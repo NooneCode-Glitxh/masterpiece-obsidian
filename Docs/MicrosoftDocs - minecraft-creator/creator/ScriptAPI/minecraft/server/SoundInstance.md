@@ -1,0 +1,162 @@
+---
+type: guide
+from: "MicrosoftDocs/minecraft-creator"
+source: "https://github.com/MicrosoftDocs/minecraft-creator/blob/HEAD/creator/ScriptAPI/minecraft/server/SoundInstance.md"
+licence: "CC BY 4.0"
+trust: project docs
+made: build.py
+---
+# SoundInstance Class
+
+Represents a handle to a sound that has been played. The handle is required to control the sound while it is playing (for example, to call `stop`, `setVolume`, `setPitch`, `fade`, or `seekTo`). Infinitely-looping sounds (started with `loop: -1`) stop automatically when the last `SoundInstance` reference is dropped; retain the handle for as long as the sound should keep playing.
+
+## Properties
+
+::: moniker range="=minecraft-bedrock-experimental"
+### **attachedEntity**
+`read-only attachedEntity?: Entity;`
+
+The attached entity, or undefined if the sound is not attached to an entity.
+
+Type: [*Entity*](Entity.md)
+
+> [!CAUTION]
+> This property is still in pre-release.  Its signature may change or it may be removed in future releases.
+::: moniker-end
+
+### **durationInfo**
+`read-only durationInfo?: SoundDurationInfo;`
+
+Gets duration and playback information for this sound.
+
+Type: [*SoundDurationInfo*](SoundDurationInfo.md)
+
+### **id**
+`read-only id: string;`
+
+Unique identifier of this sound instance.
+
+Type: *string*
+
+### **recipient**
+`read-only recipient?: Player;`
+
+Gets the player this sound was played for.
+
+Type: [*Player*](Player.md)
+
+### **soundEventId**
+`read-only soundEventId: string;`
+
+Gets the identifier of the sound event this instance was started with.
+
+Type: *string*
+
+## Methods
+- [fade](#fade)
+- [pause](#pause)
+- [resume](#resume)
+- [seekTo](#seekto)
+- [setPitch](#setpitch)
+- [setVolume](#setvolume)
+- [stop](#stop)
+
+### **fade**
+`
+fade(duration: number, targetVolume: number): void
+`
+
+Fades this sound instance from its current volume multiplier to the target multiplier over the specified duration. Volume multipliers are relative to the selected sound variant's volume. To fade in from silence, call `setVolume(0.0)` first; to fade out, pass a target volume of `0.0`.
+
+#### **Parameters**
+- **duration**: *number*
+  * Minimum Bound: `0`
+  
+  Duration of the fade in seconds. Must be non-negative.
+- **targetVolume**: *number*
+  * Minimum Bound: `0`
+  
+  Volume multiplier to fade to, relative to the selected sound variant's volume. Must be non-negative.
+  
+Notes:
+- This function can't be called in restricted-execution mode.
+
+### **pause**
+`
+pause(): void
+`
+
+Pauses this sound.
+  
+Notes:
+- This function can't be called in restricted-execution mode.
+
+### **resume**
+`
+resume(): void
+`
+
+Resumes this sound after a pause.
+  
+Notes:
+- This function can't be called in restricted-execution mode.
+
+### **seekTo**
+`
+seekTo(seconds: number): void
+`
+
+Sets the playback position of this sound instance.
+
+#### **Parameters**
+- **seconds**: *number*
+  * Bounds: [`0`, `107374184`]
+  
+  Position to seek to in seconds. Must be non-negative.
+  
+Notes:
+- This function can't be called in restricted-execution mode.
+- This function can throw errors.
+  - Throws [*@minecraft/common.ArgumentOutOfBoundsError*](../../../scriptapi/minecraft/common/ArgumentOutOfBoundsError.md)
+
+### **setPitch**
+`
+setPitch(pitch: number): void
+`
+
+Sets the pitch of this sound instance.
+
+#### **Parameters**
+- **pitch**: *number*
+  * Bounds: [`0.009999999776482582`, `10`]
+  
+  Pitch multiplier between 0.01 and 10.0. A value of 1.0 is normal pitch.
+  
+Notes:
+- This function can't be called in restricted-execution mode.
+
+### **setVolume**
+`
+setVolume(volume: number): void
+`
+
+Sets the volume multiplier of this sound instance relative to the volume of the selected sound variant.
+
+#### **Parameters**
+- **volume**: *number*
+  * Bounds: [`0`, `10`]
+  
+  Volume multiplier between 0.0 and 10.0. A value of 1.0 uses the selected sound variant's volume.
+  
+Notes:
+- This function can't be called in restricted-execution mode.
+
+### **stop**
+`
+stop(): void
+`
+
+Stops this sound instance from playing.
+  
+Notes:
+- This function can't be called in restricted-execution mode.

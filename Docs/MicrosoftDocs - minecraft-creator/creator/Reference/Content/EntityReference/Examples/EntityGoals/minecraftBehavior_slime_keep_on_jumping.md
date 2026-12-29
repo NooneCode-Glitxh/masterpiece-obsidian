@@ -1,0 +1,46 @@
+---
+type: guide
+from: "MicrosoftDocs/minecraft-creator"
+source: "https://github.com/MicrosoftDocs/minecraft-creator/blob/HEAD/creator/Reference/Content/EntityReference/Examples/EntityGoals/minecraftBehavior_slime_keep_on_jumping.md"
+licence: "CC BY 4.0"
+trust: project docs
+made: build.py
+---
+
+# Entity Documentation - minecraft:behavior.slime_keep_on_jumping
+
+Allows the entity to continuously jump around like a slime.
+
+> [!Note]
+> Can only be used on the following types of entity:
+> 
+> * Slime (minecraft:slime)
+> * Magma Cube (minecraft:magma_cube)
+> 
+
+## Entity Slime Keep On Jumping Behavior Properties
+
+|Name       |Default Value |Type |Description |Example Values |
+|:----------|:-------------|:----|:-----------|:------------- |
+| control_flags | [] | [Control Flags](#control-flags-choices) choices |  |  | 
+| priority | 0 | Integer number | As priority approaches 0, the priority is increased. The higher the priority, the sooner this behavior will be executed as a goal. | Magma Cube: `5` | 
+| speed_multiplier | 1 | Decimal number | Determines the multiplier this entity's speed is modified by when jumping around. |  | 
+
+### Control Flags choices
+
+|Value       |Title |Description |
+|:-----------|:-----|:-----------|
+| jump | Jump | |
+| look | Look | |
+| move | Move | |
+
+## Samples
+
+#### [Magma Cube](https://github.com/Mojang/bedrock-samples/tree/preview/behavior_pack/entities/magma_cube.json)
+
+
+```json
+"minecraft:behavior.slime_keep_on_jumping": {
+  "priority": 5
+}
+```

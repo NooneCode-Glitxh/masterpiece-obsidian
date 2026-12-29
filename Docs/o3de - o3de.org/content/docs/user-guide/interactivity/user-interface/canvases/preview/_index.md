@@ -1,0 +1,31 @@
+---
+type: guide
+from: "o3de/o3de.org"
+source: "https://github.com/o3de/o3de.org/blob/HEAD/content/docs/user-guide/interactivity/user-interface/canvases/preview/_index.md"
+licence: "Apache 2.0 / CC BY 4.0"
+trust: project docs
+made: build.py
+---
+
+You can preview your game UI canvas to visualize how it might look at different screen resolutions and to see how the interactive elements change states.
+
+The **UI Editor** **Preview** consists of the following:
+
+1. **Toolbar** - Tools to view the current **Viewport size**, **Preview canvas size** (selectable), and **Canvas scale**.
+
+1. **Viewport** - Display of the UI canvas as it would appear at the selected resolution.
+
+1. [**Animation List**](previewing-behavior#animation-list) - List of the animation sequences in the canvas, which you can control using the playback toolbar. Close this pane to increase the viewport size. Use the **View** menu to restore it.
+
+1. [**Action Log**](previewing-behavior#action-log) - Record of actions triggered by the canvas's interactable elements. Close this pane to increase the viewport size. Use the **View** menu to restore it.
+
+![UI Editor Preview window](/images/user-guide/interactivity/user-interface/canvases/preview/ui-editor-preview-overview.png)
+
+**To open UI canvas **Preview****
+
+Do one of the following:
++ From the **UI Editor** toolbar, click **Preview**.
++ From the **UI Editor** menu, click **Preview**, **Preview**.
++ Press **Ctrl+P**.
+
+To exit the canvas preview, click **End Preview**.

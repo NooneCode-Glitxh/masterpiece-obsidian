@@ -1,0 +1,41 @@
+---
+type: guide
+from: "MicrosoftDocs/minecraft-creator"
+source: "https://github.com/MicrosoftDocs/minecraft-creator/blob/HEAD/creator/ScriptAPI/minecraft/server/ItemComponentMineBlockEvent.md"
+licence: "CC BY 4.0"
+trust: project docs
+made: build.py
+---
+# ItemComponentMineBlockEvent Class
+
+Contains information regarding the mining of a block using an item.
+
+## Properties
+
+### **block**
+`read-only block: Block;`
+
+The block impacted by this event.
+
+Type: [*Block*](Block.md)
+
+### **itemStack**
+`read-only itemStack?: ItemStack;`
+
+The item stack used to mine the block.
+
+Type: [*ItemStack*](ItemStack.md)
+
+### **minedBlockPermutation**
+`read-only minedBlockPermutation: BlockPermutation;`
+
+The block permutation that was mined.
+
+Type: [*BlockPermutation*](BlockPermutation.md)
+
+### **source**
+`read-only source: Entity;`
+
+The entity that mined the block.
+
+Type: [*Entity*](Entity.md)

@@ -1,0 +1,56 @@
+---
+type: guide
+from: "MicrosoftDocs/minecraft-creator"
+source: "https://github.com/MicrosoftDocs/minecraft-creator/blob/HEAD/creator/Reference/Content/ItemReference/Examples/ItemComponents/minecraft_use_duration.md"
+licence: "CC BY 4.0"
+trust: project docs
+made: build.py
+---
+
+# Items Documentation - minecraft:use_duration
+
+> [!IMPORTANT]
+> This type is now deprecated, and no longer in use in the latest versions of Minecraft.
+
+This component determines how long the item takes to use when used in combination with components like "shooter", "throwable", or "food".
+
+## Alternate Simple Representations
+
+This item can also be represented as a `Decimal number`.
+
+
+## Use Duration Properties
+
+|Name       |Default Value |Type |Description |
+|:----------|:-------------|:----|:-----------|
+| value | *not set* | Decimal number | How long the item takes to use in seconds. | 
+
+## Samples
+
+#### [AppleEnchanted](https://github.com/Mojang/bedrock-samples/tree/preview/behavior_pack/items/appleEnchanted.json)
+
+
+```json
+"minecraft:use_duration": 32
+```
+
+#### [Camera](https://github.com/Mojang/bedrock-samples/tree/preview/behavior_pack/items/camera.json)
+
+
+```json
+"minecraft:use_duration": 100000
+```
+
+#### [Dried Kelp](https://github.com/Mojang/bedrock-samples/tree/preview/behavior_pack/items/dried_kelp.json)
+
+
+```json
+"minecraft:use_duration": 16
+```
+
+#### [Honey Bottle](https://github.com/Mojang/bedrock-samples/tree/preview/behavior_pack/items/honey_bottle.json)
+
+
+```json
+"minecraft:use_duration": 40
+```

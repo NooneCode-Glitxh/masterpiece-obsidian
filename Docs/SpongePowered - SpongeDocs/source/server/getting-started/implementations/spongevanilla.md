@@ -1,0 +1,45 @@
+---
+type: guide
+from: "SpongePowered/SpongeDocs"
+source: "https://github.com/SpongePowered/SpongeDocs/blob/HEAD/source/server/getting-started/implementations/spongevanilla.rst"
+licence: "CC BY-SA 4.0"
+trust: project docs
+made: build.py
+---
+========================
+# Installing SpongeVanilla
+SpongeVanilla is a vanilla implementation of SpongeAPI as a stand-alone server.
+
+
+# Overview
+SpongeVanilla is an implementation of SpongeAPI that is created by patching the vanilla Minecraft server. This
+means it is a stand-alone server, and does not utilize nor require Minecraft Forge or Forge mod loader (FML).
+SpongeVanilla is being developed in parallel to the Forge version of Sponge, as an alternative platform for users who
+do not want to run a Forge server. Originally started as an independent project and named Granite, by developers
+**AzureusNation** and **VoltaSalt**, the SpongeVanilla team officially joined the Sponge development team in March 2015.
+
+# Download
+Review our `/versions/versioning` and grab your copy of `SpongeVanilla here 
+<https://www.spongepowered.org/downloads/>`_.
+
+# Installing SpongeVanilla
+.. note::
+
+    If you use (or are planning to use) a game server host, they may have a control panel that can install Sponge for
+    you.
+
+
+SpongeVanilla only works as a dedicated server.
+
+1. Download the SpongeVanilla .jar from the Sponge website.
+#. Run it via command line: ``java -jar spongevanilla-whatever.jar``
+#. Set up `../port-forward` to ensure others can connect.
+
+.. warning::
+
+    Don't double-click the ``.jar`` file, as it will start the server without a window to control it!
+
+
+# Links
+* `Homepage <https://www.spongepowered.org/>`__
+* `GitHub <https://github.com/SpongePowered/SpongeVanilla>`__

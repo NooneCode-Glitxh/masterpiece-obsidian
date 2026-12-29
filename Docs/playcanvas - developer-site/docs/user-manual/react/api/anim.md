@@ -1,0 +1,47 @@
+---
+type: guide
+from: "playcanvas/developer-site"
+source: "https://github.com/playcanvas/developer-site/blob/HEAD/docs/user-manual/react/api/anim.mdx"
+licence: "MIT"
+trust: project docs
+made: build.py
+---
+
+# `<Anim/>`
+
+The `Anim` component enables animation playback for an [Entity](../entity). It allows you to play animation clips from animation assets and control their playback.
+
+## Usage
+
+```jsx copy
+import { Entity } from '@playcanvas/react'
+import { Anim, Render } from '@playcanvas/react/components'
+import { useModel } from '@playcanvas/react/hooks'
+
+const AnimatingDinosaur = (props) => {
+  const { asset } = useModel('/dinosaur.glb')
+
+  if (!asset) return null
+
+  return (
+    <Entity {...props}>
+      <Render type="asset" asset={asset} />
+      <Anim asset={asset} playing />
+    </Entity>
+  )
+}
+```
+
+Given an asset, `<Anim>` puts all of its animations into one state, so with several of them, only the last one plays. To play clips by name, and to use state graphs, layers and events, see the [Animation](/user-manual/animation/) section.
+
+Always pass `playing`. Each time `<Anim>` renders, it sets every one of its props on the engine component, and the default of `playing` is `false`, so without it the animation stops as soon as anything renders the component again.
+
+Learn more about the [Anim Component](https://api.playcanvas.com/engine/classes/AnimComponent.html) in the PlayCanvas documentation.
+
+## Properties
+
+```tsx asTypedoc
+import { Anim } from '@playcanvas/react/components'
+type $ = React.ComponentProps<typeof Anim>;
+export default $;
+```

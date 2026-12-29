@@ -1,0 +1,74 @@
+---
+type: game
+year: 2003
+genre:
+  - "[[Action game|action game]]"
+developer:
+  - "Warthog Games (GBA)"
+  - "Climax Development (PC & Xbox)"
+publisher:
+  - "BBC Multimedia"
+platform:
+  - "Microsoft Windows"
+designer:
+  - "Strangely Brown (GBA)"
+composer:
+  - "4mat"
+mode:
+  - "single-player video game"
+  - "multiplayer video game"
+complete: 80
+words: 604
+sources: 3
+source: "https://en.wikipedia.org/w/index.php?oldid=1323899651"
+licence: CC BY-SA 4.0
+trust: community, cited
+checked: 2025-11-24
+made: build.py
+aliases:
+  - "Robot Wars: Extreme Destruction"
+---
+
+# Robot Wars: Extreme Destruction
+
+***Robot Wars: Extreme Destruction*** is an [[Action game|action game]] developed by [[Climax Studios|Climax Development]] and published by BBC Multimedia under their game development label Gamezlab in 2002 for the Game Boy Advance, Microsoft Windows and Xbox. It was given a release in the run-up to Christmas to build on the success of the three previous games, which had sold over 250,000 copies.
+
+A separate version of the game was released for the Game Boy Advance which was developed by [[Warthog Games]] and was also published by BBC Multimedia under the Gamezlab label in 2002. Despite the same name, the gameplay, arenas and available robots differed greatly between the two versions.
+
+## Gameplay
+
+The player controls a radio-controlled robot which battles it out with other robots in order to win.
+
+In the PC and Xbox versions the main game mode is Competition mode. In this mode the player must either build or buy a robot and compete in various different tournaments. By winning these tournaments, the player earns more money and unlocks new components, robots and arenas. In total there are eight stages, each featuring a different number of tournaments. When all eight stages are completed, the player takes part in the Final Battle, which is an endurance battle against various real-life competitor robots and one House robot entering the arena last.
+
+There are a total of seventeen playable real life competitor robots from the actual Robot Wars televised show including Series champions Chaos 2, Panic Attack, Razer and Tornado. There are also another forty original robots as well.
+
+In the Game Boy Advance version the player must compete in various events to unlock new robots. Every event has the option of choosing bronze, silver, or gold, depending on what level of difficulty the player prefers. Initially, only the bronze level is available and silver and gold must be unlocked. Specific robots are fought against in each difficulty level. Among the events were tournament mode where the player must win four one-on-one battles, Mayhem, where the player must win a four-way melee, Bash N' Dash, where the player must survive against three opponents which are teamed up against the player and Gauntlet mode, in which the player must perform tasks within a time limit. In this version there are seventeen playable real life robots, sixteen of whom must be defeated in order to be unlocked and no original robots.
+
+Craig Charles does not appear in either game, even though he had been the presenter of the series since its second season, but the commentator, Jonathan Pearce, provides commentary on statistics of the battle, the information relative to the arena and a description of the robots competing in the PC and Xbox. Though there is no commentary in the Game Boy Advance version, Jonathan Pearce can be heard calling out "3... 2... 1... Activate!" at the beginning of each match and "Cease!" at the end.
+
+## Development
+
+The PC and Xbox versions were developed by [[Climax Studios|Climax Development]], a UK studio, consisting of three developers: group development director, Garry Liddon, lead programmer, Will Baker and lead artist, Kate Wright. There were eight other Group developers including composer, Matt Simmonds.
+
+The Game Boy Advance version was developed by [[Warthog Games]], another UK-based video game developer. It was designed by Strangely Brown, composed by Semi Precious and there were also two artists and five programmers developing the game.
+
+## Reception
+
+*Robot Wars: Extreme Destruction* has a GameRankings score of 76.67% for the PC and Xbox versions respectively.
+
+## See also
+
+- *[[Robot Wars - Metal Mayhem|Robot Wars: Metal Mayhem]]*
+- *[[Robot Wars - Arenas of Destruction|Robot Wars: Arenas of Destruction]]*
+- *[[Robot Wars - Advanced Destruction|Robot Wars: Advanced Destruction]]*
+- *[[BattleBots - Beyond the BattleBox|BattleBots: Beyond the BattleBox]]*
+
+## Where the facts come from
+
+- Robot Wars: Extreme Destruction, GameSpot: <http://uk.gamespot.com/robot-wars-extreme-destruction/platform/xbox/>
+- BBC - Worldwide Press Office - Robot Wars activated on Xbox: <https://www.bbc.co.uk/pressoffice/bbcworldwide/worldwidestories/pressreleases/2002/05_may/robot_wars_xbox.shtml>
+- Robot Wars: Extreme Destruction GameRankings, GameRankings: <http://www.gamerankings.com/xbox/563545-robot-wars-extreme-destruction/index.html>
+
+---
+Text from Wikipedia, "Robot Wars: Extreme Destruction", by its authors, [this version](https://en.wikipedia.org/w/index.php?oldid=1323899651), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Changed: made into a note, pictures, tables and reference marks left out.

@@ -1,0 +1,30 @@
+name: Search works on Mac, Windows and Linux
+on:
+  push:
+    paths: ["_tools/**", ".github/workflows/search.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  search:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: macos-latest, py: python3}
+          - {os: macos-latest, py: /usr/bin/python3}
+          - {os: windows-latest, py: python}
+          - {os: ubuntu-latest, py: python3}
+          - {os: ubuntu-22.04, py: /usr/bin/python3}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    defaults: {run: {shell: bash}}
+    steps:
+      - uses: actions/checkout@v4
+      - run: ${{ matrix.py }} -c "import sys, sqlite3; print(sys.version, 'SQLite', sqlite3.sqlite_version)"
+      - run: ${{ matrix.py }} _tools/find.py --build
+      - run: ${{ matrix.py }} _tools/find.py "sea of thieves" | tee /dev/stderr | grep -q "Games/S/Sea of Thieves.md"
+      - run: ${{ matrix.py }} _tools/find.py "pokémon ragnarök" | tee /dev/stderr | grep -q "Games/"
+      - run: ${{ matrix.py }} _tools/find.py --brief "co-op pirate ship survival" | tee /dev/stderr | grep -q "## Ideas and rules"
+      - name: Build again after one page changed
+        run: echo "zebrasubmarine test" >> README.md && ${{ matrix.py }} _tools/find.py --build && ${{ matrix.py }} _tools/find.py "zebrasubmarine" | grep -q "README.md"

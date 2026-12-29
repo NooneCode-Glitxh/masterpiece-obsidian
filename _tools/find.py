@@ -14,7 +14,7 @@ def read(r):
     top = r.split("/")[0]; kind = ty[1] if ty and top not in ("Make Games",) else {"Make Games": "howto", "Docs": "guide"}.get(top, "other")
     return r, kind, int(y[1]) if y else 0, fm, re.split(r"\n## Where the facts come from", t[m.end() if m else 0:])[0]
 def build():
-    t0 = time.time(); DB.parent.mkdir(exist_ok=True); db = sqlite3.connect(DB); db.executescript("PRAGMA journal_mode=WAL; CREATE TABLE IF NOT EXISTS n(id INTEGER PRIMARY KEY, path UNIQUE, kind, year, m); CREATE VIRTUAL TABLE IF NOT EXISTS f USING fts5(title, facts, body, content='', contentless_delete=1, tokenize='porter unicode61');")
+    t0 = time.time(); DB.parent.mkdir(exist_ok=True); db = sqlite3.connect(DB); db.executescript("PRAGMA journal_mode=WAL; CREATE TABLE IF NOT EXISTS n(id INTEGER PRIMARY KEY, path UNIQUE, kind, year, m); CREATE VIRTUAL TABLE IF NOT EXISTS f USING fts5(title, facts, body, " + ("content='', contentless_delete=1, " if sqlite3.sqlite_version_info >= (3, 43) else "") + "tokenize='porter unicode61');")  # older SQLite: same search, bigger file
     old = {p: (i, m) for i, p, m in db.execute("SELECT id,path,m FROM n")}; now = {}
     for d, ds, fs in os.walk(lp(V)):
         ds[:] = [x for x in ds if x[0] not in "._"]; r = os.path.relpath(d, lp(V)).replace("\\", "/")
@@ -53,6 +53,7 @@ def brief(q):
         if r: print(f"\n## {h}\n" + "\n".join(f"- {'**' if i < 2 else ''}{p}{'**' if i < 2 else ''}{f' ({y})' if y else ''}" + (f": {bit(p, q)}" if i < 2 else "") for i, (p, _, y) in enumerate(r)))
     for h, l in FIXED: print(f"\n## {h}\n" + "\n".join(f"- {find(x, 1, under=u)[0][0]}" for x, u in l if find(x, 1, under=u)))
 if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")  # Windows consoles cannot print every letter
     a = argparse.ArgumentParser(); a.add_argument("q", nargs="*"); a.add_argument("-n", type=int, default=10); a.add_argument("--type"); a.add_argument("--year"); a.add_argument("--build", action="store_true"); a.add_argument("--brief", action="store_true"); o = a.parse_args(); q = " ".join(o.q)
     if o.build: build()
     if o.brief: brief(q)

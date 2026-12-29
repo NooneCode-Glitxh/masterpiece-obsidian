@@ -4,7 +4,7 @@
 
 ## How to use it
 
-1. Click the green **Code** button, then **Download ZIP**, and unzip it into a short folder such as `C:\Masterpiece`.
+1. Click the green **Code** button, then **Download ZIP**, and unzip it into a folder. On Windows keep it short, such as `C:\Masterpiece`. On Mac and Linux any folder is fine.
 2. In [Obsidian](https://obsidian.md), choose **Open folder as vault** and pick the folder that has `00 HOME.md` in it.
 3. Start at `00 HOME.md`. The first opening takes a few minutes, because there are a lot of pages.
 
@@ -12,7 +12,7 @@
 
 ## Search it, for people and AIs
 
-Needs Python 3 with a recent SQLite (3.43 or newer), nothing else. Run these in the vault's folder:
+Works on Mac, Windows and Linux. Needs Python 3.9 or newer, nothing else. Run these in the vault's folder. On Mac and Linux type `python3` where it says `python`.
 
 - `python _tools/find.py --build` once, and again after changing pages
 - `python _tools/find.py "boats jumping off waves"` for the best 10 pages
